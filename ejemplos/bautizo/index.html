@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bautizo de Emiliano</title>
+<meta name="claude:search" content="Invitación digital de bautizo en papel blanco, dorado metálico y lino. Se abre como papel vegetal con una medalla y muestra foto en arco, ramas doradas, cuenta regresiva, lugares, programa, álbum de fotos, confirmación de asistencia y música de cajita musical.">
+<meta name="description" content="Acompáñanos a celebrar el bautizo de Emiliano. Sábado 8 de mayo de 2027.">
+<meta property="og:title" content="Bautizo de Emiliano">
+<meta property="og:description" content="Sábado 8 de mayo de 2027. Toca para abrir la invitación.">
+<meta property="og:image" content="assets/tarjeta.jpg">
+<link rel="preload" href="assets/elsie.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Elsie;src:url(assets/elsie.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alex Brush";src:url(assets/alex-brush.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Sanchez;src:url(assets/sanchez.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Semi Condensed";src:url(assets/barlow.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:500;src:url(assets/barlow-500.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--papel:#FBFAF7;--tinta:#75571A;--linea:#A88643;--texto:#5C4A26;--salvia:#7F8F78;--arena:#E9DFCD}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0}
+html{background:#d9c9ab;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.5 "Barlow Semi Condensed",sans-serif;color:var(--texto);min-height:100vh}
+body.cerrada{overflow:hidden;height:100vh;height:100dvh}
+.tela{position:fixed;inset:0;height:100lvh;background:url(assets/tela.jpg) center/cover;z-index:-1}
+main{width:min(94vw,560px);margin:0 auto;padding:max(3.5vh,18px) 0 56px;display:grid;gap:22px}
+.hoja{background:var(--papel);box-shadow:0 1px 1px rgba(70,48,14,.25),0 18px 38px -10px rgba(70,48,14,.45);position:relative}
+.slab{font-family:Sanchez,serif;text-transform:uppercase;letter-spacing:.09em;color:var(--tinta)}
+.script{font-family:"Alex Brush",cursive;font-weight:400;color:var(--tinta);line-height:1.1}
+.elsie{font-family:Elsie,serif;font-weight:400;color:var(--tinta)}
+
+/* ---- Tarjeta: todo en cqw, se escala como una pieza impresa ---- */
+.marco{container-type:inline-size}
+.tarjeta{padding:4cqw 5cqw 6.4cqw;text-align:center;color:var(--tinta);overflow:hidden}
+.rama{position:absolute;top:6.4cqw;width:23.4cqw;height:auto;overflow:visible}
+.rama.i{left:5cqw}.rama.d{right:5cqw;transform:scaleX(-1)}
+.cruz{width:9.6cqw;display:block;margin:0 auto 2.4cqw;overflow:visible}
+.arco{display:block;width:32cqw;height:40cqw;object-fit:cover;object-position:50% 20%;border-radius:16.5cqw 16.5cqw 0 0;margin:0 auto 3.2cqw}
+.titulo{display:block;width:61cqw;margin:0 auto 1.8cqw;overflow:visible}
+.tarjeta .invita{font-size:2.95cqw;line-height:1.35;margin-bottom:2.4cqw}
+.tarjeta h1{font-size:12.6cqw;line-height:1;white-space:nowrap}
+.fecha{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 3cqw;width:70cqw;margin:1.8cqw auto 0;font-size:5.4cqw;line-height:1.25;letter-spacing:.04em}
+.fecha i{height:1px;background:var(--linea)}
+.fecha .f1{grid-column:1/-1}
+.datos{display:grid;grid-template-columns:1fr 1fr;margin:4.4cqw 0 4.6cqw;font-size:4.05cqw;line-height:1.3}
+.datos>div{padding:0 3.2cqw}.datos>div:first-child{text-align:right;border-right:1px solid var(--linea)}.datos>div:last-child{text-align:left}
+.datos .script{font-size:7.6cqw;line-height:1;margin-bottom:1.4cqw}
+.tarjeta .rsvp{font-size:2.95cqw;line-height:1.5;letter-spacing:.04em}
+
+/* ---- Cuenta regresiva sobre papel vegetal ---- */
+.vegetal{background:rgba(255,253,248,.8);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);box-shadow:0 10px 26px -10px rgba(70,48,14,.4);padding:26px 16px 24px;text-align:center}
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);margin:10px auto 18px;max-width:400px}
+.cuenta div+div{border-left:1px solid var(--linea)}
+.cuenta b{display:block;font:400 40px/1.1 Elsie,serif;color:var(--tinta);font-variant-numeric:lining-nums}
+.cuenta span{font-size:16px}
+.vegetal .script{font-size:36px}
+
+/* ---- Pliego largo ---- */
+.pliego{padding:0 0 46px;text-align:center}
+.bloque{padding:52px 26px 0}
+.bloque h2{font-size:46px;margin-bottom:14px}
+.cita{font:400 23px/1.45 Elsie,serif;color:var(--tinta);text-wrap:balance;max-width:17em;margin:0 auto 10px}
+.familia{display:grid;grid-template-columns:1fr 1fr;margin-top:36px}
+.familia div{padding:4px 14px}.familia div+div{border-left:1px solid var(--linea)}
+.familia .slab{font-size:13.5px;margin-bottom:8px}
+.familia p{font:400 20px/1.4 Elsie,serif;color:var(--tinta)}
+.lugar{margin-top:22px}.lugar+.lugar{margin-top:44px}
+.lugar h3{font-size:25px;line-height:1.25;margin:16px 0 4px}
+.lugar .hora{font-size:14.5px;margin-bottom:4px}
+.mapa{display:block;width:100%;height:auto;border-radius:200px 200px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;margin-top:16px;border:1px solid var(--linea);background:none;color:var(--tinta);font:500 18px/1.2 "Barlow Semi Condensed",sans-serif;text-decoration:none;cursor:pointer;border-radius:0}
+.btn:hover{background:var(--arena)}
+.btn.lleno{background:var(--tinta);border-color:var(--tinta);color:#fff;width:100%}.btn.lleno:hover{background:#5f4512}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.programa{list-style:none;padding:0;margin:20px auto 0;max-width:350px;text-align:left}
+.programa li{display:grid;grid-template-columns:78px 1fr;gap:20px}
+.programa time{font:400 25px/1.2 Elsie,serif;color:var(--tinta);text-align:right;font-variant-numeric:lining-nums}
+.programa div{border-left:1px solid var(--linea);padding:0 0 26px 20px;position:relative}
+.programa li:last-child div{padding-bottom:0}
+.programa div::before{content:"";position:absolute;left:-5px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--papel);border:1px solid var(--tinta)}
+.programa b{font-weight:500;font-size:20px;color:var(--tinta);display:block}
+.galeria{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:8px;margin-top:20px}
+.galeria img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}.galeria img:last-child{object-position:50% 78%}.galeria img:first-child{grid-row:1/3;aspect-ratio:3/4.4}
+.bloque p.t{max-width:25em;margin:0 auto;text-wrap:pretty}
+.tonos{display:flex;justify-content:center;gap:12px;margin-top:20px}
+.tonos i{width:42px;height:42px;border-radius:50%;border:1px solid rgba(117,87,26,.35)}
+.qr{width:168px;height:168px;display:block;margin:20px auto 0;padding:10px;background:#fff;border:1px solid var(--linea)}
+form{margin:20px auto 0;max-width:380px;text-align:left;display:grid;gap:16px}
+label,legend{font-weight:500;color:var(--tinta);display:block;margin-bottom:5px;padding:0}
+input[type=text],select{width:100%;min-height:50px;padding:10px 12px;font:inherit;color:var(--texto);background:#fff;border:1px solid var(--linea);border-radius:0}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+fieldset{border:0;padding:0;min-width:0}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.op label{margin:0;position:relative}
+.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.op span{display:grid;place-items:center;min-height:50px;border:1px solid var(--linea);background:#fff}
+.op input:checked+span{background:var(--arena);border-color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}
+.op input:focus-visible+span{outline:2px solid var(--tinta);outline-offset:3px}
+.aviso{min-height:1.5em;text-align:center;font-weight:500}
+.fin{padding-top:44px}.fin .script{font-size:52px}
+
+/* ---- Envoltura de papel vegetal ---- */
+#envoltura{position:fixed;inset:0;height:100lvh;z-index:10;border:0;background:none;padding:0;width:100%;cursor:pointer;color:var(--tinta);overflow:hidden}
+#envoltura::before,#envoltura::after{content:"";position:absolute;top:0;bottom:0;width:53%;background:linear-gradient(100deg,rgba(255,253,248,.72),rgba(250,245,234,.6) 60%,rgba(255,254,250,.8));-webkit-backdrop-filter:blur(3.5px);backdrop-filter:blur(3.5px);transition:transform 1.5s cubic-bezier(.65,0,.2,1)}
+#envoltura::before{left:0;box-shadow:3px 0 14px rgba(70,48,14,.28);z-index:1}
+#envoltura::after{right:0}
+#envoltura .sello{position:absolute;z-index:2;left:50%;top:50vh;top:50svh;transform:translate(-50%,-50%);display:grid;justify-items:center;transition:opacity .45s,transform .6s}
+.medalla{width:132px;height:132px;filter:drop-shadow(0 6px 9px rgba(70,48,14,.42))}
+#envoltura .slab{background:var(--papel);font-size:14px;padding:9px 18px;margin-top:16px;box-shadow:0 5px 12px -4px rgba(70,48,14,.4)}
+#envoltura.abre::before{transform:translateX(-106%)}#envoltura.abre::after{transform:translateX(106%)}
+#envoltura.abre .sello{opacity:0;transform:translate(-50%,-50%) scale(.92)}
+#envoltura.fuera{display:none}
+#musica{position:fixed;right:14px;bottom:14px;z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid var(--linea);background:var(--papel);color:var(--tinta);display:grid;place-items:center;cursor:pointer;box-shadow:0 5px 12px -4px rgba(70,48,14,.5)}
+#musica svg{width:20px;fill:currentColor}#musica .no{display:none}#musica[aria-pressed=false] .no{display:block}#musica[aria-pressed=false] .si{display:none}
+.trazo{stroke-dasharray:1;stroke-dashoffset:0}
+.cerrada .trazo{stroke-dashoffset:1}
+.trazo{transition:stroke-dashoffset 3s .5s cubic-bezier(.4,0,.3,1)}
+@media(prefers-reduced-motion:reduce){#envoltura::before,#envoltura::after,.trazo{transition:none}}
+/* ?tarjeta : solo la tarjeta, para guardarla como imagen */
+.solo main{width:100vw;max-width:none;padding:0}.solo .tela,.solo #envoltura,.solo #musica,.solo main>:not(.marco){display:none}.solo .hoja{box-shadow:none}
+
+</style>
+</head>
+<body class="cerrada">
+<!-- PARA PERSONALIZAR: cambia los textos marcados con EDITAR y el bloque CONFIG al final. La foto principal es assets/bebe.jpg -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="foil" patternUnits="userSpaceOnUse" width="1000" height="400"><image href="assets/oro.jpg" width="1000" height="400" preserveAspectRatio="none"/></pattern>
+  <linearGradient id="hilo" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="260" y2="600"><stop offset="0" stop-color="#B08D45"/><stop offset=".25" stop-color="#8A6A2A"/><stop offset=".45" stop-color="#C4A25E"/><stop offset=".65" stop-color="#80601F"/><stop offset=".85" stop-color="#B8944C"/><stop offset="1" stop-color="#94732F"/></linearGradient>
+  <symbol id="rama" viewBox="0 0 260 610" overflow="visible"><g fill="none" stroke="url(#hilo)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path class="trazo" pathLength="1" d="M232.0 596.0L225.8 586.5L219.7 577.0L213.5 567.3L207.3 557.6L201.2 547.8L195.1 537.8L189.1 527.7L183.1 517.5L177.2 507.1L171.4 496.5L165.8 485.7L160.3 474.7L154.9 463.4L149.6 452.0L144.6 440.2L139.7 428.2L135.1 415.9L130.7 403.4L126.5 390.5L122.5 377.3L118.8 363.7L115.4 349.8L112.3 335.5L109.5 320.8L107.0 305.7L104.8 290.3L103.0 274.4L101.5 258.0L100.5 241.2L99.8 223.9L99.6 206.1L99.7 187.9L100.3 169.1L101.4 149.8L102.9 129.9L104.9 109.5L107.4 88.5L110.4 67.0L113.9 44.8L118.0 22.0"/><path class="trazo" pathLength="1" stroke-width="1.5" d="M207.3 557.6L201.4 547.8L195.6 537.8L189.8 527.7L184.1 517.5L178.4 507.1L172.8 496.5L167.4 485.7L162.0 474.7L156.8 463.4L151.8 452.0L146.9 440.2L142.1 428.2L137.5 415.9L133.2 403.4L129.0 390.5L125.1 377.3L121.4 363.7L118.0 349.8L114.8 335.5L111.9 320.8L109.3 305.7L107.1 290.3L105.1 274.4L103.5 258.0L102.3 241.2L101.4 223.9L101.0 206.1L100.9 187.9L101.3 169.1L102.1 149.8L103.4 129.9L105.1 109.5"/><path stroke-width="2" d="M195.1 537.8Q186.2 535.7 177.6 532.8M177.6 532.8C165.5 547.3 143.3 536.7 122.0 517.7M179.8 532.4C172.0 514.1 147.5 511.4 119.8 518.1M174.7 531.9Q155.5 524.5 135.2 521.2M181.4 514.5Q183.6 503.0 186.9 491.8M186.9 491.8C168.4 477.3 179.0 447.8 202.7 419.4M187.4 494.0C209.8 483.3 212.1 451.8 202.2 417.2M187.6 488.9Q195.6 462.8 199.0 436.6M168.2 490.3Q158.7 488.3 149.4 485.8M149.4 485.8C137.2 501.5 112.6 493.5 89.5 471.9M151.5 485.3C142.7 465.1 116.4 464.2 87.4 472.4M146.4 485.1Q125.5 478.0 103.7 475.2M155.6 465.0Q158.0 455.9 161.5 447.0M161.5 447.0C147.6 434.2 158.3 411.1 178.6 389.5M161.8 449.2C180.0 441.4 183.8 416.1 178.3 387.3M162.4 444.2Q170.7 424.3 174.7 403.2M143.9 438.5Q132.9 435.8 122.7 430.6M122.7 430.6C106.9 446.1 79.9 432.4 54.6 408.5M125.0 430.4C117.7 406.5 87.1 402.4 52.4 408.7M119.9 429.5Q95.9 419.1 70.8 413.5M140.0 428.9Q135.3 421.2 130.2 413.7M130.2 413.7C114.8 414.7 101.4 394.7 99.7 365.3M132.2 414.9C138.6 395.8 119.7 379.3 97.8 364.2M128.6 411.2Q119.4 393.0 106.9 376.8M133.2 410.6Q138.6 402.9 142.2 394.2M142.2 394.2C131.1 379.1 144.3 357.8 173.2 343.4M142.2 396.4C163.4 393.4 171.8 369.4 173.2 341.2M143.7 391.6Q156.2 374.2 165.7 355.4M123.6 381.1Q115.3 377.0 106.5 374.1M106.5 374.1C93.2 386.4 70.8 376.2 53.0 350.7M108.7 373.9C103.0 354.1 77.8 350.8 50.7 350.8M103.7 373.0Q85.3 363.0 65.6 356.3M115.4 349.8Q121.7 340.4 128.6 331.4M128.6 331.4C119.0 312.8 136.1 287.9 169.8 272.7M128.3 333.6C153.6 333.1 167.4 305.8 170.2 270.5M130.4 329.0Q147.2 308.7 160.1 286.6M112.9 338.4Q112.5 329.3 112.0 320.3M112.0 320.3C97.3 313.4 97.1 289.3 109.5 263.0M113.1 322.2C128.1 308.9 121.5 285.1 108.4 261.0M111.9 317.3Q112.9 296.8 110.1 276.5M108.7 316.6Q100.6 312.3 92.7 307.7M92.7 307.7C78.7 317.3 57.6 305.0 41.7 280.2M94.9 307.8C91.0 288.6 67.1 281.4 39.4 280.1M90.0 306.3Q72.9 294.7 53.7 286.7M103.7 281.2Q108.5 275.0 114.2 269.7M114.2 269.7C108.2 255.4 123.6 241.3 146.2 232.0M113.6 271.9C130.7 272.4 142.0 254.6 146.8 229.9M116.3 267.5Q129.0 255.9 138.7 241.0M100.6 243.6Q93.5 237.5 87.5 230.4M87.5 230.4C70.6 236.2 54.1 217.4 44.6 189.6M89.6 231.1C92.9 209.7 70.3 197.0 42.5 188.9M85.4 228.2Q71.7 212.1 54.9 199.2M100.0 229.9Q99.0 222.4 96.5 215.4M96.5 215.4C84.6 211.8 80.5 192.3 87.4 168.9M98.0 217.1C107.2 203.9 98.6 185.5 86.0 167.2M95.8 212.4Q94.4 196.1 89.5 180.0M99.5 203.6Q105.7 197.6 111.8 191.7M111.8 191.7C106.1 175.6 123.9 161.3 150.7 154.1M111.1 193.8C129.3 195.5 144.2 178.1 151.4 152.0M114.0 189.6Q129.0 177.8 141.5 163.0M100.7 160.9Q94.4 155.9 89.0 150.0M89.0 150.0C73.9 156.5 60.8 139.2 50.8 116.7M91.1 150.6C92.5 132.5 73.4 121.8 48.6 116.1M86.8 148.0Q75.0 134.7 59.9 124.5M104.3 115.4Q112.1 109.4 118.7 102.0M118.7 102.0C113.0 83.8 133.4 67.2 166.0 61.2M117.9 104.1C138.9 106.9 154.5 85.1 166.8 59.2M120.9 100.0Q139.0 86.5 154.7 70.8M110.4 67.0Q104.8 61.3 100.0 55.0M100.0 55.0C85.7 58.6 71.9 42.6 66.1 17.8M102.0 55.8C105.7 37.7 87.8 25.2 64.1 16.9M98.0 52.7Q87.9 38.4 74.2 26.6M115.5 35.7Q116.3 27.8 119.0 20.3M119.0 20.3C105.7 10.5 111.6 -9.8 127.8 -29.1M119.5 22.5C135.1 14.5 135.2 -7.2 127.2 -31.3M119.6 17.4Q125.0 0.7 125.8 -17.4"/></g></symbol>
+  <symbol id="cruz" viewBox="0 0 96 140" overflow="visible">
+    <path fill="url(#foil)" d="M39 0H57V38H96V54H57V140H39V54H0V38H39Z"/>
+    <g fill="none" stroke="#5F7059" stroke-width="1.8" stroke-linecap="round"><path d="M40 100C70 88 28 66 52 48C62 40 66 26 62 12"/><path d="M52 48C42 40 34 34 24 32"/></g>
+    <g fill="#7F8F78"><path d="M48 94c10-6 20-3 24 4c-9 5-19 3-24-4Z"/><path d="M46 82c-10 1-18-5-19-14c10-1 18 5 19 14Z"/><path d="M45 68c8-8 18-8 24-3c-6 8-16 10-24 3Z"/><path d="M60 38c10-3 18 1 21 8c-9 4-18 0-21-8Z"/><path d="M30 34c-3-9 1-17 8-20c3 9 0 17-8 20Z"/></g>
+    <g fill="#A9B7A0"><path d="M42 60c-9-1-14-8-13-16c9 1 14 8 13 16Z"/><path d="M63 26c-9-3-13-11-10-19c8 3 12 11 10 19Z"/><path d="M63 22c3-9 11-12 18-9c-2 8-10 12-18 9Z"/><path d="M26 33c-8 4-15 1-18-5c7-4 15-2 18 5Z"/></g>
+  </symbol>
+</defs></svg>
+<div class="tela"></div>
+
+<main>
+  <!-- ============ TARJETA ============ -->
+  <div class="marco"><section class="hoja tarjeta" aria-label="Invitación">
+    <svg class="rama i" viewBox="0 0 260 610" aria-hidden="true"><use href="#rama"/></svg>
+    <svg class="rama d" viewBox="0 0 260 610" aria-hidden="true"><use href="#rama"/></svg>
+    <svg class="cruz" viewBox="0 0 96 140" aria-hidden="true"><use href="#cruz"/></svg>
+    <!-- EDITAR: foto --><img class="arco" src="assets/bebe.jpg" alt="Emiliano sonriendo" width="900" height="1160">
+    <svg class="titulo" viewBox="0 0 883 212" role="img" aria-label="Bautizo"><path fill="url(#foil)" d="M98.2 150L98.2 150L50.4 150L50.4 146.8L65 146.8L65 23.2L50.4 23.2L50.4 20L95.8 20Q124.4 20 136.7 26Q149 32 149 46.9Q149 61.8 139.6 69.4Q130.2 77 114.8 78.4L114.8 78.4L114.8 79.6Q132.2 80 143 87.8Q153.8 95.6 153.8 111L153.8 111Q153.8 150 98.2 150ZM95.2 146.8Q113.8 146.8 122.6 138.6Q131.4 130.4 131.4 112.6Q131.4 94.8 121.4 88Q111.4 81.2 90.4 81.2L90.4 81.2L85.8 81.2L85.8 146.8L95.2 146.8ZM91.4 78Q108.8 78 117.7 71.1Q126.6 64.2 126.6 49.1Q126.6 34 118.7 28.6Q110.8 23.2 94.4 23.2L94.4 23.2L85.8 23.2L85.8 78L91.4 78ZM210.4 101.6L204 120.4Q201.8 126.4 201.8 132.1Q201.8 137.8 203.9 140.8Q206 143.8 210.6 145L210.6 145Q217.6 146.8 229.2 146.8L229.2 146.8L232.6 146.8L232.6 150L173.4 150L173.4 146.8Q184 146.8 189.5 140.9Q195 135 199.2 122.4L199.2 122.4L231.8 28.2Q233.2 23.8 234.4 21.6L234.4 21.6Q237.2 16 243.6 16L243.6 16L244.2 16L284.6 146.8L298.8 146.8L298.8 150L247.6 150L247.6 146.8L262.4 146.8L248.6 101.6L210.4 101.6ZM231.2 44.8L230 44.8L211.6 98.4L247.6 98.4L231.2 44.8ZM328.6 88.4L328.6 23.2L314 23.2L314 20L366 20L366 23.2L349.4 23.2L349.4 88.4Q349.4 116.4 352.2 126.4L352.2 126.4Q355.6 138.6 361.6 143.2L361.6 143.2Q369.8 149.4 379.8 149.4Q389.8 149.4 395.8 146Q401.8 142.6 405.2 137.3Q408.6 132 410.6 124L410.6 124Q413.8 111 413.8 91.4L413.8 91.4L413.8 48.6Q413.8 34 408.3 28.6Q402.8 23.2 388.2 23.2L388.2 23.2L386.8 23.2L386.8 20L444 20L444 23.2Q429.4 23.2 423.6 28.7Q417.8 34.2 417.8 48.6L417.8 48.6L417.8 84.4Q417.8 114.8 413.8 127.6L413.8 127.6Q409.4 141 401.8 146.8L401.8 146.8Q392.4 154 378 154Q363.6 154 353.9 149.3Q344.2 144.6 338.6 135.4L338.6 135.4Q328.6 118.6 328.6 88.4L328.6 88.4ZM526.8 150L474.8 150L474.8 146.8L489.4 146.8L489.4 23.2Q471 23.2 462.2 29.2L462.2 29.2Q455 33.8 452.4 50L452.4 50Q451.4 56.4 450.8 67.6L450.8 67.6L447.6 67.6L449.6 20L550 20L552 67.6L548.8 67.6Q547.8 47.8 544.7 39.8Q541.6 31.8 537.4 29.2L537.4 29.2Q528.6 23.2 510.2 23.2L510.2 23.2L510.2 146.8L526.8 146.8L526.8 150ZM583.4 146.8L583.4 23.2L568.8 23.2L568.8 20L620.8 20L620.8 23.2L604.2 23.2L604.2 146.8L620.8 146.8L620.8 150L568.8 150L568.8 146.8L583.4 146.8ZM642.4 20L734.2 20L734.2 23.2L660.2 146.8L686.8 146.8Q702.0 146.8 710.2 145.2Q718.4 143.6 723.6 138.2Q728.8 132.8 730.5 124.7Q732.2 116.6 733 101L733 101L736.2 101L734.2 150L637.0 150L637.0 146.8L711 23.2L684.2 23.2Q671.2 23.2 664.0 24.7Q656.8 26.2 652.5 31.1Q648.2 36 646.9 43.2Q645.6 50.4 645.6 63.6L645.6 63.6L642.4 63.6L642.4 20ZM852.7 133.9Q837.8 154 811 154Q784.2 154 769.3 133.9Q754.4 113.8 754.4 84.8Q754.4 55.8 769.6 35.9Q784.8 16 811 16Q837.2 16 852.4 35.9Q867.6 55.8 867.6 84.8Q867.6 113.8 852.7 133.9ZM788.8 139.9Q792.2 145.2 797.8 147.7Q803.4 150.2 810.9 150.2Q818.4 150.2 823.9 147.6Q829.4 145 832.8 139.8Q836.2 134.6 838.4 128.9Q840.6 123.2 841.6 114.8Q842.6 106.4 842.9 100Q843.2 93.6 843.2 84.4Q843.2 75.2 842.9 68.9Q842.6 62.6 841.6 54.3Q840.6 46 838.4 40.5Q836.2 35 832.8 29.9Q829.4 24.8 823.9 22.3Q818.4 19.8 811 19.8Q803.6 19.8 798.1 22.3Q792.6 24.8 789.2 29.9Q785.8 35 783.6 40.5Q781.4 46 780.4 54.4L780.4 54.4Q778.8 67.6 778.8 80.9Q778.8 94.2 779 100.3Q779.2 106.4 780.1 115.1Q781 123.8 783.2 129.2Q785.4 134.6 788.8 139.9Z"/><path fill="url(#foil)" d="M85.9 146.5L80.2 146.7L74.6 147.0L69.1 147.2L63.7 147.4L58.5 147.7L53.3 148.0L48.4 148.3L43.6 148.7L39.0 149.1L34.6 149.7L30.3 150.3L26.3 151.1L22.5 152.0L19.0 153.1L15.7 154.3L12.6 155.7L9.8 157.4L7.3 159.3L5.1 161.5L3.3 164.0L1.9 166.7L1.0 169.7L0.7 172.9L0.8 176.3L1.4 179.6L2.4 182.6L3.8 185.3L5.5 187.7L7.6 189.8L9.8 191.5L12.3 192.9L14.9 194.0L17.7 194.8L20.6 195.4L23.5 195.7L26.5 195.7L29.5 195.5L32.6 195.0L35.7 194.3L38.7 193.4L41.7 192.3L44.7 190.8L47.5 189.2L50.3 187.3L52.9 185.1L55.4 182.7L57.7 180.0L59.8 177.1L62.0 173.3L63.6 169.8L64.7 166.4L65.3 163.3L65.4 160.3L65.1 157.6L64.5 155.1L63.4 152.8L62.1 150.9L60.6 149.4L58.8 148.2L56.8 147.5L54.7 147.2L52.6 147.6L50.6 148.7L49.1 150.4L48.3 152.6L48.2 154.9L48.5 157.4L49.4 160.0L50.8 162.9L52.7 166.1L55.2 169.6L58.3 173.5L65.5 180.6L73.6 186.9L82.3 192.3L91.8 196.9L101.9 200.7L112.5 203.9L123.6 206.4L135.1 208.4L147.0 209.8L159.3 210.7L171.8 211.1L184.5 211.1L197.4 210.8L210.3 210.1L223.3 209.1L236.2 207.8L249.1 206.3L261.7 204.7L274.2 202.9L286.3 201.0L298.1 199.0L309.4 197.0L320.3 195.0L330.6 193.1L337.8 191.8L344.7 190.6L351.5 189.6L358.1 188.7L364.5 188.0L370.7 187.4L376.7 187.0L382.6 186.7L388.3 186.6L393.8 186.6L399.1 186.8L404.2 187.1L409.1 187.6L413.9 188.3L418.5 189.1L422.8 190.1L427.0 191.3L431.0 192.7L434.9 194.3L438.5 196.0L441.9 198.0L445.1 200.2L448.1 202.5L451.0 205.1L453.0 202.9L450.2 200.2L447.0 197.6L443.7 195.2L440.2 192.9L436.5 190.9L432.6 189.0L428.5 187.3L424.1 185.7L419.6 184.4L414.9 183.2L409.9 182.2L404.8 181.4L399.5 180.8L394.0 180.4L388.3 180.1L382.4 180.1L376.4 180.3L370.2 180.7L363.8 181.2L357.2 182.0L350.5 182.9L343.6 184.1L336.6 185.4L329.4 186.9L319.1 189.1L308.3 191.3L297.1 193.6L285.4 195.8L273.3 198.0L261.0 200.1L248.5 202.0L235.8 203.7L222.9 205.2L210.1 206.5L197.2 207.4L184.5 207.9L171.9 208.0L159.5 207.6L147.3 206.8L135.5 205.4L124.2 203.4L113.3 200.8L102.9 197.6L93.2 193.7L84.2 189.0L75.8 183.7L68.3 177.5L61.7 170.5L59.0 166.8L57.0 163.5L55.6 160.6L54.7 158.2L54.3 156.3L54.3 154.9L54.5 154.1L54.7 153.9L54.8 153.9L54.7 154.0L54.8 154.0L55.2 154.0L55.7 154.2L56.5 154.6L57.3 155.3L58.0 156.2L58.8 157.4L59.4 158.9L59.8 160.7L59.9 162.9L59.7 165.4L59.1 168.2L57.9 171.4L56.2 174.9L54.5 177.7L52.6 180.3L50.5 182.6L48.3 184.7L45.8 186.6L43.2 188.2L40.5 189.5L37.7 190.6L34.9 191.4L32.1 192.0L29.3 192.3L26.5 192.3L23.8 192.1L21.3 191.6L18.9 190.9L16.6 190.0L14.6 188.8L12.8 187.5L11.2 186.0L9.9 184.3L8.9 182.5L8.1 180.4L7.5 178.2L7.2 175.7L7.3 173.3L7.6 171.2L8.2 169.2L9.1 167.5L10.3 165.8L11.7 164.3L13.6 162.8L15.7 161.3L18.2 160.0L21.1 158.7L24.2 157.5L27.7 156.4L31.4 155.4L35.4 154.5L39.6 153.7L44.1 152.9L48.8 152.3L53.7 151.7L58.7 151.2L63.9 150.8L69.3 150.4L74.8 150.1L80.4 149.8L86.1 149.5ZM445 204a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z"/></svg>
+    <p class="slab invita">Acompáñanos a celebrar<br>el bautizo de nuestro hijo</p>
+    <!-- EDITAR: nombre, fecha y lugares --><h1 class="script">Emiliano Vega</h1>
+    <div class="fecha elsie"><span class="f1">SÁBADO 8 DE MAYO</span><i></i><span>2027</span><i></i></div>
+    <div class="datos">
+      <div><p class="script">Misa</p>A las 12:00 p. m.<br>Parroquia de la Santa Cruz del Olivar<br>Calle del Olivo 12, Centro</div>
+      <div><p class="script">Fiesta</p>A las 2:00 p. m.<br>Jardín Los Almendros<br>Camino Real 208,<br>Las Huertas</div>
+    </div>
+    <p class="slab rsvp">Confirma tu asistencia<br>antes del 24 de abril</p>
+  </section></div>
+
+  <!-- ============ CUENTA REGRESIVA ============ -->
+  <section class="vegetal">
+    <h2 class="script" id="tituloCuenta">Ya falta poco</h2>
+    <div class="cuenta" id="cuenta"><div><b id="d">0</b><span>días</span></div><div><b id="h">0</b><span>horas</span></div><div><b id="m">0</b><span>min</span></div><div><b id="s">0</b><span>seg</span></div></div>
+    <button class="btn" id="calendario" type="button" style="margin-top:0">Guardar en mi calendario</button>
+  </section>
+
+  <div class="hoja pliego">
+    <section class="bloque">
+      <p class="cita">Dejen que los niños vengan a mí, porque de ellos es el reino de los cielos.</p>
+      <p>Mateo 19, 14</p>
+      <!-- EDITAR: papás y padrinos -->
+      <div class="familia">
+        <div><h3 class="slab" style="font-weight:400">Mis papás</h3><p>Mariana Soto<br>Andrés Vega</p></div>
+        <div><h3 class="slab" style="font-weight:400">Mis padrinos</h3><p>Lucía Ferrer<br>Daniel Soto</p></div>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2 class="script">Dónde es</h2>
+      <!-- EDITAR: lugares. Los botones de mapa toman el enlace de CONFIG -->
+      <div class="lugar">
+        <svg class="mapa" viewBox="0 0 500 330" role="img" aria-label="Mapa ilustrado de la parroquia"><rect width="500" height="330" fill="#EDE4D3"/><path d="M0 250C120 220 190 300 330 262S450 230 500 246V330H0Z" fill="#D5DCCB"/><g stroke="#FBFAF7" fill="none"><path d="M-10 214C130 190 330 236 510 176" stroke-width="17"/><path d="M130 -10C150 110 120 220 176 340M372 -10C352 110 392 220 366 340" stroke-width="10"/><path d="M-10 110C160 100 330 124 510 84" stroke-width="8"/></g><g fill="none" stroke="#A88643" stroke-width="2" stroke-linejoin="round"><path fill="#FBFAF7" d="M206 186V118L250 84L294 118V186ZM236 186V156a14 14 0 0 1 28 0V186M250 84V56M240 66H260"/><circle cx="250" cy="122" r="9"/><path fill="#FBFAF7" d="M294 186V128H322V186ZM294 128L308 106L322 128"/></g><g fill="#A9B7A0"><circle cx="86" cy="160" r="13"/><circle cx="66" cy="172" r="10"/><circle cx="430" cy="140" r="14"/><circle cx="452" cy="150" r="10"/><circle cx="90" cy="280" r="12"/></g><text x="250" y="222" text-anchor="middle" font-family="Barlow Semi Condensed,sans-serif" font-size="17" fill="#75571A">Calle del Olivo</text></svg>
+        <h3 class="elsie">Parroquia de la Santa Cruz del Olivar</h3>
+        <p class="slab hora">Misa, 12:00 p. m.</p><p>Calle del Olivo 12, Centro</p>
+        <a class="btn" data-mapa="misa" href="#">Cómo llegar</a>
+      </div>
+      <div class="lugar">
+        <svg class="mapa" viewBox="0 0 500 330" role="img" aria-label="Mapa ilustrado del jardín"><rect width="500" height="330" fill="#E3E6D8"/><path d="M0 0H500V92C380 130 180 70 0 118Z" fill="#EDE4D3"/><g stroke="#FBFAF7" fill="none"><path d="M-10 236C150 262 320 196 510 234" stroke-width="17"/><path d="M96 -10C120 100 70 230 110 340M410 -10C392 120 440 210 408 340" stroke-width="10"/></g><g fill="none" stroke="#A88643" stroke-width="2" stroke-linejoin="round"><path fill="#FBFAF7" d="M176 128L250 74L324 128C312 142 299 142 287 128C275 142 262 142 250 128C238 142 225 142 213 128C201 142 188 142 176 128Z"/><path d="M190 138V204M310 138V204M250 74V56"/><path fill="#FBFAF7" d="M250 56L272 63L250 70Z"/><path fill="#FBFAF7" d="M222 180H278V188H222ZM230 188V204M270 188V204"/></g><g fill="#A9B7A0"><circle cx="146" cy="176" r="17"/><circle cx="126" cy="190" r="12"/><circle cx="356" cy="170" r="17"/><circle cx="376" cy="184" r="12"/><circle cx="180" cy="296" r="13"/><circle cx="330" cy="290" r="15"/><circle cx="460" cy="290" r="12"/></g><text x="250" y="244" text-anchor="middle" font-family="Barlow Semi Condensed,sans-serif" font-size="17" fill="#75571A">Camino Real</text></svg>
+        <h3 class="elsie">Jardín Los Almendros</h3>
+        <p class="slab hora">Fiesta, 2:00 p. m.</p><p>Camino Real 208, Las Huertas</p>
+        <a class="btn" data-mapa="fiesta" href="#">Cómo llegar</a>
+      </div>
+      <p class="aviso" id="avisoMapa" role="status" style="margin-top:14px"></p>
+    </section>
+
+    <section class="bloque" style="padding-top:26px">
+      <h2 class="script">El día</h2>
+      <!-- EDITAR: programa -->
+      <ol class="programa">
+        <li><time>12:00</time><div><b>Misa de bautizo</b>Llega 15 minutos antes</div></li>
+        <li><time>1:00</time><div><b>Fotos y bolo</b>En el atrio, al salir</div></li>
+        <li><time>2:00</time><div><b>Comida</b>En el jardín</div></li>
+        <li><time>4:30</time><div><b>Pastel y mesa de dulces</b>Con brindis de los padrinos</div></li>
+        <li><time>5:30</time><div><b>Piñata</b>Para los más chiquitos</div></li>
+      </ol>
+    </section>
+
+    <!-- EDITAR: galería de fotos -->
+    <section class="bloque">
+      <h2 class="script">Sus primeros meses</h2>
+      <div class="galeria">
+        <img src="assets/galeria-1.jpg" alt="Emiliano sentado sobre una alfombra blanca" loading="lazy">
+        <img src="assets/manos.jpg" alt="Manos de sus papás sosteniendo sus pies de recién nacido" loading="lazy">
+        <img src="assets/peluches.jpg" alt="Canasta con un oso y un borrego de peluche" loading="lazy">
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2 class="script">Qué ponerte</h2>
+      <p class="t">Ropa cómoda y formal en tonos claros. La fiesta es sobre pasto, así que mejor sin tacón delgado.</p>
+      <div class="tonos" aria-label="Tonos sugeridos: marfil, arena, salvia y azul claro"><i style="background:#F3EDE0"></i><i style="background:#D9C7A5"></i><i style="background:#A9B7A0"></i><i style="background:#BFD0DA"></i></div>
+    </section>
+
+    <section class="bloque">
+      <h2 class="script">Regalos</h2>
+      <p class="t">Tu compañía es lo que más queremos. Si deseas darle un detalle, tendremos un cofre para sobres en la entrada del jardín.</p>
+    </section>
+
+    <section class="bloque">
+      <h2 class="script">Tus fotos</h2>
+      <p class="t">Escanea el código y comparte las fotos que tomes en el bautizo.</p>
+      <img class="qr" src="assets/qr.png" alt="Código QR del álbum" loading="lazy">
+      <a class="btn" id="album" href="#">Subir mis fotos</a>
+      <p class="aviso" id="avisoAlbum" role="status" style="margin-top:10px"></p>
+    </section>
+
+    <section class="bloque" id="confirmar" style="padding-top:26px">
+      <h2 class="script">¿Nos acompañas?</h2>
+      <p>Confirma antes del 24 de abril.</p>
+      <form id="rsvp" novalidate>
+        <div><label for="nombre">Nombre o familia</label><input type="text" id="nombre" autocomplete="name"></div>
+        <fieldset><legend>Asistencia</legend><div class="op"><label><input type="radio" name="va" value="si"><span>Ahí estaremos</span></label><label><input type="radio" name="va" value="no"><span>No podremos ir</span></label></div></fieldset>
+        <div class="dos" id="cuantos"><div><label for="adultos">Adultos</label><select id="adultos"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><div><label for="ninos">Niños</label><select id="ninos"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+        <button class="btn lleno" type="submit" style="margin-top:4px">Confirmar por WhatsApp</button>
+        <p class="aviso" id="avisoRsvp" role="status"></p>
+      </form>
+    </section>
+
+    <section class="bloque fin"><p>Te esperamos con mucho cariño</p><p class="script">Emiliano</p></section>
+  </div>
+</main>
+
+<button id="envoltura" type="button" aria-label="Abrir la invitación">
+  <span class="sello"><svg class="medalla" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="68" fill="url(#foil)"/><circle cx="70" cy="70" r="59" fill="#FBFAF7"/><circle cx="70" cy="70" r="55" fill="none" stroke="#A88643"/><use href="#cruz" x="43" y="30" width="54" height="80"/></svg><span class="slab">Toca para abrir</span></span>
+</button>
+<button id="musica" type="button" aria-pressed="false" aria-label="Música" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="si" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="no" d="M9 4v10.6A3.6 3.6 0 1 0 11 18V8.5l7-1.6v6.2A3.6 3.6 0 1 0 20 16.5V2z"/></svg></button>
+
+<script>
+/* ================= CONFIG: EDITAR ================= */
+const CONFIG = {
+  bebe: 'Emiliano',
+  inicio: '2027-05-08T12:00:00-06:00',
+  fin: '2027-05-08T19:00:00-06:00',
+  lugar: 'Parroquia de la Santa Cruz del Olivar, Calle del Olivo 12, Centro',
+  whatsapp: '',              // con lada y sin signos, ej. 5215512345678. Vacío = modo ejemplo
+  mapas: { misa: '', fiesta: '' }, // enlaces de Google Maps. Vacío = modo ejemplo
+  album: ''                  // enlace del álbum de fotos. Vacío = modo ejemplo
+};
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+if (q.has('tarjeta')) { document.documentElement.classList.add('solo'); document.body.classList.remove('cerrada'); }
+
+/* ---- Abrir ---- */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+$('envoltura').onclick = () => {
+  if ($('envoltura').classList.contains('abre')) return;
+  $('envoltura').classList.add('abre'); document.body.classList.remove('cerrada');
+  $('musica').hidden = false; tocar(true);
+  setTimeout(() => $('envoltura').classList.add('fuera'), 1600);
+};
+
+/* ---- Cuenta regresiva ---- */
+const t0 = +new Date(CONFIG.inicio), t1 = +new Date(CONFIG.fin);
+function tic() {
+  const r = t0 - Date.now();
+  if (r <= 0) { $('cuenta').style.display = 'none'; $('tituloCuenta').textContent = Date.now() < t1 ? 'Hoy es el gran día' : 'Gracias por acompañarnos'; $('calendario').hidden = true; clearInterval(reloj); return; }
+  $('d').textContent = Math.floor(r / 864e5); $('h').textContent = Math.floor(r / 36e5) % 24;
+  $('m').textContent = Math.floor(r / 6e4) % 60; $('s').textContent = Math.floor(r / 1e3) % 60;
+}
+const reloj = setInterval(tic, 1000); tic();
+
+$('calendario').onclick = () => {
+  const f = t => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, ''), e = s => s.replace(/([,;\\])/g, '\\$1');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invitacion//ES', 'BEGIN:VEVENT', 'UID:bautizo-' + t0, 'DTSTAMP:' + f(Date.now()), 'DTSTART:' + f(t0), 'DTEND:' + f(t1), 'SUMMARY:' + e('Bautizo de ' + CONFIG.bebe), 'LOCATION:' + e(CONFIG.lugar), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'bautizo-' + CONFIG.bebe.toLowerCase() + '.ics'; a.click();
+};
+
+/* ---- Enlaces (en modo ejemplo solo explican) ---- */
+function enlace(a, url, aviso, texto) {
+  if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+  else a.onclick = e => { e.preventDefault(); $(aviso).textContent = texto; };
+}
+document.querySelectorAll('[data-mapa]').forEach(a => enlace(a, CONFIG.mapas[a.dataset.mapa], 'avisoMapa', 'Esto es un ejemplo. En tu invitación se abre Google Maps.'));
+enlace($('album'), CONFIG.album, 'avisoAlbum', 'Esto es un ejemplo. En tu invitación se abre tu álbum.');
+
+/* ---- Confirmación ---- */
+document.querySelectorAll('[name=va]').forEach(r => r.onchange = () => { $('cuantos').hidden = r.value === 'no'; $('cuantos').style.display = r.value === 'no' ? 'none' : ''; });
+$('rsvp').onsubmit = e => {
+  e.preventDefault();
+  const n = $('nombre').value.trim(), v = document.querySelector('[name=va]:checked'), av = $('avisoRsvp');
+  if (!n) { av.textContent = 'Escribe tu nombre o el de tu familia.'; $('nombre').focus(); return; }
+  if (!v) { av.textContent = 'Elige si nos acompañas o no.'; return; }
+  if (!CONFIG.whatsapp) { av.textContent = 'Esto es un ejemplo. En tu invitación, la respuesta llega a tu WhatsApp.'; return; }
+  const m = v.value === 'si' ? `Hola, soy ${n}. Confirmo que vamos al bautizo de ${CONFIG.bebe}: ${$('adultos').value} adultos y ${$('ninos').value} niños.` : `Hola, soy ${n}. Gracias por la invitación al bautizo de ${CONFIG.bebe}, pero no podremos ir.`;
+  av.textContent = ''; location.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
+};
+
+/* ---- Música: canción de cuna de Brahms (dominio público) en cajita musical ---- */
+let ctx, sal, prox, vuelta;
+const N = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, hz = s => 261.63 * 2 ** ((N[s[0]] + 12 * (+s[1] - 4)) / 12);
+const MEL = 'E5 .5,E5 .5,G5 1.5,E5 .5,E5 1,G5 2,E5 .5,G5 .5,C6 1,B5 1.5,A5 .5,A5 1,G5 1,D5 .5,E5 .5,F5 1,D5 1,D5 .5,E5 .5,F5 2,D5 .5,F5 .5,B5 .5,A5 .5,G5 1,B5 1,C6 2,C5 .5,C5 .5,C6 2,A5 .5,F5 .5,G5 2,E5 .5,C5 .5,F5 1,G5 1,A5 1,G5 2,C5 .5,C5 .5,C6 2,A5 .5,F5 .5,G5 2,E5 .5,C5 .5,F5 1,E5 1,D5 1,C5 2'.split(',').map(x => x.split(' '));
+const ACO = 'CCCCGGGCFCFCFCGC', TRI = { C: ['C4', 'G4', 'E5'], G: ['G3', 'F4', 'B4'], F: ['F3', 'C4', 'A4'] }, Q = .62;
+function nota(f, t, v, d) {
+  [[1, 1], [2, .28], [4.02, .13]].forEach(([k, a]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + d / Math.sqrt(k)); o.connect(g).connect(sal); o.start(t); o.stop(t + d + .05); });
+}
+function programar() {
+  if (ctx.currentTime < prox - 1.5) return;
+  let t = prox; MEL.forEach(([n, d]) => { nota(hz(n), t, .16, 2); t += d * Q; });
+  [...ACO].forEach((c, i) => TRI[c].forEach((n, j) => nota(hz(n), prox + (1 + i * 3 + j) * Q, .05, 1.8)));
+  prox += 50 * Q;
+}
+function tocar(si) {
+  try {
+    if (!ctx) { ctx = new (window.AudioContext || webkitAudioContext)(); sal = ctx.createGain(); sal.gain.value = .8; sal.connect(ctx.destination); prox = ctx.currentTime + .9; programar(); vuelta = setInterval(programar, 500); }
+    si ? ctx.resume() : ctx.suspend(); $('musica').setAttribute('aria-pressed', si); $('musica').setAttribute('aria-label', si ? 'Pausar música' : 'Poner música');
+  } catch (e) { $('musica').hidden = true; }
+}
+$('musica').onclick = () => tocar($('musica').getAttribute('aria-pressed') !== 'true');
+document.addEventListener('visibilitychange', () => { if (ctx && $('musica').getAttribute('aria-pressed') === 'true') document.hidden ? ctx.suspend() : ctx.resume(); });
+</script>
+</body>
+</html>

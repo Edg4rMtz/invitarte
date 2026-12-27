@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Los 12 de Leo</title>
+<meta name="description" content="Te invito a mi cumpleaños. Sábado 17 de abril de 2027.">
+<meta property="og:title" content="Los 12 de Leo">
+<meta property="og:description" content="Sábado 17 de abril de 2027. Toca para abrir la invitación.">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Bowlby;src:url(assets/bowlby.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Kaushan;src:url(assets/kaushan.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:BarlowC;src:url(assets/barlow.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{--tinta:#fff;--fuerte:#D3177E;--acento:#FFD93B;--sobre:#fff;--linea:#6B3FB0;--campo:#2C1460;--tit:Bowlby;--txt:BarlowC;--peso:600;--h2:44px}
+html,main,.poster,#abre,.e{background:#1B0A3E}
+:root{color-scheme:light}
+[hidden]{display:none!important}*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}body{font-family:var(--txt),sans-serif;font-weight:var(--peso);line-height:1.5;color:var(--tinta);text-align:center;overflow-x:clip}
+body.cerrada{overflow:hidden;height:100vh;height:100dvh}
+main{position:relative;width:100%;max-width:480px;margin:0 auto;overflow:clip;box-shadow:0 0 50px rgba(0,0,0,.16)}
+img,svg{display:block;max-width:100%}.poster{position:relative;overflow:hidden;aspect-ratio:540/960;container-type:inline-size}
+.p{position:absolute;max-width:none;height:auto;transform:rotate(var(--r));animation:cae .7s calc(var(--b,0s) + var(--d)) cubic-bezier(.2,1.25,.4,1) both}
+@keyframes cae{from{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(calc(var(--r) + 35deg)) scale(1.35)}35%{opacity:1}to{opacity:1;transform:rotate(var(--r))}}
+.esp{scale:-1 1}.fon{max-width:none}.t{animation-name:sube}@keyframes sube{from{opacity:0;transform:translateY(5cqw) rotate(var(--r))}to{opacity:1;transform:rotate(var(--r))}}
+.flota{animation:cae .7s calc(var(--b,0s) + var(--d,0s)) cubic-bezier(.2,1.25,.4,1) both,flota 4.5s ease-in-out infinite alternate}@keyframes flota{from{translate:0 -5px}to{translate:0 7px}}
+.bri{animation:brilla .5s calc(var(--b,0s) + var(--d,0s)) both,titila 2.4s calc(var(--d,0s)*1.7) ease-in-out infinite alternate}@keyframes brilla{from{opacity:0;transform:scale(0) rotate(90deg)}to{opacity:1;transform:none}}@keyframes titila{from{scale:.8}to{scale:1.1}}
+.cerrada .poster .p{animation:none;opacity:0}
+.t{line-height:1.2;color:var(--tinta)}.mano{font-family:Mano}.bod{font-family:Bodoni}.bod.ch{line-height:1.4}.mano.ch{line-height:1.3}
+.p .bt,.poster .bt{display:none}
+.bt,.btn{align-items:center;justify-content:center;gap:9px;background:var(--fuerte);color:#fff;border:0;text-decoration:none;cursor:pointer;line-height:1.2}.btn{display:inline-flex;min-height:52px;padding:10px 26px;margin-top:20px}.btn svg,.bt svg{width:13px;flex:none}.btn:hover{filter:brightness(1.35)}
+:focus-visible{outline:3px solid var(--fuerte);outline-offset:3px}
+section:not(.poster){position:relative;padding:76px 32px 0}section>*{position:relative;z-index:1}.ad{position:absolute!important;z-index:0!important;pointer-events:none;max-width:none}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}h2{font-family:var(--tit);font-weight:400;margin-bottom:14px;text-wrap:balance}h3{font-family:var(--tit);font-weight:400;line-height:1.2}
+.tx{max-width:19em;margin:0 auto;text-wrap:pretty}.aviso{min-height:1.6em;margin-top:8px;font-size:.88em}
+table{width:100%;max-width:350px;margin:14px auto 0;border-collapse:collapse;table-layout:fixed}th{font-size:16px;font-weight:700;padding-bottom:8px}td{height:46px;font-size:18px}
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);max-width:400px;margin:18px auto 0}.cuenta b{display:block;font-weight:400;line-height:1;font-variant-numeric:tabular-nums}
+.prog{list-style:none;max-width:350px;margin:22px auto 0}.prog li{display:grid;grid-template-columns:108px 1fr;gap:20px;align-items:center;text-align:left;padding:14px 0;border-top:1px solid var(--linea)}.prog li:last-child{border-bottom:1px solid var(--linea)}.prog time{white-space:nowrap}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px -10px 0}.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
+.muestras{display:flex;justify-content:center;gap:14px;margin-top:18px}.muestras i{width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.qr{width:170px;height:170px;margin:18px auto 0;padding:8px;background:#fff}
+form{max-width:350px;margin:24px auto 0;text-align:left;display:grid;gap:18px}label,legend{display:block;margin-bottom:6px}
+input[type=text],select{width:100%;min-height:54px;padding:9px 14px;font:inherit;font-size:17px;color:var(--tinta);background:var(--campo);border:1.5px solid var(--tinta);border-radius:4px;-webkit-appearance:none;appearance:none}
+select{background:var(--campo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23222' stroke-width='2'/%3E%3C/svg%3E") right 16px center/13px no-repeat}
+fieldset{border:0;min-width:0}.op{display:grid;grid-template-columns:1fr 1fr;gap:12px}.op label{position:relative;margin:0}.op input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.op span{display:grid;place-items:center;min-height:54px;border:1.5px solid var(--tinta);border-radius:4px;background:var(--campo)}.op input:checked+span{background:var(--fuerte);color:#fff;border-color:var(--fuerte)}.op input:focus-visible+span{outline:3px solid var(--fuerte);outline-offset:3px}
+form .btn{width:100%;margin:0}form .aviso{text-align:center;margin:0}
+.finp{position:relative;container-type:inline-size;overflow:hidden;margin:26px -32px 0}.finp .p{animation:none}.finp .flota{animation:flota 4.5s ease-in-out infinite alternate}.finp .bri{animation:titila 2.4s ease-in-out infinite alternate}
+#musica{position:fixed;z-index:8;right:max(14px,calc(50vw - 226px));bottom:16px;width:52px;height:52px;border:0;border-radius:50%;background:var(--fuerte);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.3)}#musica svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#musica .no{display:none}#musica[aria-pressed=false] .no{display:block}#musica[aria-pressed=false] .si{display:none}.cerrada #musica{display:none}
+#abre{position:fixed;inset:0;z-index:10;width:100%;border:0;cursor:pointer;color:var(--tinta);display:grid;align-content:center;justify-items:center;gap:26px;font:inherit;transition:opacity .5s .55s}#abre b{font:400 44px/1.1 var(--tit)}#abre .toca{background:var(--fuerte);color:#fff;padding:14px 28px;border-radius:99px;font:400 21px/1.2 var(--tit)}#abre img{transition:transform .9s cubic-bezier(.6,-.3,.7,.4)}
+#abre.va{opacity:0;pointer-events:none}#abre.va img{transform:translateY(-110vh) rotate(16deg)}#abre.va b,#abre.va .toca{opacity:0;transition:opacity .2s}
+.conf{position:fixed;z-index:9;top:-20px;width:11px;height:17px;pointer-events:none;animation:conf var(--s) var(--w) linear both}@keyframes conf{to{transform:translate(var(--x),110vh) rotate(var(--g)) rotateX(900deg)}}
+@media(max-width:350px){section:not(.poster){padding-left:18px;padding-right:18px}.finp{margin-left:-18px;margin-right:-18px}.prog li{grid-template-columns:92px 1fr;gap:12px}}
+@media(prefers-reduced-motion:reduce){.p,.flota,.bri{animation:none!important}#abre *,#abre{transition-duration:.01s!important;transition-delay:0s!important}.conf{display:none}}
+main,.e{background:linear-gradient(#1B0A3E,#35137A 45%,#1B0A3E)}#abre{background:linear-gradient(#5B2BC4,#C43CC0 45%,#FF8A8A)}body{font-size:20px}h2{font-size:33px;line-height:1.08;transform:skewX(-8deg);text-shadow:0 3px 0 #0B0524,0 0 22px #FF4FB4}h3{font-size:22px;color:#FFD93B}
+.ner{font-family:Bowlby;line-height:.9;text-align:center;color:#fff}.ner i{font-style:normal;display:inline-block;transform:skewX(-10deg);-webkit-text-stroke:2.778cqw #1B0A3E;paint-order:stroke fill;filter:drop-shadow(0 0 2.222cqw #FF4FB4)}
+.edad i{color:transparent;-webkit-text-stroke:0;background:linear-gradient(#FFF08A 15%,#FF9A3D 50%,#FF2F92 88%);-webkit-background-clip:text;background-clip:text;padding:0 4.074cqw;filter:drop-shadow(0.556cqw 0 0 #1B0A3E) drop-shadow(-0.556cqw 0 0 #1B0A3E) drop-shadow(0 0.556cqw 0 #1B0A3E) drop-shadow(0 -0.556cqw 0 #1B0A3E) drop-shadow(0 0 1.852cqw #fff)}
+.scr{font-family:Kaushan;color:#fff;text-shadow:0 0.37cqw 0 #1B0A3E,0 0 1.481cqw #1B0A3E}
+.caja{border:0.556cqw solid #5AE0FF;border-radius:2.222cqw;background:rgba(20,6,48,.88);box-shadow:0 0 2.593cqw #17C3CE,inset 0 0 1.852cqw rgba(90,224,255,.35);height:22.593cqw;display:grid;align-content:center;font-family:BarlowC;color:#fff;line-height:1.22}.caja b{font:400 5cqw/1.1 Bowlby;color:#FFD93B;display:block;margin-bottom:0.741cqw}.caja.ro{border-color:#FF4FB4;box-shadow:0 0 2.593cqw #FF4FB4,inset 0 0 1.852cqw rgba(255,79,180,.35)}
+.rs{font-family:BarlowC;color:#1B0A3E}
+.btn,.bt{border-radius:10px;font-family:BarlowC;font-size:20px}.poster .bt{background:#FFD93B;color:#1B0A3E}.prog time{font:400 18px/1.2 Bowlby;color:var(--acento)}
+.cuenta div{border:2px solid #5AE0FF;border-radius:12px;margin:0 4px;padding:14px 0 10px;background:#1B0A3E;box-shadow:0 0 14px rgba(90,224,255,.5)}.cuenta b{font:400 min(7.4vw,32px)/1.1 Bowlby}
+td.hoy{color:#1B0A3E;background:radial-gradient(circle,#FFD93B 20px,transparent 21px)}th{color:#FF9ED8}
+.gal figure{border:3px solid #FF4FB4;border-radius:14px;overflow:hidden;box-shadow:0 0 14px rgba(255,79,180,.55)}.gal figure:nth-child(even){border-color:#5AE0FF;box-shadow:0 0 14px rgba(90,224,255,.5)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")}input[type=text],select,.op span{border-color:#8F6BE0;border-radius:10px}
+#abre b{font:400 min(9vw,40px)/1.1 Bowlby;text-shadow:0 3px 0 #1B0A3E}#abre .toca{font:600 21px/1.2 BarlowC}#abre.va img{transform:translateX(-120vw)}
+.muestras i{border-color:#fff}.conf{border-radius:2px}
+</style>
+</head>
+<body class="cerrada">
+<!-- PARA PERSONALIZAR: cambia los textos marcados con EDITAR y el bloque CONFIG al final. Fotos y dibujos están en assets/ -->
+<main>
+<!-- EDITAR: portada (nombre, fecha y lugar) -->
+<section class="poster portada" style="--b:.7s"><h1>Los 12 de Leo</h1><img class="fon" src="assets/n-fondo.webp" alt="" style="position:absolute;inset:0;width:100%"><img class="p " src="assets/n-palma.webp" alt="" style="left:-23.704cqw;top:43.704cqw;width:54.074cqw;--r:0deg;--d:0.2s;--fx:-60cqw;--fy:20cqw"><img class="p esp" src="assets/n-palma.webp" alt="" style="left:69.63cqw;top:39.63cqw;width:54.074cqw;--r:0deg;--d:0.4s;--fx:60cqw;--fy:20cqw"><div class="p t ner" style="left:0cqw;top:10.37cqw;width:100cqw;font-size:27.407cqw;--r:0deg;--d:1s;--fx:0cqw;--fy:6cqw"><i>LEO</i></div><div class="p t ner" style="left:0cqw;top:36.296cqw;width:100cqw;font-size:11.481cqw;--r:0deg;--d:1.5s;--fx:0cqw;--fy:6cqw"><i>CUMPLE</i></div><div class="p t ner edad" style="left:0cqw;top:47.407cqw;width:100cqw;font-size:35.185cqw;--r:0deg;--d:2.1s;--fx:0cqw;--fy:6cqw"><i>12</i></div><img class="p flota" src="assets/n-lancha.webp" alt="" style="left:67.778cqw;top:92.593cqw;width:31.111cqw;--r:0deg;--d:2.8s;--fx:70cqw;--fy:0cqw"><img class="fon" src="assets/n-calle.webp" alt="" style="position:absolute;left:0;top:113.333cqw;width:100%;height:24.074cqw"><img class="p " src="assets/n-auto.webp" alt="" style="left:2.222cqw;top:102.963cqw;width:64.444cqw;--r:0deg;--d:3.3s;--fx:-110cqw;--fy:0cqw"><img class="p " src="assets/n-raya.webp" alt="" style="left:19.259cqw;top:90cqw;width:46.296cqw;--r:-3deg;--d:2.6s;--fx:-40cqw;--fy:0cqw"><div class="p t scr" style="left:0cqw;top:82.222cqw;width:100cqw;font-size:6.852cqw;--r:-3deg;--d:2.5s;--fx:0cqw;--fy:6cqw">¡Ven a celebrar conmigo!</div><div class="p t caja" style="left:4.444cqw;top:130.37cqw;width:43.704cqw;font-size:4.63cqw;--r:0deg;--d:4.2s;--fx:0cqw;--fy:6cqw"><b>Sábado 17</b>de abril, 4:00 pm</div><div class="p t caja ro" style="left:51.852cqw;top:130.37cqw;width:43.704cqw;font-size:3.704cqw;--r:0deg;--d:4.6s;--fx:0cqw;--fy:6cqw"><b>Bahía Violeta</b>Avenida del Muelle 40,<br>Colonia Las Palmas</div><img class="p rs" src="assets/n-brocha.webp" alt="" style="left:12.963cqw;top:156.667cqw;width:74.074cqw;--r:0deg;--d:5.1s;--fx:60cqw;--fy:0cqw"><div class="p t rs" style="left:12.963cqw;top:161.481cqw;width:74.074cqw;font-size:4.815cqw;--r:-1deg;--d:5.4s;--fx:0cqw;--fy:6cqw">Confirma antes del 5 de abril</div></section>
+<section><img class="ad " src="assets/n-palma.webp" alt="" loading="lazy" style="width:62%;left:-34%;top:10px;opacity:.9"><img class="ad " src="assets/n-palma.webp" alt="" loading="lazy" style="width:62%;right:-34%;top:40px;opacity:.9;scale:-1 1"><h2>¡Ya son 12!</h2><p class="tx">Habrá carreras de carritos, paseo en lancha y pizza frente al atardecer. Te guardo lugar en mi equipo.</p></section>
+<!-- El calendario se arma solo con la fecha de CONFIG -->
+<section><h2>Aparta la fecha</h2><h3>Abril 2027</h3><table id="mes" aria-label="Calendario de Abril 2027"></table><button class="btn" id="calendario" type="button">Guardar en mi calendario</button></section>
+<section><h2 id="tituloCuenta">Ya falta menos</h2><div class="cuenta" id="cuenta"><div><b id="d">0</b><span>días</span></div><div><b id="h">00</b><span>horas</span></div><div><b id="m">00</b><span>min</span></div><div><b id="s">00</b><span>seg</span></div></div></section>
+<!-- EDITAR: lugar -->
+<section><img class="ad " src="assets/n-auto.webp" alt="" loading="lazy" style="width:56%;left:-34%;top:262px"><img class="ad flota" src="assets/n-lancha.webp" alt="" loading="lazy" style="width:38%;right:-14%;top:30px"><h2>¿Dónde?</h2><h3>Club Bahía Violeta</h3><p>Avenida del Muelle 40,<br>Colonia Las Palmas<br>4:00 pm</p><a class="btn" id="mapa" href="#"><svg viewBox="0 0 24 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 0a12 12 0 0 1 12 12c0 8-12 20-12 20S0 20 0 12A12 12 0 0 1 12 0zm0 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>Ver ubicación</a><p class="aviso" role="status"></p></section>
+<!-- EDITAR: programa -->
+<section style="padding-top:44px"><h2>El plan</h2><ol class="prog"><li><time>4:00 pm</time><span>Llegada</span></li><li><time>4:30 pm</time><span>Carreras de carritos</span></li><li><time>5:30 pm</time><span>Paseo en lancha</span></li><li><time>6:30 pm</time><span>Pizza y pastel</span></li><li><time>7:30 pm</time><span>Baile con luces</span></li></ol></section>
+<!-- EDITAR: fotos -->
+<section><h2>Lo que habrá</h2><p class="tx">Todo listo para una tarde a toda velocidad.</p><div class="gal"><figure><img src="assets/foto-1.jpg" alt="Auto deportivo turquesa: carreras de carritos" loading="lazy"></figure><figure><img src="assets/foto-2.jpg" alt="Lancha con globos y regalos: paseo en lancha" loading="lazy"></figure><figure><img src="assets/foto-3.jpg" alt="Rebanada de pizza: pizza para todos" loading="lazy"></figure><figure><img src="assets/foto-4.jpg" alt="Atardecer con palmeras: foto en el muelle" loading="lazy"></figure></div></section>
+<section><h2>Para papás</h2><p class="tx">La fiesta termina a las 8:00 pm. Habrá chalecos para el paseo y personal del club en todo momento.</p></section>
+<section><h2>¿Qué me pongo?</h2><p class="tx">Ropa cómoda y algo de color neón. Trae un suéter para la lancha.</p><div class="muestras" aria-hidden="true"><i style="background:#FF4FB4"></i><i style="background:#17C3CE"></i><i style="background:#FFD93B"></i><i style="background:#5B2BC4"></i></div></section>
+<section><h2>Regalos</h2><p class="tx">Lo mejor es que vengas. Si quieres darme algo, me encantan los carritos a escala y los rompecabezas.</p></section>
+<section><img class="ad " src="assets/n-palma.webp" alt="" loading="lazy" style="width:56%;right:-34%;top:60px;opacity:.9;scale:-1 1"><h2>Tus fotos</h2><p class="tx">Escanea el código y sube las fotos que tomes en la fiesta.</p><img class="qr" src="assets/qr.png" alt="Código QR del álbum" loading="lazy"><a class="btn" id="album" href="#">Subir mis fotos</a><p class="aviso" role="status"></p></section>
+<section id="confirmar" style="padding-top:44px"><h2>¿Vienes?</h2><p class="tx">Confírmame antes del 5 de abril.</p>
+<form id="rsvp" novalidate>
+<div><label for="nombre">Tu nombre</label><input type="text" id="nombre" autocomplete="name"></div>
+<fieldset><legend>Asistencia</legend><div class="op"><label><input type="radio" name="va" value="si"><span>Ahí estaré</span></label><label><input type="radio" name="va" value="no"><span>No podré ir</span></label></div></fieldset>
+<div id="cuantos"><label for="personas">Personas</label><select id="personas"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div id="extra"><label for="respuesta">¿Alguna alergia?</label><input type="text" id="respuesta"></div>
+<button class="btn" type="submit">Confirmar por WhatsApp</button><p class="aviso" id="avisoRsvp" role="status"></p></form></section>
+<section><p class="tx">Prepara tus mejores pasos</p><h2 style="margin:6px 0 0">Nos vemos<br>en la meta</h2><div class="finp" style="height:96.296cqw"><img src="assets/n-fondo.webp" alt="" style="position:absolute;left:0;top:-42.593cqw;width:100%;-webkit-mask:linear-gradient(transparent 24%,#000 38%);mask:linear-gradient(transparent 24%,#000 38%)"><img class="p " src="assets/n-palma.webp" alt="" style="left:-22.222cqw;top:11.111cqw;width:48.148cqw;--r:0deg;--d:0s;--fx:0cqw;--fy:-30cqw"><img class="p esp" src="assets/n-palma.webp" alt="" style="left:74.074cqw;top:7.407cqw;width:48.148cqw;--r:0deg;--d:0s;--fx:0cqw;--fy:0cqw"><img class="p flota" src="assets/n-lancha.webp" alt="" style="left:68.889cqw;top:49.259cqw;width:29.63cqw;--r:0deg;--d:0s;--fx:0cqw;--fy:0cqw"><img src="assets/n-calle.webp" alt="" style="position:absolute;left:0;top:72.222cqw;width:100%;height:24.074cqw"><img class="p " src="assets/n-auto.webp" alt="" style="left:1.852cqw;top:60.741cqw;width:64.815cqw;--r:0deg;--d:0s;--fx:0cqw;--fy:-30cqw"></div></section>
+</main>
+<button id="musica" type="button" aria-pressed="false" aria-label="Poner música"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/><path class="no" d="M3 3l18 18"/></svg></button>
+<button id="abre" type="button" aria-label="Abrir la invitación de Leo"><img src="assets/n-auto.webp" alt="" style="width:min(84vw,380px)"><b>Los 12 de Leo</b><span class="toca">Arranca la fiesta</span></button>
+<script>
+/* ================= CONFIG: EDITAR ================= */
+const CONFIG = {
+  nombre: 'Leo',
+  inicio: '2027-04-17T16:00:00-06:00',
+  fin: '2027-04-17T20:00:00-06:00',
+  lugar: 'Club Bahía Violeta, Avenida del Muelle 40, Colonia Las Palmas',
+  whatsapp: '',   // con lada y sin signos, ej. 5215512345678. Vacío = modo ejemplo
+  mapa: '',       // enlace de Google Maps. Vacío = modo ejemplo
+  album: '',      // enlace del álbum de fotos. Vacío = modo ejemplo
+  pregunta: ' Alergias: ',
+  musica: 'sinte',
+  confeti: ["#FF4FB4","#17C3CE","#FFD93B","#5B2BC4"]
+};
+const $ = id => document.getElementById(id);
+/* ---- Abrir ---- */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+$('abre').onclick = () => {
+  if ($('abre').classList.contains('va')) return;
+  $('abre').classList.add('va'); document.body.classList.remove('cerrada'); tocar(true);
+  for (let i = 0; i < 46; i++) { const c = document.createElement('i'); c.className = 'conf'; c.style.cssText = `left:${Math.random() * 100}%;background:${CONFIG.confeti[i % CONFIG.confeti.length]};--s:${2.4 + Math.random() * 2}s;--w:${Math.random() * 1.2}s;--x:${Math.random() * 160 - 80}px;--g:${Math.random() * 900}deg`; document.body.append(c); setTimeout(() => c.remove(), 6200); }
+  setTimeout(() => $('abre').remove(), 1200);
+};
+/* ---- Calendario ---- */
+{
+  const f = new Date(CONFIG.inicio.slice(0, 10) + 'T12:00:00'), n = new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate(), v = (new Date(f.getFullYear(), f.getMonth(), 1).getDay() + 6) % 7;
+  let h = '<thead><tr>' + ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map(d => `<th scope="col">${d}</th>`).join('') + '</tr></thead><tbody><tr>' + '<td></td>'.repeat(v);
+  for (let d = 1; d <= n; d++) h += (d > 1 && (v + d - 1) % 7 === 0 ? '</tr><tr>' : '') + `<td${d === f.getDate() ? ' class="hoy"' : ''}>${d}</td>`;
+  $('mes').innerHTML = h + '</tr></tbody>';
+}
+/* ---- Cuenta regresiva ---- */
+const t0 = +new Date(CONFIG.inicio), t1 = +new Date(CONFIG.fin), dos = n => String(n).padStart(2, '0');
+function tic() {
+  const r = t0 - Date.now();
+  if (r <= 0) { $('cuenta').hidden = true; $('tituloCuenta').textContent = Date.now() < t1 ? '¡Es hoy!' : 'Gracias por venir'; $('calendario').hidden = true; clearInterval(reloj); return; }
+  $('d').textContent = Math.floor(r / 864e5); $('h').textContent = dos(Math.floor(r / 36e5) % 24); $('m').textContent = dos(Math.floor(r / 6e4) % 60); $('s').textContent = dos(Math.floor(r / 1e3) % 60);
+}
+const reloj = setInterval(tic, 1000); tic();
+$('calendario').onclick = () => {
+  const f = t => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, ''), e = s => s.replace(/([,;\\])/g, '\\$1');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invitacion//ES', 'BEGIN:VEVENT', 'UID:cumple-' + t0, 'DTSTAMP:' + f(Date.now()), 'DTSTART:' + f(t0), 'DTEND:' + f(t1), 'SUMMARY:' + e('Cumpleaños de ' + CONFIG.nombre), 'LOCATION:' + e(CONFIG.lugar), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'cumple-' + CONFIG.nombre.toLowerCase() + '.ics'; a.click();
+};
+/* ---- Enlaces (en modo ejemplo solo explican) ---- */
+function enlace(a, url, texto) { if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else a.onclick = e => { e.preventDefault(); a.nextElementSibling.textContent = texto; }; }
+enlace($('mapa'), CONFIG.mapa, 'Esto es un ejemplo. En tu invitación se abre Google Maps.');
+enlace($('album'), CONFIG.album, 'Esto es un ejemplo. En tu invitación se abre tu álbum.');
+/* ---- Confirmación ---- */
+document.querySelectorAll('[name=va]').forEach(r => r.onchange = () => { $('cuantos').hidden = $('extra').hidden = r.value === 'no'; });
+$('rsvp').onsubmit = e => {
+  e.preventDefault();
+  const n = $('nombre').value.trim(), v = document.querySelector('[name=va]:checked'), av = $('avisoRsvp');
+  if (!n) { av.textContent = 'Escribe tu nombre.'; $('nombre').focus(); return; }
+  if (!v) { av.textContent = 'Elige si vienes o no.'; return; }
+  if (!CONFIG.whatsapp) { av.textContent = 'Esto es un ejemplo. En tu invitación, la respuesta llega a tu WhatsApp.'; return; }
+  const p = $('personas').value, x = $('respuesta').value.trim();
+  const m = v.value === 'si' ? `Hola, soy ${n}. Confirmo para el cumpleaños de ${CONFIG.nombre}: ${p} ${p === '1' ? 'persona' : 'personas'}.` + (x ? CONFIG.pregunta + x + '.' : '') : `Hola, soy ${n}. Gracias por invitarme al cumpleaños de ${CONFIG.nombre}, pero no podré ir.`;
+  av.textContent = ''; location.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
+};
+/* ---- Música original o de dominio público, tocada por el navegador ---- */
+const HZ = s => 440 * 2 ** (({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[s[0]] + (s[1] === '#' ? 1 : s[1] === 'b' ? -1 : 0) + 12 * (+s.at(-1) + 1) - 69) / 12);
+const CANCION = {
+  // ritmo disco original
+  disco() {
+    const q = 60 / 118, n = [], ac = [['A2', 'A3', 'C4', 'E4', 'G4'], ['F2', 'A3', 'C4', 'F4', 'A4'], ['C3', 'G3', 'C4', 'E4', 'G4'], ['G2', 'B3', 'D4', 'G4', 'A4']], mel = ['E5 1.5,C5 .5,D5 1,E5 1', 'A5 1.5,G5 .5,E5 1,C5 1', 'E5 .5,G5 1,E5 .5,D5 1,C5 1', 'D5 1.5,B4 .5,G4 2'];
+    for (let c = 0; c < 8; c++) { const a = ac[c % 4], t = c * 4 * q; let m = 0;
+      for (let b = 0; b < 4; b++) { n.push([t + b * q, 'bombo', 0, .5, .2]); if (b % 2) n.push([t + b * q, 'palma', 0, .16, .15]); n.push([t + (b + .5) * q, 'plato', 0, .07, .06]); n.push([t + b * q, 'bajo', HZ(a[0]), .2, .2], [t + (b + .5) * q, 'bajo', HZ(a[0]) * 2, .15, .16]); [.5, .75].forEach(o => a.slice(1, 4).forEach(x => n.push([t + (b + o) * q, 'pulso', HZ(x), .022, .12]))); }
+      if (c > 3) mel[c % 4].split(',').forEach(x => { const [k, d] = x.split(' '); n.push([t + m * q, 'campana', HZ(k), .1, .5 + d * q]); m += +d; }); }
+    return [n, 32 * q];
+  },
+  // tonada original de fiesta en casa
+  fiesta() {
+    const q = 60 / 132, n = [], ac = [['C3', 'E4', 'G4', 'C5'], ['A2', 'E4', 'A4', 'C5'], ['F2', 'F4', 'A4', 'C5'], ['G2', 'D4', 'G4', 'B4']], mel = ['G5 .5,G5 .5,E5 1,G5 .5,E5 .5,C5 1', 'E5 .5,E5 .5,C5 1,A4 1,C5 1', 'F5 .5,F5 .5,A5 1,F5 .5,C5 .5,A4 1', 'B4 .5,D5 .5,G5 1,F5 .5,D5 .5,B4 1'];
+    for (let c = 0; c < 8; c++) { const a = ac[c % 4], t = c * 4 * q; let m = 0;
+      [0, 1.5, 2].forEach(b => n.push([t + b * q, 'bombo', 0, .42, .2])); [1, 3].forEach(b => n.push([t + b * q, 'palma', 0, .2, .15])); for (let b = 0; b < 8; b++) n.push([t + b * q / 2, 'plato', 0, b % 2 ? .06 : .035, .05]);
+      [0, 1.5, 2.5, 3].forEach(b => n.push([t + b * q, 'bajo', HZ(a[0]), .2, .24])); [.5, 1.5, 2.5, 3.5].forEach(b => a.slice(1).forEach(x => n.push([t + b * q, 'pulso', HZ(x), .02, .1])));
+      if (c > 1) mel[c % 4].split(',').forEach(x => { const [k, d] = x.split(' '); n.push([t + m * q, 'marimba', HZ(k), .17, .4]); m += +d; }); }
+    return [n, 32 * q];
+  },
+  // sintetizadores, original
+  sinte() {
+    const q = 60 / 104, n = [], ac = [['A2', 'C4', 'E4', 'A4'], ['F2', 'C4', 'F4', 'A4'], ['C3', 'E4', 'G4', 'C5'], ['G2', 'D4', 'G4', 'B4']], mel = ['A4 1.5,C5 .5,E5 1,D5 1', 'C5 1.5,A4 .5,F4 2', 'G4 1,C5 1,E5 1.5,D5 .5', 'D5 2,B4 1,G4 1'];
+    for (let c = 0; c < 8; c++) { const a = ac[c % 4], t = c * 4 * q; let m = 0;
+      for (let b = 0; b < 4; b++) { if (b % 2) n.push([t + b * q, 'palma', 0, .2, .2]); else n.push([t + b * q, 'bombo', 0, .48, .22]); n.push([t + (b + .5) * q, 'plato', 0, .05, .05]); }
+      for (let b = 0; b < 8; b++) { n.push([t + b * q / 2, 'bajo', HZ(a[0]), .17, .2]); n.push([t + b * q / 2 + q / 4, 'pulso', HZ(a[1 + b % 3]), .035, .22]); }
+      if (c > 1) mel[c % 4].split(',').forEach(x => { const [k, d] = x.split(' '); n.push([t + m * q, 'campana', HZ(k), .13, .4 + d * q]); m += +d; }); }
+    return [n, 32 * q];
+  },
+  // tonada de cubitos, original
+  cubos() {
+    const q = 60 / 116, n = [], ac = [['C3', 'E4', 'G4'], ['F2', 'F4', 'A4'], ['A2', 'E4', 'A4'], ['G2', 'D4', 'G4']], mel = ['C5 .5,E5 .5,G5 .5,E5 .5,C6 1,G5 1', 'A5 .5,G5 .5,F5 .5,A5 .5,C6 2', 'E5 .5,A5 .5,C6 .5,A5 .5,E5 1,A5 1', 'G5 .5,F5 .5,E5 .5,D5 .5,G5 2'];
+    for (let c = 0; c < 8; c++) { const a = ac[c % 4], t = c * 4 * q; let m = 0;
+      [0, 2].forEach(b => n.push([t + b * q, 'bombo', 0, .32, .18])); [1, 3].forEach(b => n.push([t + b * q, 'plato', 0, .09, .07])); [0, 1, 2, 3].forEach(b => { n.push([t + b * q, 'bajo', HZ(a[0]) * (b % 2 ? 2 : 1), .16, .2]); a.slice(1).forEach(x => n.push([t + (b + .5) * q, 'marimba', HZ(x), .06, .25])); });
+      if (c > 0) mel[c % 4].split(',').forEach(x => { const [k, d] = x.split(' '); n.push([t + m * q, 'marimba', HZ(k), .17, .35 + d * .2]); m += +d; }); }
+    return [n, 32 * q];
+  },
+  // melodía de "Feliz cumpleaños" (dominio público) en vals
+  vals() {
+    const q = .47, n = [], m = 'G4 .75,G4 .25,A4 1,G4 1,C5 1,B4 2,G4 .75,G4 .25,A4 1,G4 1,D5 1,C5 2,G4 .75,G4 .25,G5 1,E5 1,C5 1,B4 1,A4 1,F5 .75,F5 .25,E5 1,C5 1,D5 1,C5 2'.split(','), A = { C: ['C3', 'E4', 'G4'], G: ['G2', 'D4', 'F4'], F: ['F2', 'C4', 'A4'] };
+    let t = 0; for (const x of m) { const [k, d] = x.split(' '); n.push([t * q, 'piano', HZ(k), .2, .9 + d * .7]); t += +d; }
+    ['C', 'G', 'G', 'C', 'C', 'F', 'C', 'C'].forEach((a, i) => { const b = 1 + i * 3; n.push([b * q, 'piano', HZ(A[a][0]), .13, 1.4]); [1, 2].forEach(k => { if (i < 7 || k < 2) A[i === 6 && k === 2 ? 'G' : a].slice(1).forEach(x => n.push([(b + k) * q, 'piano', HZ(x), .055, .7])); }); });
+    return [n, 24 * q];
+  }
+};
+let RUIDO;
+function sonar(ctx, sal, tipo, f, t, v, d) {
+  const g = ctx.createGain(), o = (w, k = 1, a = 1, dd = d) => { const x = ctx.createOscillator(), h = ctx.createGain(); x.type = w; x.frequency.value = f * k; h.gain.setValueAtTime(0, t); h.gain.linearRampToValueAtTime(v * a, t + .006); h.gain.exponentialRampToValueAtTime(.0001, t + dd); x.connect(h).connect(g); x.start(t); x.stop(t + dd + .03); return x; };
+  if (tipo === 'plato' || tipo === 'palma') {
+    if (!RUIDO || RUIDO.sampleRate !== ctx.sampleRate) { RUIDO = ctx.createBuffer(1, ctx.sampleRate * .3, ctx.sampleRate); const b = RUIDO.getChannelData(0); for (let i = 0; i < b.length; i++) b[i] = Math.random() * 2 - 1; }
+    const s = ctx.createBufferSource(), k = ctx.createBiquadFilter(); s.buffer = RUIDO; k.type = tipo === 'plato' ? 'highpass' : 'bandpass'; k.frequency.value = tipo === 'plato' ? 7500 : 1700; k.Q.value = .8; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(k).connect(g); s.start(t); s.stop(t + d + .02);
+  } else if (tipo === 'bombo') { f = 120; const x = o('sine'); x.frequency.setValueAtTime(125, t); x.frequency.exponentialRampToValueAtTime(45, t + .11); }
+  else if (tipo === 'bajo') { o('triangle'); o('sine', 1, .5); }
+  else if (tipo === 'pulso') { const k = ctx.createBiquadFilter(); k.type = 'lowpass'; k.frequency.value = 2400; o('sawtooth'); g.connect(k).connect(sal); return; }
+  else if (tipo === 'campana') { o('sine'); o('sine', 2, .35, d * .6); o('triangle', 1.004, .3); }
+  else if (tipo === 'marimba') { o('sine'); o('sine', 3.9, .22, d * .25); }
+  else { o('sine'); o('sine', 2, .32, d * .7); o('sine', 3, .12, d * .5); o('triangle', 1, .2, d * .6); }
+  g.connect(sal);
+}
+let ctx, sal, ini = 0, sig = 0, sonando = false; const [NOTAS, DUR] = CANCION[CONFIG.musica](); NOTAS.sort((a, b) => a[0] - b[0]);
+function programar() {
+  if (!sonando) return; let pos = ctx.currentTime - ini;
+  if (pos >= DUR) { const k = Math.floor(pos / DUR); ini += DUR * k; pos -= DUR * k; sig = 0; }
+  while (sig < NOTAS.length && NOTAS[sig][0] < pos + .5) { const [t, k, f, v, d] = NOTAS[sig++]; if (t >= pos - .05) sonar(ctx, sal, k, f, Math.max(ini + t, ctx.currentTime), v, d); }
+}
+function tocar(si) {
+  try {
+    if (!ctx) { ctx = new (window.AudioContext || webkitAudioContext)(); sal = ctx.createGain(); sal.gain.value = .7; sal.connect(ctx.destination); ini = ctx.currentTime + .5; setInterval(programar, 120); }
+    sonando = si; si ? ctx.resume() : ctx.suspend(); $('musica').setAttribute('aria-pressed', si); $('musica').setAttribute('aria-label', si ? 'Pausar música' : 'Poner música');
+  } catch (e) { $('musica').hidden = true; }
+}
+$('musica').onclick = () => tocar(!sonando);
+document.addEventListener('visibilitychange', () => { if (ctx && sonando) document.hidden ? ctx.suspend() : ctx.resume(); });
+</script>
+</body>
+</html>

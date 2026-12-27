@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Niño o niña? · La revelación</title>
+<meta name="claude:search" content="Invitación digital de revelación de género con globos azules y rosas en 3D. Se abre tronando un globo negro con signo de interrogación. Incluye votación entre niño y niña, pistas de la abuela, calendario, ubicación, programa, cuenta regresiva, fotos de los papás, colores para vestir, mesa de regalos, álbum con QR y confirmación de asistencia.">
+<meta name="description" content="Ven a descubrirlo con nosotros. Domingo 2 de mayo de 2027.">
+<meta property="og:title" content="¿Niño o niña?">
+<meta property="og:description" content="Domingo 2 de mayo de 2027. Truena el globo para abrir la invitación.">
+<link rel="preload" href="assets/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/negro.webp" as="image">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Shrik;src:url(assets/shrikhand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fig;src:url(assets/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--tinta:#2A2145;--azul:#2C67AB;--rosa:#BE3860;--azc:#C6DEF6;--roc:#FBCDD7;--oro:#E9BE68;--papel:#FFFDFA}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:linear-gradient(90deg,#DCEBFA 50%,#FDE2E7 50%);-webkit-text-size-adjust:100%}
+body{font:400 17px/1.55 Fig,sans-serif;color:var(--tinta);text-align:center;overflow-x:clip}
+body.cerrada{overflow:hidden;height:100vh;height:100dvh}
+main{position:relative;width:100%;max-width:480px;margin:0 auto;background:var(--papel);overflow:clip;box-shadow:0 0 60px rgba(42,33,69,.16)}
+img,svg{display:block;max-width:100%;height:auto}
+section{position:relative;padding:76px 30px}
+.ad{position:absolute;pointer-events:none;max-width:none;z-index:0}
+section>:not(.ad){position:relative;z-index:1}
+h2{font:400 42px/1.08 Shrik,serif;letter-spacing:-.005em;margin-bottom:14px;text-wrap:balance}
+h3{font:700 19px/1.3 Fig,sans-serif}
+.t{max-width:20em;margin:0 auto;text-wrap:balance}
+.a{color:var(--azul)}.r{color:var(--rosa)}
+.mitad{background:linear-gradient(90deg,var(--azc) 50%,var(--roc) 50%)}
+
+/* ---- Portada: panel de fiesta con arco de globos ---- */
+.portada{padding:0;height:min(163vw,782px)}
+.portada .panel{position:absolute;left:7%;right:7%;top:5%;bottom:0;background:var(--papel);border-radius:999px 999px 0 0}
+.portada .arco{position:absolute;left:0;top:0;width:100%}
+.portada .dentro{position:absolute;left:0;right:0;top:21%;padding:0 17%}
+.sup{font-size:min(4.200vw,20px);line-height:1.35;font-weight:500}
+.tit{font:400 min(18.500vw,88px)/.86 Shrik,serif;margin:.22em 0 .3em}
+.tit span{display:block}.tit .a{transform:translateX(-4%)}.tit .r{transform:translateX(3%)}
+.tit i{display:grid;place-items:center;width:1.5em;height:1.5em;margin:-.02em auto .1em;border-radius:50%;background:var(--tinta);color:var(--oro);font:400 .34em/1 Shrik,serif;padding-bottom:.12em;position:relative;z-index:1}
+.papas b{display:block;font:400 min(7.400vw,35px)/1.12 Shrik,serif}
+.papas{font-size:min(4.200vw,20px);line-height:1.4}
+
+.portada .fecha{position:absolute}
+.fecha{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:min(3.600vw,17px);position:absolute;left:7%;right:7%;bottom:0;font-weight:600;font-size:min(4.400vw,21px);line-height:1.3}
+.fecha b{font:400 min(26vw,124px)/.8 Shrik,serif;padding-bottom:.1em}
+.fecha>:first-child{text-align:right}.fecha>:last-child{text-align:left}
+
+/* ---- Votación: cada mitad es un botón ---- */
+.vota{padding:0}
+.vota .cab{padding:70px 30px 26px;background:var(--papel)}
+.urna{display:flex;height:430px}
+.urna button{flex:1;border:0;font:inherit;color:inherit;cursor:pointer;position:relative;overflow:hidden;transition:flex .6s cubic-bezier(.3,1.300,.5,1);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 8px 30px;-webkit-tap-highlight-color:transparent}
+.urna .n{background:var(--azc)}.urna .m{background:var(--roc)}
+.urna img{width:150px;margin-bottom:-6px;transition:width .6s cubic-bezier(.3,1.500,.5,1)}
+.urna .hilo{width:2px;height:70px;background:currentColor;opacity:.4;margin-bottom:10px}
+.urna b{font:400 42px/1 Shrik,serif}.urna .n b{color:#1F5492}.urna .m b{color:#A62A51}
+.urna small{font-size:15.5px;font-weight:600;min-height:1.6em;margin-top:6px}
+.urna [aria-pressed=true]{flex:1.650}.urna [aria-pressed=true] img{width:196px}
+.vota .aviso{background:var(--tinta);color:#fff;margin:0;padding:14px 24px;min-height:54px;font-size:16px}
+
+/* ---- Pistas ---- */
+.pistas{list-style:none;margin:26px 0 0;text-align:left}
+.pistas li{display:grid;grid-template-columns:58px 1fr;gap:16px;align-items:center;padding:14px 0;border-top:1px solid #E4DEE8}
+.pistas img{width:46px;margin:0 auto}.pistas p{line-height:1.4}
+.marcador{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:22px;padding-top:26px;border-top:1px solid #E4DEE8;font-weight:600}
+.marcador b{font:400 64px/.9 Shrik,serif;display:block}
+
+/* ---- Fecha y lugar ---- */
+.dia{background:var(--azc)}
+table{width:100%;max-width:360px;margin:16px auto 0;border-collapse:collapse;table-layout:fixed}
+th{font-weight:700;font-size:14px;padding-bottom:8px}td{height:46px;font-size:18px;font-weight:500}
+td.hoy{background:url(assets/negro.webp) 50% 42%/44px no-repeat;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;margin-top:22px;border:0;border-radius:99px;background:var(--tinta);color:#fff;font:700 17px/1.2 Fig,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#443769}.btn svg{width:14px;fill:currentColor}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.aviso{min-height:1.6em;font-size:15.5px;margin-top:10px}
+.plano{width:100%;border-radius:26px;margin:22px 0 18px}
+.lugar{background:var(--roc)}
+
+/* ---- Programa ---- */
+.prog ol{list-style:none;max-width:350px;margin:26px auto 0;text-align:left}
+.prog li{display:grid;grid-template-columns:62px 1fr;gap:18px;align-items:center;min-height:104px;position:relative}
+.prog li+li::before{content:"";position:absolute;left:30px;top:-24px;height:44px;border-left:2px solid #D9D2DE}
+.prog img{width:56px;margin:0 auto;position:relative}.prog time{font-weight:500}
+.prog .gran{min-height:132px}.prog .gran img{width:78px;max-width:none;margin-left:-8px}.prog .gran h3{font:400 28px/1.05 Shrik,serif}
+
+/* ---- Cuenta ---- */
+.falta{background:var(--tinta);color:#fff;padding-bottom:84px}
+.falta img{width:150px;margin:-18px auto 20px}
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px}
+.cuenta b{display:block;font:400 min(10.800vw,51px)/1 Shrik,serif;color:var(--oro)}.cuenta span{font-size:15px;font-weight:500}
+
+/* ---- Fotos ---- */
+.fotos{padding-left:0;padding-right:0;padding-bottom:0}.fotos>p{padding:0 30px}
+.gal{display:grid;grid-template-columns:1fr 1fr;margin-top:26px}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover}.gal .g{grid-column:1/-1;aspect-ratio:1/1.12;object-position:50% 20%}.gal .l{grid-column:1/-1;aspect-ratio:3/2}
+
+.ropa ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+.ropa img{width:78%;margin:0 auto 12px}.ropa li{line-height:1.35;font-size:16px}.ropa b{display:block;font-size:18px}
+.regalos{background:var(--azc)}.regalos .dos{display:grid;gap:44px}
+.qr{width:172px;margin:18px auto 0;border-radius:18px;background:#fff;padding:6px}
+
+form{max-width:360px;margin:26px auto 0;text-align:left;display:grid;gap:18px}
+label,legend{display:block;margin-bottom:6px;font-weight:600}
+input[type=text],select{width:100%;min-height:54px;padding:9px 18px;font:inherit;color:inherit;background:#fff;border:1.500px solid #8C82A3;border-radius:16px;-webkit-appearance:none;appearance:none}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232A2145' stroke-width='2'/%3E%3C/svg%3E") right 18px center/13px no-repeat}
+fieldset{border:0;min-width:0}.op{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.op label{position:relative;margin:0}.op input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.op span{display:grid;place-items:center;min-height:54px;border:1.500px solid #8C82A3;border-radius:16px;background:#fff}
+.op input:checked+span{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.op input[value="niño"]:checked+span{background:var(--azul);border-color:var(--azul)}.op input[value="niña"]:checked+span{background:var(--rosa);border-color:var(--rosa)}
+.op input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:3px}
+form .btn{width:100%;margin:0}form .aviso{text-align:center;margin:0}
+
+.fin{padding:80px 0 0;height:690px;overflow:hidden}
+.fin .t,.fin h2{padding:0 30px}.fin h2{font-size:min(10.500vw,50px);white-space:nowrap}
+.fin .neg{left:50%;width:210px;margin-left:-105px;top:292px}.fin .gui{left:-2%;width:104%;bottom:-6px}
+
+#musica{position:fixed;z-index:8;right:max(14px,calc(50vw - 226px));bottom:16px;width:52px;height:52px;border:2px solid #fff;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;cursor:pointer}
+#musica svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#musica .no{display:none}#musica[aria-pressed=false] .no{display:block}#musica[aria-pressed=false] .si{display:none}
+.cerrada #musica{display:none}
+
+/* ---- Globo que se truena ---- */
+#globo{position:fixed;inset:0;z-index:10;border:0;background:none;width:100%;overflow:hidden;cursor:pointer;font:inherit;color:var(--tinta);-webkit-tap-highlight-color:transparent}
+#globo .h{position:absolute;top:0;bottom:0;width:50.200%;transition:transform 1.100s .28s cubic-bezier(.7,0,.25,1)}
+#globo .iz{left:0;background:var(--azc)}#globo .de{right:0;background:var(--roc)}
+#globo .h img{position:absolute;max-width:none;bottom:-4%;width:min(46vw,300px)}#globo .iz img{left:0}#globo .de img{right:0}
+#globo .cen{position:absolute;left:50%;top:44%;width:min(66vw,42vh,330px);transform:translate(-50%,-50%)}
+#globo .cen img{width:100%;position:relative;animation:flota 3.600s ease-in-out infinite alternate}
+#globo .hilo{position:absolute;left:50%;top:98%;width:60px;margin-left:-30px;overflow:visible;fill:none;stroke:var(--tinta);stroke-width:1.500;animation:flota 3.600s ease-in-out infinite alternate}
+#globo .toca{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);background:var(--tinta);color:#fff;border-radius:99px;padding:15px 30px;font:700 18px/1.2 Fig,sans-serif;white-space:nowrap}
+#globo.abre{pointer-events:none}#globo.abre .iz{transform:translateX(-102%)}#globo.abre .de{transform:translateX(102%)}
+#globo.abre .cen img{animation:truena .13s ease-in forwards}#globo.abre .hilo{animation:cae 1s ease-in forwards}#globo.abre .toca{opacity:0}
+@keyframes truena{60%{transform:scale(1.140)}to{transform:scale(1.350);opacity:0}}@keyframes cae{to{transform:translateY(100vh) rotate(50deg)}}
+@keyframes flota{from{transform:translateY(-9px) rotate(-1.200deg)}to{transform:translateY(9px) rotate(1.200deg)}}
+.flota{animation:flota 4.200s ease-in-out infinite alternate}
+#confeti{position:fixed;inset:0;width:100%;height:100%;z-index:11;pointer-events:none}
+@media(max-width:350px){section{padding-left:18px;padding-right:18px}h2{font-size:36px}.portada,.vota,.fin,.fotos{padding-left:0;padding-right:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}#globo.abre .cen{display:none}#confeti{display:none}}
+</style>
+</head>
+<body class="cerrada">
+<!-- PARA PERSONALIZAR: cambia los textos marcados con EDITAR y el bloque CONFIG al final. Dibujos y fotos están en assets/.
+     OJO: esta invitación nunca debe decir el resultado. Niño y niña van siempre parejos (mismo tamaño, mismos puntos). -->
+<main>
+  <!-- ============ PORTADA. EDITAR: nombres de los papás ============ -->
+  <section class="portada mitad">
+    <div class="panel"></div>
+    <div class="dentro">
+      <p class="sup">Todos preguntan<br>lo mismo:</p>
+      <h1 class="tit" aria-label="¿Niño o niña?"><span class="a">¿Niño</span><i>o</i><span class="r">niña?</span></h1>
+      <p class="papas"><b>Renata y Óscar</b>te invitan a descubrirlo</p>
+    </div>
+    <!-- EDITAR: fecha y hora -->
+    <div class="fecha"><span>Domingo<br>5:00 pm</span><b>2</b><span>de mayo<br>de 2027</span></div>
+    <img class="arco" src="assets/arco.webp" alt="" width="1000" height="1300">
+  </section>
+
+  <section style="padding:64px 30px 10px"><p class="t" style="font-size:20px">Ya sabemos que te vamos a querer. Nos falta saber si te vamos a decir <b class="a">él</b> o <b class="r">ella</b>.</p></section>
+
+  <!-- ============ VOTACIÓN ============ -->
+  <section class="vota">
+    <div class="cab"><h2>¿Tú qué crees?</h2><p class="t">Toca un globo y deja tu voto. Se manda con tu confirmación.</p></div>
+    <div class="urna">
+      <button type="button" class="n" data-voto="niño" aria-pressed="false"><img src="assets/azul.webp" alt=""><span class="hilo"></span><b>Niño</b><small>Votar azul</small></button>
+      <button type="button" class="m" data-voto="niña" aria-pressed="false"><img src="assets/rosa.webp" alt=""><span class="hilo"></span><b>Niña</b><small>Votar rosa</small></button>
+    </div>
+    <p class="aviso" id="avisoVoto" role="status">Todavía no votas.</p>
+  </section>
+
+  <!-- EDITAR: pistas. Que siempre queden empatadas -->
+  <section>
+    <h2>Lo que dicen las abuelas</h2><p class="t">Cuatro pistas infalibles que no nos sirvieron de nada.</p>
+    <ul class="pistas">
+      <li><img src="assets/azul.webp" alt="Punto para niño"><div><h3>Los antojos</h3><p>Puro mango con chile y limón.</p></div></li>
+      <li><img src="assets/rosa.webp" alt="Punto para niña"><div><h3>Los ascos</h3><p>Todas las mañanas, sin falta.</p></div></li>
+      <li><img src="assets/azul.webp" alt="Punto para niño"><div><h3>La panza</h3><p>Picuda, según las dos abuelas.</p></div></li>
+      <li><img src="assets/rosa.webp" alt="Punto para niña"><div><h3>La prueba del anillo</h3><p>Dio vueltas en círculo.</p></div></li>
+    </ul>
+    <div class="marcador"><span class="a"><b>2</b>Niño</span><span>Empate</span><span class="r"><b>2</b>Niña</span></div>
+  </section>
+
+  <!-- El calendario se arma solo con la fecha de CONFIG -->
+  <section class="dia">
+    <h2>Aparta la fecha</h2><p style="font-weight:600">Domingo 2 de mayo de 2027</p>
+    <table id="mes" aria-label="Calendario de mayo de 2027, con el día 2 marcado"></table>
+    <button class="btn" id="calendario" type="button">Guardar en mi calendario</button>
+  </section>
+
+  <!-- EDITAR: lugar. El botón toma el enlace de CONFIG -->
+  <section class="lugar">
+    <h2>¿Dónde?</h2><h3>Terraza Azahar</h3><p>Calle de los Naranjos 114,<br>Colonia La Huerta</p>
+    <svg class="plano" viewBox="0 0 420 260" role="img" aria-label="Croquis de la Terraza Azahar, frente al parque">
+      <rect width="420" height="260" fill="#FFF6F1"/><path d="M0 0h118v92H0zM150 0h128v92H150zM310 0h110v92H310zM310 126h110v134H310zM0 200h118v60H0zM150 200h128v60H150z" fill="#F7DDD8"/><path d="M0 126h118v42H0z" fill="#F7DDD8"/>
+      <rect x="150" y="124" width="128" height="46" rx="14" fill="#CBE3C4"/><g fill="#9FC79A"><circle cx="172" cy="147" r="11"/><circle cx="200" cy="140" r="9"/><circle cx="228" cy="152" r="12"/><circle cx="256" cy="142" r="9"/></g>
+      <path d="M-10 238Q180 160 430 210" fill="none" stroke="#fff" stroke-width="22"/><path d="M-10 238Q180 160 430 210" fill="none" stroke="#EBC9C6" stroke-width="2" stroke-dasharray="9 9"/>
+      <g font-family="Fig,sans-serif" font-weight="600" font-size="13" fill="#6B5670"><text x="152" y="113">Calle de los Naranjos</text><text x="186" y="196">Parque La Huerta</text><text x="16" y="113">Calle Lima</text></g>
+      <path d="M344 122c-26-30-34-44-34-60a34 34 0 0 1 68 0c0 16-8 30-34 60z" fill="#2A2145"/><text x="344" y="76" text-anchor="middle" font-family="Shrik,serif" font-size="38" fill="#E9BE68">?</text>
+    </svg>
+    <a class="btn" id="mapa" href="#" style="margin-top:0"><svg viewBox="0 0 24 32" aria-hidden="true"><path fill-rule="evenodd" d="M12 0a12 12 0 0 1 12 12c0 8-12 20-12 20S0 20 0 12A12 12 0 0 1 12 0zm0 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>Ver ubicación</a><p class="aviso" role="status"></p>
+  </section>
+
+  <!-- EDITAR: programa -->
+  <section class="prog">
+    <h2>La tarde</h2>
+    <ol>
+      <li><img src="assets/perla.webp" alt="" loading="lazy"><div><h3>Llegada y votación</h3><time>5:00 pm</time></div></li>
+      <li><img src="assets/azul.webp" alt="" loading="lazy"><div><h3>Merienda</h3><time>5:30 pm</time></div></li>
+      <li><img src="assets/rosa.webp" alt="" loading="lazy"><div><h3>Juegos por equipos</h3><time>6:15 pm</time></div></li>
+      <li class="gran"><img src="assets/negro.webp" alt="" loading="lazy"><div><h3>Tronamos el globo</h3><time>7:00 pm, sé puntual</time></div></li>
+      <li><img src="assets/perla.webp" alt="" loading="lazy"><div><h3>Pastel y brindis</h3><time>7:15 pm</time></div></li>
+    </ol>
+  </section>
+
+  <section class="falta">
+    <img src="assets/negro.webp" class="flota" alt="" loading="lazy"><h2 id="tituloCuenta">Falta para saberlo</h2>
+    <div class="cuenta" id="cuenta"><div><b id="d">0</b><span>días</span></div><div><b id="h">00</b><span>horas</span></div><div><b id="m">00</b><span>min</span></div><div><b id="s">00</b><span>seg</span></div></div>
+  </section>
+
+  <!-- EDITAR: fotos -->
+  <section class="fotos"><h2>Mientras tanto</h2><p>Nosotros, con la panza y la duda.</p>
+    <div class="gal"><img class="g" src="assets/pareja.jpg" alt="Renata y Óscar abrazados, riendo, con las manos en la panza" loading="lazy"><img src="assets/abrazo.jpg" alt="Óscar y Renata forman un corazón con las manos sobre la panza" loading="lazy"><img src="assets/manos.jpg" alt="Las manos de los dos sobre la panza" loading="lazy"><img class="l" src="assets/juntos.jpg" alt="Renata y Óscar tomados de las manos junto al lago" loading="lazy"></div>
+  </section>
+
+  <section class="ropa"><h2>Vístete de tu voto</h2><p class="t">Así sabremos quién le va a quién en las fotos.</p>
+    <ul><li><img src="assets/azul.webp" alt="" loading="lazy"><b>Azul</b>si dices niño</li><li><img src="assets/perla.webp" alt="" loading="lazy"><b>Blanco</b>si no te decides</li><li><img src="assets/rosa.webp" alt="" loading="lazy"><b>Rosa</b>si dices niña</li></ul>
+  </section>
+
+  <!-- EDITAR: regalos y álbum -->
+  <section class="regalos"><div class="dos">
+    <div><h2>Regalos</h2><p class="t">Tu voto ya es un regalo. Si quieres traer algo más, los pañales sirven gane quien gane.</p><p style="margin-top:14px"><b>Mesa de regalos</b><br>Evento 020527, Renata Villaseñor</p><a class="btn" id="mesa" href="#">Ver mesa</a><p class="aviso" role="status"></p></div>
+    <div><h2>Tus fotos</h2><p class="t">Graba tu cara cuando truene el globo y súbela aquí.</p><img class="qr" src="assets/qr.png" alt="Código QR del álbum" loading="lazy"><a class="btn" id="album" href="#">Subir mis fotos</a><p class="aviso" role="status"></p></div>
+  </div></section>
+
+  <section id="confirmar"><h2>¿Vienes a saberlo?</h2><p class="t">Confirma antes del 18 de abril.</p>
+    <form id="rsvp" novalidate>
+      <div><label for="nombre">Nombre o familia</label><input type="text" id="nombre" autocomplete="name"></div>
+      <fieldset><legend>Asistencia</legend><div class="op"><label><input type="radio" name="va" value="si"><span>Ahí estaré</span></label><label><input type="radio" name="va" value="no"><span>No podré ir</span></label></div></fieldset>
+      <div id="cuantos"><label for="personas">Personas</label><select id="personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+      <fieldset><legend>Mi voto</legend><div class="op"><label><input type="radio" name="voto" value="niño"><span>Niño</span></label><label><input type="radio" name="voto" value="niña"><span>Niña</span></label></div></fieldset>
+      <button class="btn" type="submit">Confirmar por WhatsApp</button><p class="aviso" id="avisoRsvp" role="status"></p>
+    </form>
+  </section>
+
+  <!-- EDITAR: quién guarda el secreto -->
+  <section class="fin mitad">
+    <h2>¡Te esperamos!</h2><p class="t">Solo la tía Caro sabe la respuesta.<br>No le preguntes, no va a decir nada.</p>
+    <img class="ad neg flota" src="assets/negro.webp" alt="" loading="lazy"><img class="ad gui" src="assets/guirnalda.webp" alt="" loading="lazy">
+  </section>
+</main>
+
+<button id="musica" type="button" aria-pressed="false" aria-label="Poner música"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/><path class="no" d="M3 3l18 18"/></svg></button>
+
+<button id="globo" type="button" aria-label="Truena el globo para abrir la invitación">
+  <span class="h iz"><img src="assets/racimo-azul.webp" alt=""></span><span class="h de"><img src="assets/racimo-rosa.webp" alt=""></span>
+  <span class="cen"><svg class="hilo" viewBox="0 0 60 260"><path d="M30 0C52 60 6 110 30 170S40 230 26 260"/></svg><img src="assets/negro.webp" alt=""></span>
+  <span class="toca">Truena el globo</span>
+</button>
+<canvas id="confeti" aria-hidden="true"></canvas>
+
+<script>
+/* ================= CONFIG: EDITAR ================= */
+const CONFIG = {
+  papas: 'Renata y Óscar',
+  inicio: '2027-05-02T17:00:00-06:00',
+  fin: '2027-05-02T21:00:00-06:00',
+  lugar: 'Terraza Azahar, Calle de los Naranjos 114, Colonia La Huerta',
+  whatsapp: '',   // con lada y sin signos, ej. 5215512345678. Vacío = modo ejemplo
+  mapa: '',       // enlace de Google Maps. Vacío = modo ejemplo
+  mesa: '',       // enlace de la mesa de regalos. Vacío = modo ejemplo
+  album: ''       // enlace del álbum de fotos. Vacío = modo ejemplo
+};
+const $ = id => document.getElementById(id), quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---- Confeti (siempre de los dos colores al abrir) ---- */
+const AZULES = ['#6FA6DE', '#A9CDF1', '#4F86C9'], ROSAS = ['#F291A9', '#F9C6CF', '#E8708F'], papeles = [];
+let vivo = false;
+function confeti(x, y, n, colores, fuerza = 1) {
+  if (quieto) return;
+  const c = $('confeti'); c.width = innerWidth; c.height = innerHeight;
+  for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = (3 + Math.random() * 15) * fuerza; papeles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4 * fuerza, w: 6 + Math.random() * 8, g: Math.random() * 6.3, s: .08 + Math.random() * .2, r: i % 3 === 0, c: colores[i % colores.length], t: 0 }); }
+  if (!vivo) { vivo = true; requestAnimationFrame(cuadro); }
+}
+function cuadro() {
+  const c = $('confeti'), k = c.getContext('2d'); k.clearRect(0, 0, c.width, c.height);
+  for (let i = papeles.length - 1; i >= 0; i--) {
+    const p = papeles[i]; p.vx *= .965; p.vy = p.vy * .965 + .2; p.x += p.vx + Math.sin(p.g) * .7; p.y += p.vy; p.g += p.s; p.t++;
+    if (p.y > c.height + 20 || p.t > 420) { papeles.splice(i, 1); continue; }
+    k.save(); k.translate(p.x, p.y); k.rotate(p.g * .6); k.scale(1, Math.cos(p.g)); k.fillStyle = p.c; k.beginPath(); p.r ? k.arc(0, 0, p.w * .5, 0, 7) : k.rect(-p.w / 2, -p.w * .32, p.w, p.w * .64); k.fill(); k.restore();
+  }
+  if (papeles.length) requestAnimationFrame(cuadro); else { vivo = false; k.clearRect(0, 0, c.width, c.height); }
+}
+
+/* ---- Tronar el globo ---- */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+$('globo').onclick = () => {
+  const g = $('globo'); if (g.classList.contains('abre')) return;
+  g.classList.add('abre'); document.body.classList.remove('cerrada'); tocar(true); tronido();
+  setTimeout(() => confeti(innerWidth / 2, innerHeight * .42, 190, [...AZULES, ...ROSAS, '#E9BE68', '#FFFFFF']), 90);
+  setTimeout(() => g.remove(), 1600);
+};
+
+/* ---- Voto: se guarda en la confirmación ---- */
+function votar(v, x, y) {
+  document.querySelectorAll('[data-voto]').forEach(b => { const si = b.dataset.voto === v; b.setAttribute('aria-pressed', si); b.querySelector('small').textContent = si ? 'Tu voto' : 'Cambiar mi voto'; });
+  document.querySelectorAll('[name=voto]').forEach(r => r.checked = r.value === v);
+  $('avisoVoto').textContent = `Votaste ${v}. Va incluido cuando confirmes.`;
+  if (x) confeti(x, y, 46, v === 'niño' ? AZULES : ROSAS, .55);
+}
+document.querySelectorAll('[data-voto]').forEach(b => b.onclick = () => { const r = b.querySelector('img').getBoundingClientRect(); votar(b.dataset.voto, r.x + r.width / 2, r.y + r.height / 2); });
+document.querySelectorAll('[name=voto]').forEach(r => r.onchange = () => votar(r.value));
+
+/* ---- Calendario ---- */
+{
+  const f = new Date(CONFIG.inicio.slice(0, 10) + 'T12:00:00'), n = new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate(), v = (new Date(f.getFullYear(), f.getMonth(), 1).getDay() + 6) % 7;
+  let h = '<thead><tr>' + ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map(d => `<th scope="col">${d}</th>`).join('') + '</tr></thead><tbody><tr>' + '<td></td>'.repeat(v);
+  for (let d = 1; d <= n; d++) h += (d > 1 && (v + d - 1) % 7 === 0 ? '</tr><tr>' : '') + `<td${d === f.getDate() ? ' class="hoy"' : ''}>${d}</td>`;
+  $('mes').innerHTML = h + '</tr></tbody>';
+}
+
+/* ---- Cuenta regresiva ---- */
+const t0 = +new Date(CONFIG.inicio), t1 = +new Date(CONFIG.fin), dos = n => String(n).padStart(2, '0');
+function tic() {
+  const r = t0 - Date.now();
+  if (r <= 0) { $('cuenta').hidden = true; $('tituloCuenta').textContent = Date.now() < t1 ? '¡Hoy lo sabremos!' : 'Gracias por venir'; $('calendario').hidden = true; clearInterval(reloj); return; }
+  $('d').textContent = Math.floor(r / 864e5); $('h').textContent = dos(Math.floor(r / 36e5) % 24); $('m').textContent = dos(Math.floor(r / 6e4) % 60); $('s').textContent = dos(Math.floor(r / 1e3) % 60);
+}
+const reloj = setInterval(tic, 1000); tic();
+$('calendario').onclick = () => {
+  const f = t => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, ''), e = s => s.replace(/([,;\\])/g, '\\$1');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invitacion//ES', 'BEGIN:VEVENT', 'UID:revelacion-' + t0, 'DTSTAMP:' + f(Date.now()), 'DTSTART:' + f(t0), 'DTEND:' + f(t1), 'SUMMARY:' + e('¿Niño o niña? Con ' + CONFIG.papas), 'LOCATION:' + e(CONFIG.lugar), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'revelacion.ics'; a.click();
+};
+
+/* ---- Enlaces (en modo ejemplo solo explican) ---- */
+function enlace(a, url, texto) {
+  if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+  else a.onclick = e => { e.preventDefault(); a.nextElementSibling.textContent = texto; };
+}
+enlace($('mapa'), CONFIG.mapa, 'Esto es un ejemplo. En tu invitación se abre Google Maps.');
+enlace($('mesa'), CONFIG.mesa, 'Esto es un ejemplo. En tu invitación se abre tu mesa de regalos.');
+enlace($('album'), CONFIG.album, 'Esto es un ejemplo. En tu invitación se abre tu álbum.');
+
+/* ---- Confirmación ---- */
+document.querySelectorAll('[name=va]').forEach(r => r.onchange = () => $('cuantos').hidden = r.value === 'no');
+$('rsvp').onsubmit = e => {
+  e.preventDefault();
+  const n = $('nombre').value.trim(), v = document.querySelector('[name=va]:checked'), w = document.querySelector('[name=voto]:checked'), av = $('avisoRsvp');
+  if (!n) { av.textContent = 'Escribe tu nombre o el de tu familia.'; $('nombre').focus(); return; }
+  if (!v) { av.textContent = 'Elige si nos acompañas o no.'; return; }
+  if (!CONFIG.whatsapp) { av.textContent = 'Esto es un ejemplo. En tu invitación, la respuesta y el voto llegan a tu WhatsApp.'; return; }
+  const p = $('personas').value;
+  let m = v.value === 'si' ? `Hola, soy ${n}. Ahí estaré para saber si es niño o niña: ${p} ${p === '1' ? 'persona' : 'personas'}.` : `Hola, soy ${n}. Gracias por invitarme a la revelación, pero no podré ir.`;
+  if (w) m += ` Mi voto: ${w.value}.`;
+  av.textContent = ''; location.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
+};
+
+/* ---- Música original: una frase pregunta y la otra contesta ---- */
+let ctx, sal, ini = 0, sig = 0, sonando = false;
+/*SINTE*/
+const hz = s => 440 * 2 ** (({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[s[0]] + (s[1] === 'b' ? -1 : 0) + 12 * (+s.at(-1) + 1) - 69) / 12), Q = 60 / 112;
+const MEL = 'F5 .5,A5 .5,C6 1,A5 .5,G5 .5,- 1|F5 .5,G5 .5,A5 1,G5 .5,D5 .5,- 1|Bb4 .5,D5 .5,F5 1,A5 .5,G5 .5,- 1|C5 .5,E5 .5,G5 .5,A5 .5,Bb5 1.5,- .5|F4 .5,A4 .5,C5 1,D5 .5,C5 .5,- 1|D5 .5,F5 .5,A5 1,G5 .5,F5 .5,- 1|G5 .5,F5 .5,D5 .5,Bb4 .5,C5 1,E5 1|F5 1,A5 .5,G5 .5,F5 2'.split('|');
+const ACO = [['F2', 'A3', 'C4', 'F4'], ['D2', 'A3', 'D4', 'F4'], ['Bb2', 'Bb3', 'D4', 'F4'], ['C2', 'G3', 'C4', 'E4'], ['F2', 'A3', 'C4', 'F4'], ['D2', 'A3', 'D4', 'F4'], ['G2', 'Bb3', 'D4', 'G4'], ['F2', 'A3', 'C4', 'F4']];
+const NOTAS = [];
+MEL.forEach((c, i) => {
+  let t = i * 4; for (const x of c.split(',')) { const [n, d] = x.split(' '); if (n !== '-') NOTAS.push([t * Q, hz(n), .17, .45 + d * .3, 0]); t += +d; }
+  const [b, ...ac] = ACO[i]; [0, 1.5, 2].forEach(k => NOTAS.push([(i * 4 + k) * Q, hz(b), .2, .4, 1])); [1, 3].forEach(k => ac.forEach(n => NOTAS.push([(i * 4 + k) * Q, hz(n), .045, .22, 0])));
+});
+NOTAS.sort((a, b) => a[0] - b[0]); const DUR = 32 * Q;
+function nota(ctx, sal, f, t, v, d, bajo) {
+  (bajo ? [[1, 1], [2, .3]] : [[1, 1], [3.93, .2]]).forEach(([k, a]) => { const o = ctx.createOscillator(), g = ctx.createGain(); if (bajo) o.type = 'triangle'; o.frequency.value = f * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + (k > 3 ? d * .3 : d)); o.connect(g).connect(sal); o.start(t); o.stop(t + d + .05); });
+}
+function trueno(ctx, sal, t) {
+  const b = ctx.createBuffer(1, ctx.sampleRate * .18, ctx.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * .022));
+  const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = .55; s.connect(g).connect(sal); s.start(t);
+}
+/*FIN SINTE*/
+function programar() {
+  if (!sonando) return;
+  let pos = ctx.currentTime - ini;
+  if (pos >= DUR) { ini += DUR; pos -= DUR; sig = 0; }
+  while (sig < NOTAS.length && NOTAS[sig][0] < pos + .6) { const [t, f, v, d, b] = NOTAS[sig++]; if (t >= pos - .05) nota(ctx, sal, f, Math.max(ini + t, ctx.currentTime), v, d, b); }
+}
+function tronido() { try { trueno(ctx, sal, ctx.currentTime + .08); } catch (e) {} }
+function tocar(si) {
+  try {
+    if (!ctx) { ctx = new (window.AudioContext || webkitAudioContext)(); sal = ctx.createGain(); sal.gain.value = .75; sal.connect(ctx.destination); ini = ctx.currentTime + .8; setInterval(programar, 150); }
+    sonando = si; si ? ctx.resume() : ctx.suspend(); $('musica').setAttribute('aria-pressed', si); $('musica').setAttribute('aria-label', si ? 'Pausar música' : 'Poner música');
+  } catch (e) { $('musica').hidden = true; }
+}
+$('musica').onclick = () => tocar(!sonando);
+document.addEventListener('visibilitychange', () => { if (ctx && sonando) document.hidden ? ctx.suspend() : ctx.resume(); });
+</script>
+</body>
+</html>

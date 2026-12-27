@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graduación de Regina</title>
+<meta name="description" content="Regina Salcedo Duarte se gradúa. Sábado 26 de junio de 2027.">
+<meta property="og:title" content="Graduación de Regina">
+<meta property="og:description" content="Sábado 26 de junio de 2027. Toca para abrir la invitación.">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Prata;src:url(assets/prata.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Caslon;src:url(assets/caslon.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Cabin;src:url(assets/cabin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Mano;src:url(assets/licorice.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--fondo:#FDF4EC;--tinta:#14110D;--acento:#8C5E22;--claro:#E3BB72;--linea:#D9BC88}
+:root{color-scheme:light}[hidden]{display:none!important}*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}body{line-height:1.55;font-size:18px;color:var(--tinta);overflow-x:clip}
+body.cerrada{overflow:hidden;height:100vh;height:100dvh}main{position:relative;width:100%;max-width:480px;margin:0 auto;overflow:clip;box-shadow:0 0 60px rgba(0,0,0,.16);background:var(--fondo)}
+img,svg{display:block;max-width:100%}h2,h3{font-weight:400;text-wrap:balance}
+.poster{position:relative;overflow:hidden;aspect-ratio:540/960;container-type:inline-size;background:var(--fondo)}.poster>*{position:absolute;max-width:none}
+.p{animation:sube .9s calc(var(--b,0s) + var(--d,0s)) cubic-bezier(.2,.8,.2,1) both}@keyframes sube{from{opacity:0;transform:translateY(5cqw)}to{opacity:1;transform:none}}
+.ve{animation:ve 1.2s calc(var(--b,0s) + var(--d,0s)) ease both}@keyframes ve{from{opacity:0}}
+.es{animation:es 1.5s calc(var(--b,0s) + var(--d,0s)) cubic-bezier(.5,0,.3,1) both}@keyframes es{from{clip-path:inset(-60% 108% -60% -8%)}to{clip-path:inset(-60% -8% -60% -8%)}}
+.cerrada main .poster *{animation:none!important}.cerrada main .poster .p,.cerrada main .poster .ve,.cerrada main .poster .es{visibility:hidden}
+.poster>.bt{display:none}h1{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+section:not(.poster){position:relative;padding:84px 34px}section:not(.poster)>*{position:relative;z-index:1}.ad{position:absolute!important;z-index:0!important;max-width:none;pointer-events:none}
+.tx{max-width:21em;margin-left:auto;margin-right:auto;text-wrap:pretty}.aviso{min-height:1.5em;margin-top:8px;font-size:16px}
+.btn,.bt{align-items:center;justify-content:center;gap:10px;border:0;text-decoration:none;cursor:pointer;line-height:1.2}.btn{display:inline-flex;min-height:52px;padding:10px 26px;margin-top:22px}.btn svg,.bt svg{width:12px;flex:none}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+table{width:100%;max-width:380px;margin:22px auto 0;border-collapse:collapse;table-layout:fixed;text-align:center}th{font-size:15px;font-weight:600;padding-bottom:8px}td{height:46px;font-size:18px}td.hoy{position:relative;z-index:0}td.hoy::before{content:"";position:absolute;z-index:-1;left:50%;top:50%}
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);max-width:400px;margin:18px auto 0;text-align:center}.cuenta b{display:block;font-weight:400;line-height:1.1;font-variant-numeric:tabular-nums lining-nums}.cuenta span{font-size:16px}
+.prog{list-style:none;max-width:360px;margin:24px auto 0;text-align:left}.prog li{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid var(--linea)}.prog li:last-child{border-bottom:1px solid var(--linea)}.prog time{white-space:nowrap;font-size:20px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.gal img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.muestras{display:flex;justify-content:center;gap:12px;margin-top:20px}.muestras i{width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.hoteles{list-style:none;margin-top:20px}.hoteles li{padding:14px 0}.hoteles p,.tx{text-wrap:balance}.qr{width:176px;height:176px;margin:22px auto 0;padding:8px;background:#fff}
+form{max-width:360px;margin:26px auto 0;text-align:left;display:grid;gap:20px}label,legend{display:block;margin-bottom:7px;font-weight:600}
+input[type=text],select{width:100%;min-height:54px;padding:9px 14px;font:inherit;color:var(--tinta);background:#fff;border:1px solid var(--acento);border-radius:0;-webkit-appearance:none;appearance:none}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238C5E22' stroke-width='1.6'/%3E%3C/svg%3E") right 16px center/13px no-repeat}
+fieldset{border:0}.op{display:grid;grid-template-columns:1fr 1fr;gap:12px}.op label{position:relative;margin:0;font-weight:400}.op input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.op span{display:grid;place-items:center;min-height:54px;border:1px solid var(--acento);background:#fff;color:var(--tinta)}.op input:checked+span{background:var(--tinta);color:#fff;border-color:var(--tinta)}.op input:focus-visible+span{outline:3px solid var(--acento);outline-offset:3px}
+form .btn{width:100%;margin:0}form .aviso{text-align:center;margin:0}
+#abre{position:fixed;inset:0;z-index:10;width:100%;border:0;cursor:pointer;font:inherit;display:grid;align-content:center;justify-items:center}
+#musica{position:fixed;z-index:8;right:max(16px,calc(50vw - 224px));bottom:16px;width:52px;height:52px;border:1px solid var(--claro);border-radius:50%;background:#111;color:var(--claro);display:grid;place-items:center;cursor:pointer}#musica svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#musica .no{display:none}#musica[aria-pressed=false] .no{display:block}.cerrada #musica{display:none}
+@media(max-width:350px){section:not(.poster){padding-left:24px;padding-right:24px}.prog li{grid-template-columns:92px 1fr;gap:12px}}
+@media(prefers-reduced-motion:reduce){.poster *{animation:none!important}#abre,#abre *{transition:none!important;animation:none!important}}
+body{font-family:Cabin;text-align:center}.mano{font-family:Mano;line-height:1.1}.oro{color:#8C5E22;background:linear-gradient(100deg,#8C5E22,#C99443 45%,#8C5E22);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.poster{text-align:center}.pr{font-family:Prata;line-height:1.1;white-space:nowrap}.ca{font-family:Caslon;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}.marco{inset:2.593cqw;border:0.37cqw solid #D9B06A}
+.raya{display:flex;align-items:center;gap:2.222cqw}.raya i{flex:1;height:0.296cqw;background:linear-gradient(90deg,#C99443,#E3BB72,#A87430)}.raya svg{flex:none}
+.fila{display:grid;grid-template-columns:1fr 21.852cqw 1fr;gap:2.222cqw;align-items:center}.fila em{font-style:normal;border:solid #C08F45;border-width:0.296cqw 0;padding:2.407cqw 0}.num{border:solid #C08F45;border-width:0 0.296cqw;line-height:1.25;padding:0.37cqw 0}.num b{display:block;font:400 10.37cqw/1 Prata;letter-spacing:0;color:#B07C34}
+h2{font:400 38px/1.15 Prata;letter-spacing:.01em}h3{font:400 24px/1.3 Prata}h2+.mano,.sub{font:400 42px/1.1 Mano;color:#8C5E22;margin:4px 0 18px}.cora{margin:0 auto 22px}
+.btn,.bt{background:#14110D;color:#F0D9A8;border:1px solid #C08F45;font:600 17px/1.2 Cabin}.btn:hover{background:#8C5E22;color:#fff}
+.ne{background:#0A0A0A;color:#F7EBDC;--linea:rgba(217,188,136,.4)}.ne .sub{color:#E3BB72}.ne h2{color:#F7EBDC}
+.borde{position:absolute!important;left:0;right:0;width:100%;height:70px;z-index:2!important;max-width:none}
+.padres{margin-top:26px}.padres b{display:block;font:400 21px/1.5 Prata}th{color:#8C5E22}td.hoy{color:#fff;font-weight:700}td.hoy::before{width:46px;height:42px;margin:-20px 0 0 -23px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cpath d='M16 29C5 20 0 14 0 8.200A8 8 0 0 1 16 5a8 8 0 0 1 16 3.200C32 14 27 20 16 29z' fill='%23A87430'/%3E%3C/svg%3E") 50%/contain no-repeat}
+.cuenta b{font:400 min(10.6vw,50px)/1.15 Prata;color:#E3BB72}.prog time{font:400 19px/1.3 Prata;color:#E3BB72}.lugar+.lugar{margin-top:54px}.lugar .hora{font:400 25px/1.4 Prata;color:#8C5E22}
+.gal img{border:1px solid #D9B06A;padding:6px;background:#FDF4EC}.gal .an{grid-column:1/-1}.gal .an img{aspect-ratio:10/7}.hoteles li+li{border-top:1px solid var(--linea)}.dos{padding-top:0!important}
+#abre{background:#0A0A0A;color:#F7EBDC;gap:14px;transition:clip-path 1.2s .35s cubic-bezier(.6,0,.2,1);clip-path:circle(160% at 100% 100%)}#abre img{width:min(82vw,380px);transition:transform 1.2s cubic-bezier(.5,0,.2,1)}#abre b{font:400 min(8.6vw,38px)/1.2 Prata}#abre .toca{font:400 34px/1.1 Mano;color:#E3BB72}#abre.va{clip-path:circle(0% at 100% 100%);pointer-events:none}#abre.va img{transform:translate(32vw,38vh) scale(.8)}.cap{filter:drop-shadow(0 1.852cqw 2.222cqw rgba(0,0,0,.3));animation:cap 1.4s calc(var(--b,0s) + var(--d)) cubic-bezier(.2,.8,.2,1) both}@keyframes cap{from{transform:translate(70cqw,50cqw) rotate(24deg)}to{transform:none}}.cerrada .cap{visibility:hidden}</style>
+</head>
+<body class="cerrada">
+<!-- PARA PERSONALIZAR: cambia los textos marcados con EDITAR y el bloque CONFIG al final. Fotos y dibujos están en assets/ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="oro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8C5E22"/><stop offset=".45" stop-color="#E3BB72"/><stop offset="1" stop-color="#9A6A28"/></linearGradient><linearGradient id="banda" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C5E22"/><stop offset=".3" stop-color="#EBCB8E"/><stop offset=".55" stop-color="#A87430"/><stop offset=".8" stop-color="#F0D9A8"/><stop offset="1" stop-color="#8C5E22"/></linearGradient>
+<symbol id="cora" viewBox="0 0 32 29"><path d="M16 29C5 20 0 14 0 8.200A8 8 0 0 1 16 5a8 8 0 0 1 16 3.200C32 14 27 20 16 29z" fill="url(#oro)"/></symbol>
+<symbol id="bir" viewBox="0 0 168 100"><path d="M36 50v33q48 24 98 0V50L85 72z" fill="url(#oro)"/><path d="M84 1L167 31 84 62 1 31z" fill="url(#oro)"/><path d="M84 31Q140 28 156 40V66" fill="none" stroke="#FDF4EC" stroke-width="5"/><path d="M84 31Q140 28 156 40V68" fill="none" stroke="#A87430" stroke-width="2.200"/><circle cx="84" cy="31" r="4" fill="#FDF4EC"/><path d="M156 66a5 5 0 0 1 5 6l4 26q-9 4-18 0l4-26a5 5 0 0 1 5-6z" fill="#A87430"/></symbol></defs></svg><main>
+<!-- EDITAR: portada (nombre, carrera, fecha y lugar) -->
+<section class="poster"><h1>Graduación de Regina Salcedo Duarte</h1><div class="marco ve"></div><svg class="ve" viewBox="0 0 540 960" preserveAspectRatio="none" style="left:0;top:0;width:100%;height:100%;--d:.2s" aria-hidden="true"><path d="M540 318C512 470 452 640 352 772 288 857 226 912 150 960H540z" fill="url(#banda)"/><path d="M540 356C518 490 462 650 362 780 300 860 246 914 176 960H540z" fill="#0A0A0A"/></svg><img class="ve" src="assets/brillo.webp" alt="" style="left:0cqw;top:0cqw;width:46.296cqw;--d:0.5s;"><img class="ve" src="assets/rama1.webp" alt="" style="left:62.593cqw;top:-7.407cqw;width:45.556cqw;--d:0.7s;"><img class="ve" src="assets/rama2.webp" alt="" style="left:-4.074cqw;top:139.259cqw;width:32.963cqw;--d:0.8s;"><img class="ve" src="assets/brillo.webp" alt="" style="left:74.074cqw;top:157.407cqw;width:27.778cqw;--d:0.9s;rotate:180deg;opacity:.9">
+<svg class="p" viewBox="0 0 168 100" style="left:41.111cqw;top:12.222cqw;width:17.778cqw;--d:.3s" aria-hidden="true"><use href="#bir"/></svg>
+<div class="p ca" style="left:0cqw;top:24.815cqw;width:100cqw;font-size:3.704cqw;--d:0.5s;">Te invito a mi</div><div class="p pr" style="left:0cqw;top:31.111cqw;width:100cqw;font-size:10.37cqw;--d:0.7s;letter-spacing:.035em">GRADUACIÓN</div><div class="p " style="left:27.778cqw;top:46.667cqw;width:44.444cqw;font-size:2.963cqw;--d:1s;"><span class="raya"><i></i><svg viewBox="0 0 32 29" style="width:3.333cqw"><use href="#cora"/></svg><i></i></span></div>
+<div class="p " style="left:0cqw;top:52.593cqw;width:100cqw;font-size:3.796cqw;--d:1.3s;line-height:1.42">Después de cinco años de planos<br>y muchas noches en vela,</div><div class="p mano es" style="left:0cqw;top:64.444cqw;width:100cqw;font-size:9.815cqw;--d:1.7s;">¡por fin soy arquitecta!</div>
+<div class="p pr" style="left:0cqw;top:79.63cqw;width:100cqw;font-size:5.741cqw;--d:2.3s;">Regina Salcedo Duarte</div><div class="p " style="left:0cqw;top:87.778cqw;width:100cqw;font-size:3.519cqw;--d:2.5s;">Licenciada en Arquitectura</div>
+<div class="p ca" style="left:9.259cqw;top:97.037cqw;width:71.481cqw;font-size:3.333cqw;--d:2.8s;"><span class="fila"><em>Sábado</em><span class="num"><b>26</b>Junio<br>2027</span><em>6:00 pm</em></span></div>
+<div class="p mano" style="left:7.778cqw;top:121.111cqw;width:46.296cqw;font-size:7.778cqw;--d:3.3s;color:#8C5E22">Lugar:</div><div class="p ca" style="left:7.778cqw;top:129.259cqw;width:46.296cqw;font-size:3.333cqw;--d:3.5s;line-height:1.35">Salón Las<br>Magnolias</div><div class="p " style="left:7.778cqw;top:138.889cqw;width:46.296cqw;font-size:3.426cqw;--d:3.7s;line-height:1.3">Av. Centenario 210,<br>Colonia Arboledas</div>
+<img class="cap" src="assets/birrete.webp" alt="" style="left:49.63cqw;top:106.296cqw;width:74.074cqw;--d:2.6s;"></section>
+<!-- EDITAR: agradecimiento y padres -->
+<section><svg class="cora" viewBox="0 0 32 29" style="width:22px" aria-hidden="true"><use href="#cora"/></svg><h2>Mamá, papá,</h2><p class="sub">este título es de los tres</p><p class="tx">Ustedes me vieron pegar maquetas a las cuatro de la mañana y nunca me dejaron rendirme. Quiero celebrarlo con ustedes y con toda la gente que me acompañó.</p><div class="padres"><p>Mis papás</p><b>Claudia Duarte Rivas</b><b>Ernesto Salcedo Peña</b></div></section>
+
+<!-- El calendario se arma solo con la fecha de CONFIG -->
+<section class="dos"><svg class="cora" viewBox="0 0 32 29" style="width:22px" aria-hidden="true"><use href="#cora"/></svg><h2>Aparta la fecha</h2><p class="sub">sábado 26 de junio</p><table id="mes" aria-label="Calendario de Junio 2027"></table><button class="btn" id="calendario" type="button">Guardar en mi calendario</button></section>
+<section class="ne" style="padding-top:130px;padding-bottom:130px"><svg class="borde" viewBox="0 0 480 70" preserveAspectRatio="none" aria-hidden="true" style="top:-1px"><path d="M0 0H480V12Q250 92 0 40z" fill="url(#banda)"/><path d="M0 0H480V4Q250 82 0 32z" fill="#FDF4EC"/></svg><svg class="borde" viewBox="0 0 480 70" preserveAspectRatio="none" aria-hidden="true" style="bottom:-1px;rotate:180deg"><path d="M0 0H480V12Q250 92 0 40z" fill="url(#banda)"/><path d="M0 0H480V4Q250 82 0 32z" fill="#FDF4EC"/></svg><h2 id="tituloCuenta" >Falta muy poco</h2><div class="cuenta" id="cuenta"><div><b id="d">0</b><span>días</span></div><div><b id="h">00</b><span>horas</span></div><div><b id="m">00</b><span>min</span></div><div><b id="s">00</b><span>seg</span></div></div></section>
+<!-- EDITAR: lugares -->
+<section><img class="ad " src="assets/rama2.webp" alt="" loading="lazy" style="left:-50px;bottom:34px;width:150px;opacity:.55"><svg class="cora" viewBox="0 0 32 29" style="width:22px" aria-hidden="true"><use href="#cora"/></svg><h2>¿Dónde?</h2><p class="sub">misa y fiesta</p><div class="lugar"><p class="hora">4:30 pm</p><p>Misa de acción de gracias</p><h3>Parroquia de Santa Lucía</h3><p>Calle del Olmo 15,<br>Colonia Arboledas</p><a class="btn" id="mapa1" href="#"><svg viewBox="0 0 24 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 0a12 12 0 0 1 12 12c0 8-12 20-12 20S0 20 0 12A12 12 0 0 1 12 0zm0 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>Ver ubicación</a><p class="aviso" role="status"></p></div><div class="lugar"><p class="hora">6:00 pm</p><p>Fiesta</p><h3>Salón Las Magnolias</h3><p>Av. Centenario 210,<br>Colonia Arboledas</p><a class="btn" id="mapa2" href="#"><svg viewBox="0 0 24 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 0a12 12 0 0 1 12 12c0 8-12 20-12 20S0 20 0 12A12 12 0 0 1 12 0zm0 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>Ver ubicación</a><p class="aviso" role="status"></p></div></section>
+<!-- EDITAR: programa -->
+<section class="ne" style="padding-top:130px;padding-bottom:130px"><svg class="borde" viewBox="0 0 480 70" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1);top:-1px"><path d="M0 0H480V12Q250 92 0 40z" fill="url(#banda)"/><path d="M0 0H480V4Q250 82 0 32z" fill="#FDF4EC"/></svg><svg class="borde" viewBox="0 0 480 70" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1);bottom:-1px;rotate:180deg"><path d="M0 0H480V12Q250 92 0 40z" fill="url(#banda)"/><path d="M0 0H480V4Q250 82 0 32z" fill="#FDF4EC"/></svg><h2>El programa</h2><p class="sub">de principio a fin</p><ol class="prog"><li><time>4:30 pm</time><span>Misa</span></li><li><time>6:00 pm</time><span>Recepción</span></li><li><time>7:30 pm</time><span>Cena</span></li><li><time>9:00 pm</time><span>Brindis</span></li><li><time>9:30 pm</time><span>Baile</span></li><li><time>2:00 am</time><span>Última canción</span></li></ol></section>
+<!-- EDITAR: fotos -->
+<section><svg class="cora" viewBox="0 0 32 29" style="width:22px" aria-hidden="true"><use href="#cora"/></svg><h2>Lo logré</h2><p class="sub">y tengo pruebas</p><div class="gal"><figure class="an"><img src="assets/abrazo.jpg" alt="Regina con los brazos abiertos, toga negra y estola dorada" loading="lazy"></figure><figure class=""><img src="assets/titulo.jpg" alt="Regina con su diploma en las manos" loading="lazy"></figure><figure class=""><img src="assets/beso.jpg" alt="Regina mandando un beso con el diploma en la mano" loading="lazy"></figure><figure class=""><img src="assets/saco.jpg" alt="Regina riendo con los brazos cruzados" loading="lazy"></figure><figure class=""><img src="assets/escalera.jpg" alt="Regina señalando a la cámara en una escalinata" loading="lazy"></figure></div></section>
+<!-- EDITAR: vestimenta, hospedaje y regalos -->
+<section class="dos"><svg class="cora" viewBox="0 0 32 29" style="width:22px" aria-hidden="true"><use href="#cora"/></svg><h2>Vestimenta</h2><p class="sub">formal</p><p class="tx">Vestido largo o traje oscuro. El dorado también es bienvenido.</p><div class="muestras" aria-hidden="true"><i style="background:#0A0A0A"></i><i style="background:#8C5E22"></i><i style="background:#D9B06A"></i><i style="background:#F1E3D0"></i></div></section>
+<section class="dos"><svg class="cora" viewBox="0 0 32 29" style="width:22px" aria-hidden="true"><use href="#cora"/></svg><h2>Si vienes de fuera</h2><p class="sub">hoteles cerca del salón</p><p class="tx">Menciona la graduación de Regina Salcedo al reservar.</p><ul class="hoteles"><li><h3>Hotel Casa Olmo</h3><p>Calle del Olmo 40. A 5 minutos a pie de la parroquia.</p></li><li><h3>Hotel Centenario</h3><p>Av. Centenario 180. A una cuadra del salón.</p></li></ul></section>
+<section class="dos"><svg class="cora" viewBox="0 0 32 29" style="width:22px" aria-hidden="true"><use href="#cora"/></svg><h2>Regalos</h2><p class="sub">tu presencia es el mejor</p><p class="tx">Si quieres darme algo más, habrá un cofre para sobres en la entrada.</p></section>
+<section class="ne" style="padding-top:130px;padding-bottom:130px"><svg class="borde" viewBox="0 0 480 70" preserveAspectRatio="none" aria-hidden="true" style="top:-1px"><path d="M0 0H480V12Q250 92 0 40z" fill="url(#banda)"/><path d="M0 0H480V4Q250 82 0 32z" fill="#FDF4EC"/></svg><svg class="borde" viewBox="0 0 480 70" preserveAspectRatio="none" aria-hidden="true" style="bottom:-1px;rotate:180deg"><path d="M0 0H480V12Q250 92 0 40z" fill="url(#banda)"/><path d="M0 0H480V4Q250 82 0 32z" fill="#FDF4EC"/></svg><h2>Comparte tus fotos</h2><p class="sub">quiero verlas todas</p><p class="tx">Escanea el código y sube las fotos que tomes esa noche.</p><img class="qr" src="assets/qr.png" alt="Código QR del álbum" loading="lazy"><a class="btn" id="album" href="#">Subir mis fotos</a><p class="aviso" role="status"></p></section>
+<section id="confirmar" ><svg class="cora" viewBox="0 0 32 29" style="width:22px" aria-hidden="true"><use href="#cora"/></svg><h2>¿Vienes?</h2><p class="sub">confirma tu asistencia</p><p class="tx">Avísame antes del 12 de junio.</p>
+<form id="rsvp" novalidate>
+<div><label for="nombre">Tu nombre</label><input type="text" id="nombre" autocomplete="name"></div>
+<fieldset><legend>Asistencia</legend><div class="op"><label><input type="radio" name="va" value="si"><span>Ahí estaré</span></label><label><input type="radio" name="va" value="no"><span>No podré ir</span></label></div></fieldset>
+<div id="cuantos"><label for="personas">Personas</label><select id="personas"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div><label for="respuesta">Un consejo para una arquitecta nueva</label><input type="text" id="respuesta"></div>
+<button class="btn" type="submit">Confirmar por WhatsApp</button><p class="aviso" id="avisoRsvp" role="status"></p></form></section>
+<section class="poster cierre" style="background:#0A0A0A"><img class="ad quieto" src="assets/brillo.webp" alt="" loading="lazy" style="left:0;top:0;width:46%"><img class="ad quieto" src="assets/rama1.webp" alt="" loading="lazy" style="right:-6%;top:-3%;width:44%"><div class=" quieto" style="left:0;right:0;top:46.296cqw;--d:.4s"><p style="font:400 9.259cqw/1.2 Prata;color:#F7EBDC">Celebra conmigo</p><p class="mano" style="font-size:12.222cqw;color:#E3BB72;margin-top:1.111cqw">¡te espero!</p></div><img class="cap quieto" src="assets/birrete.webp" alt="" loading="lazy" style="left:5.185cqw;top:83.333cqw;width:92.593cqw;--d:.7s"><img class="ad quieto" src="assets/rama2.webp" alt="" loading="lazy" style="left:-5%;bottom:-2%;width:34%"></section>
+</main>
+<button id="musica" type="button" aria-pressed="false" aria-label="Poner música"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/><path class="no" d="M3 3l18 18"/></svg></button>
+<button id="abre" type="button" aria-label="Abrir la invitación de Regina"><img src="assets/birrete.webp" alt=""><b>Regina se gradúa</b><span class="toca">Toca el birrete para abrir</span></button>
+<script>
+/* ================= CONFIG: EDITAR ================= */
+const CONFIG = {
+  nombre: 'Regina',
+  inicio: '2027-06-26T18:00:00-06:00',
+  fin: '2027-06-27T02:00:00-06:00',
+  lugar: 'Salón Las Magnolias, Av. Centenario 210, Colonia Arboledas',
+  whatsapp: '',        // con lada y sin signos, ej. 5215512345678. Vacío = modo ejemplo
+  mapaCeremonia: '',   // enlaces de Google Maps. Vacío = modo ejemplo
+  mapaFiesta: '',
+  album: '',           // enlace del álbum de fotos. Vacío = modo ejemplo
+  pregunta: ' Mi consejo: ',
+  musica: 'gaudeamus',
+  abre: [500,1700]
+};
+/* ---- Melodías de dominio público tocadas por el navegador: "Gaudeamus igitur" (tradicional) e "Himno a la alegría" (Beethoven) ---- */
+const HZ = s => 440 * 2 ** (({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[s[0]] + (s[1] === '#' ? 1 : s[1] === 'b' ? -1 : 0) + 12 * (+s.at(-1) + 1) - 69) / 12);
+const CANCION = {
+  gaudeamus() {
+  const q = .4, n = [], A = 'Bb4 .75,F4 .25,F4 1,Bb4 1,G4 .75,G4 .25,G4 2,A4 .75,Bb4 .25,C5 1,A4 1,Bb4 .5,D5 .5,Bb4 2', B = 'A4 .75,Bb4 .25,C5 1,C5 1,D5 .5,Bb4 .5,C5 1,C5 1',
+    C = 'Bb4 .75,A4 .25,G4 .5,Eb5 .5,D5 .5,C5 .5,D5 1,C5 1,Bb4 1,Bb4 .75,A4 .25,G4 .5,Eb5 .5,D5 .5,C5 .5,F5 1,A4 1,Bb4 1';
+  let t = 0; [A, A, B, B, C].join(',').split(',').forEach(x => { const [k, d] = x.split(' '); n.push([t * q, HZ(k), .2, .35 + d * .5, 1]); if (t >= 12) n.push([t * q, HZ(k) / 2, .07, .3 + d * .4, 1]); t += +d; });
+  const I = ['Bb2', 'D4', 'F4'], IV = ['Eb3', 'G3', 'Eb4'], V = ['F2', 'C4', 'Eb4'], b = [I, IV, V, I, I, IV, V, I, V, V, V, V, null, null, null, null], fin = [[I, IV, I], [V, V, I], [I, IV, I], [V, V, I]];
+  for (let c = 0; c < 16; c++) for (let p = 0; p < 3; p++) { const a = b[c] || fin[c - 12][p], x = (c * 3 + p) * q; if (p === 0 || !b[c]) n.push([x, HZ(a[0]), .17, .7, 0]); if (p || !b[c]) a.slice(1).forEach(f => n.push([x, HZ(f), .06, .4, 0])); }
+  return [n.sort((a, b) => a[0] - b[0]), 48 * q + .8];
+  },
+  alegria() {
+    const q = .5, n = [], f = ['E5 1,E5 1,F5 1,G5 1', 'G5 1,F5 1,E5 1,D5 1', 'C5 1,C5 1,D5 1,E5 1'], m = [...f, 'E5 1.5,D5 .5,D5 2', ...f, 'D5 1.5,C5 .5,C5 2'], A = { C: ['C3', 'G3', 'E4', 'G3'], G: ['G2', 'D3', 'B3', 'D3'], F: ['F2', 'C3', 'A3', 'C3'], a: ['A2', 'E3', 'C4', 'E3'] }, ac = ['CC', 'GG', 'aF', 'CG', 'CC', 'GG', 'aF', 'GC'];
+    let t = 0; m.join(',').split(',').forEach(x => { const [k, d] = x.split(' '); n.push([t * q, HZ(k), .17, .8 + d * .5, 0]); t += +d; });
+    ac.forEach((par, c) => [...par].forEach((h, p) => A[h].forEach((k, i) => n.push([(c * 4 + p * 2 + i * .5) * q, HZ(k), i ? .05 : .09, .9, 0]))));
+    return [n.sort((a, b) => a[0] - b[0]), 32 * q + .6];
+  }
+};
+function sonar(ctx, sal, f, t, v, d, metal) {
+  const g = ctx.createGain(), k = ctx.createBiquadFilter(); k.type = 'lowpass'; k.frequency.setValueAtTime(metal ? 900 : 1400, t); if (metal) k.frequency.linearRampToValueAtTime(2600, t + .06);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + (metal ? .03 : .008)); g.gain.setTargetAtTime(0, t + (metal ? d * .55 : .02), metal ? .09 : d * .3);
+  (metal ? [['sawtooth', 1, .5], ['triangle', 1, .6], ['sawtooth', 1.004, .25]] : [['triangle', 1, 1], ['sine', 2, .3]]).forEach(([w, m, a]) => { const o = ctx.createOscillator(), h = ctx.createGain(); o.type = w; o.frequency.value = f * m; h.gain.value = a; o.connect(h).connect(g); o.start(t); o.stop(t + d + .8); });
+  g.connect(k).connect(sal);
+}
+const $ = id => document.getElementById(id), quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---- Abrir ---- */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+$('abre').onclick = () => {
+  if ($('abre').classList.contains('va')) return;
+  $('abre').classList.add('va'); tocar(true);
+  setTimeout(() => document.body.classList.remove('cerrada'), quieto ? 0 : CONFIG.abre[0]); setTimeout(() => $('abre').remove(), quieto ? 0 : CONFIG.abre[1]);
+};
+/* ---- Calendario ---- */
+{
+  const f = new Date(CONFIG.inicio.slice(0, 10) + 'T12:00:00'), n = new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate(), v = (new Date(f.getFullYear(), f.getMonth(), 1).getDay() + 6) % 7;
+  let h = '<thead><tr>' + ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map(d => `<th scope="col">${d}</th>`).join('') + '</tr></thead><tbody><tr>' + '<td></td>'.repeat(v);
+  for (let d = 1; d <= n; d++) h += (d > 1 && (v + d - 1) % 7 === 0 ? '</tr><tr>' : '') + `<td${d === f.getDate() ? ' class="hoy"' : ''}>${d}</td>`;
+  $('mes').innerHTML = h + '</tr></tbody>';
+}
+/* ---- Cuenta regresiva ---- */
+const t0 = +new Date(CONFIG.inicio), t1 = +new Date(CONFIG.fin), dos = n => String(n).padStart(2, '0');
+function tic() {
+  const r = t0 - Date.now();
+  if (r <= 0) { $('cuenta').hidden = $('calendario').hidden = true; $('tituloCuenta').textContent = Date.now() < t1 ? '¡Es hoy!' : 'Gracias por acompañarme'; clearInterval(reloj); return; }
+  $('d').textContent = Math.floor(r / 864e5); $('h').textContent = dos(Math.floor(r / 36e5) % 24); $('m').textContent = dos(Math.floor(r / 6e4) % 60); $('s').textContent = dos(Math.floor(r / 1e3) % 60);
+}
+const reloj = setInterval(tic, 1000); tic();
+$('calendario').onclick = () => {
+  const f = t => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, ''), e = s => s.replace(/([,;\\])/g, '\\$1');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invitacion//ES', 'BEGIN:VEVENT', 'UID:graduacion-' + t0, 'DTSTAMP:' + f(Date.now()), 'DTSTART:' + f(t0), 'DTEND:' + f(t1), 'SUMMARY:' + e('Graduación de ' + CONFIG.nombre), 'LOCATION:' + e(CONFIG.lugar), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'graduacion-' + CONFIG.nombre.toLowerCase() + '.ics'; a.click();
+};
+/* ---- Enlaces (en modo ejemplo solo explican) ---- */
+function enlace(a, url, texto) { if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else a.onclick = e => { e.preventDefault(); a.nextElementSibling.textContent = texto; }; }
+enlace($('mapa1'), CONFIG.mapaCeremonia, 'Esto es un ejemplo. En tu invitación se abre Google Maps.');
+enlace($('mapa2'), CONFIG.mapaFiesta, 'Esto es un ejemplo. En tu invitación se abre Google Maps.');
+enlace($('album'), CONFIG.album, 'Esto es un ejemplo. En tu invitación se abre tu álbum.');
+/* ---- Confirmación ---- */
+document.querySelectorAll('[name=va]').forEach(r => r.onchange = () => { $('cuantos').hidden = r.value === 'no'; });
+$('rsvp').onsubmit = e => {
+  e.preventDefault();
+  const n = $('nombre').value.trim(), v = document.querySelector('[name=va]:checked'), av = $('avisoRsvp');
+  if (!n) { av.textContent = 'Escribe tu nombre.'; $('nombre').focus(); return; }
+  if (!v) { av.textContent = 'Elige si vienes o no.'; return; }
+  if (!CONFIG.whatsapp) { av.textContent = 'Esto es un ejemplo. En tu invitación, la respuesta llega a tu WhatsApp.'; return; }
+  const p = $('personas').value, x = $('respuesta').value.trim();
+  const m = (v.value === 'si' ? `Hola, soy ${n}. Confirmo para la graduación de ${CONFIG.nombre}: ${p} ${p === '1' ? 'persona' : 'personas'}.` : `Hola, soy ${n}. Gracias por invitarme a la graduación de ${CONFIG.nombre}, pero no podré ir.`) + (x ? CONFIG.pregunta + x : '');
+  av.textContent = ''; location.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
+};
+/* ---- Música ---- */
+let ctx, sal, ini = 0, sig = 0, sonando = false; const [NOTAS, DUR] = CANCION[CONFIG.musica]();
+function programar() {
+  if (!sonando) return; let pos = ctx.currentTime - ini;
+  if (pos >= DUR) { const k = Math.floor(pos / DUR); ini += DUR * k; pos -= DUR * k; sig = 0; }
+  while (sig < NOTAS.length && NOTAS[sig][0] < pos + .5) { const [t, f, v, d, m] = NOTAS[sig++]; if (t >= pos - .05) sonar(ctx, sal, f, Math.max(ini + t, ctx.currentTime), v, d, m); }
+}
+function tocar(si) {
+  try {
+    if (!ctx) { ctx = new (window.AudioContext || webkitAudioContext)(); sal = ctx.createGain(); sal.gain.value = .6; sal.connect(ctx.destination); ini = ctx.currentTime + .5; setInterval(programar, 120); }
+    sonando = si; si ? ctx.resume() : ctx.suspend(); $('musica').setAttribute('aria-pressed', si); $('musica').setAttribute('aria-label', si ? 'Pausar música' : 'Poner música');
+  } catch (e) { $('musica').hidden = true; }
+}
+$('musica').onclick = () => tocar(!sonando);
+document.addEventListener('visibilitychange', () => { if (ctx && sonando) document.hidden ? ctx.suspend() : ctx.resume(); });
+</script>
+</body>
+</html>

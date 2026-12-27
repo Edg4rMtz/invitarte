@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitarte · Invitaciones digitales para tus eventos</title>
+<meta name="claude:search" content="Página de venta de invitaciones digitales para bodas, XV años, bautizos, primeras comuniones, graduaciones, cumpleaños, baby showers y revelaciones de género. Muestra diseños, cómo funciona, paquetes con precios en pesos y botones para pedir por WhatsApp. Estilo de casa de moda: blanco, negro y dorado, con letras grandes. Landing page de un pequeño negocio.">
+<meta name="description" content="Invitaciones digitales para bodas, XV años, bautizos, primeras comuniones, graduaciones, cumpleaños, baby showers y revelaciones de género. Listas para enviar por WhatsApp.">
+<meta property="og:title" content="Invitarte · Invitaciones digitales">
+<meta property="og:description" content="La fiesta empieza cuando llega la invitación.">
+<!-- Al publicar, pon tu dominio y sube marca/whatsapp/vista-previa-enlace.png como vista-previa.png:
+<meta property="og:image" content="https://TU-DOMINIO/vista-previa.png"> -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22oro%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%238F6A2A%22%2F%3E%3Cstop%20offset%3D%2230%25%22%20stop-color%3D%22%23F6E3A8%22%2F%3E%3Cstop%20offset%3D%2252%25%22%20stop-color%3D%22%23C8973F%22%2F%3E%3Cstop%20offset%3D%2272%25%22%20stop-color%3D%22%23FBEFC4%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23A67A32%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(0%200)%20scale(1)%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23111111%22%2F%3E%3Cpath%20d%3D%22M0%200A50%2050%200%200%200%20100%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2212.5%22%20fill%3D%22url(%23oro)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{color-scheme:light;--negro:#111;--dorado:#C8973F;--oro:linear-gradient(120deg,#8F6A2A 0%,#F6E3A8 30%,#C8973F 52%,#FBEFC4 72%,#A67A32 100%);--papel:#EFE9DD;--gris:#F2F2F0;--m:max(20px,4vw);
+    --d:'Instrument Sans',Helvetica,Arial,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{font:400 17px/1.55 'Instrument Sans',Helvetica,Arial,sans-serif;color:var(--negro);background:#fff;overflow-x:clip}
+  h1,h2,h3,.precio{font-family:var(--d);font-weight:500;line-height:1.04;letter-spacing:-.035em;word-spacing:.06em;text-wrap:balance}
+  h2{font-size:clamp(2.2rem,5vw,3.8rem)}
+  h3{font-size:1.6rem;letter-spacing:-.02em}
+  a{color:inherit}
+  svg{display:block}
+  :focus-visible{outline:3px solid var(--dorado);outline-offset:3px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;background:var(--negro);color:#fff;
+    text-decoration:none;font-weight:500;border:1px solid var(--negro);transition:background .2s,color .2s}
+  .btn:hover{background:#fff;color:var(--negro)}
+  .btn svg{width:20px;fill:currentColor}
+  .oro{background:var(--oro);border-color:transparent;background-origin:border-box;color:var(--negro)}
+  .oro:hover{background:#fff;border-color:#fff}
+  .linea{background:none;color:inherit;border-color:currentColor}
+  .linea:hover{background:#fff;color:var(--negro)}
+
+  nav{position:sticky;top:0;z-index:10;background:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px;padding:0 var(--m)}
+  nav ul{display:flex;gap:26px;list-style:none;font-size:15px}
+  nav ul a,.pedir{text-decoration:none}
+  nav ul a:hover,.pedir:hover{text-decoration:underline;text-underline-offset:6px}
+  .logo svg{width:160px}
+  .pedir{justify-self:end;font-size:15px;font-weight:500;padding:12px 0}
+
+  .hero{background:var(--negro);color:#fff;display:grid;grid-template-columns:1fr 1fr;min-height:min(780px,calc(100vh - 64px))}
+  .txt{padding:clamp(40px,6vw,96px) var(--m);align-self:end}
+  .hero h1{font-size:clamp(2.7rem,6vw,5.4rem)}
+  .hero p{font-size:1.15rem;max-width:30em;margin:24px 0 32px}
+  .acc{display:flex;gap:12px;flex-wrap:wrap}
+  .sobre{position:relative;overflow:hidden;background:var(--papel);min-height:560px;display:grid;place-items:end center}
+  .sobre::before{content:"";position:absolute;left:50%;top:0;width:100%;aspect-ratio:1;border-radius:50%;background:var(--oro);transform:translate(-50%,-50%)}
+  .cel{position:relative;width:min(290px,66%);background:var(--negro);padding:9px 9px 0;border-radius:36px 36px 0 0;margin-top:70px}
+  .cel .inv{border-radius:28px 28px 0 0;aspect-ratio:1/1.75}
+
+  .inv{container-type:inline-size;position:relative;width:100%;aspect-ratio:1/1.6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:#fff;color:var(--negro)}
+  .inv *{position:relative}
+  .inv span{font-size:max(12px,5cqw);line-height:1.5}
+  .inv b,.inv em{font-family:var(--d);font-weight:500;line-height:.98;letter-spacing:-.04em}
+  .inv.boda::before{content:"";position:absolute;inset:5cqw;border:1px solid var(--negro)}
+  .boda b{font-size:24cqw;margin:9cqw 0}.boda i{color:#A67A32}
+  .xv{background:var(--negro);color:#fff}.xv b{font-size:60cqw;background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.06em}.xv em{font-size:21cqw;margin:8cqw 0}
+  .bau{background:var(--papel)}.bau b{display:grid;place-items:center;width:74cqw;height:74cqw;border-radius:50%;background:#fff;font-size:20cqw;margin-bottom:10cqw}
+
+  .sec{padding:clamp(64px,9vw,130px) var(--m)}
+  .cab{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:end;margin-bottom:clamp(32px,5vw,64px)}
+  #catalogo{padding-bottom:0}#catalogo .cab{margin-bottom:28px}
+  .ir{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:clamp(40px,6vw,80px)}
+  .ir a{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:0 18px;font-weight:500;font-size:1.1rem;text-decoration:none;color:var(--ct);background:var(--cf);border:1px solid var(--cb)}
+  .ir a::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+  .ir a:hover{text-decoration:underline;text-underline-offset:5px}
+  /* Cada categoría tiene su propia franja: fondo, texto, recuadro (pf/pt/pl), pestañas y enlaces */
+  .c-bodas{--cf:#EFE9DD;--ct:#111;--cb:#EFE9DD;--pf:#fff;--pt:#111;--pl:#d8d2c4;--tf:#DDD3BF;--tt:#111;--ac:#7A5719}
+  .c-xv{--cf:#111;--ct:#fff;--cb:#111;--pf:#262626;--pt:#fff;--pl:#4a4a4a;--tf:#111;--tt:#fff;--ac:#E3BC72;--tb:#4a4a4a}
+  .c-bautizos{--cf:#fff;--ct:#111;--cb:#111;--pf:#F2F2F0;--pt:#111;--pl:#d2d2ce;--tf:#fff;--tt:#111;--ac:#7A5719;--tb:#cfcfca}
+  .c-comuniones{--cf:#D3C4AC;--ct:#111;--cb:#D3C4AC;--pf:#fff;--pt:#111;--pl:#d8d2c4;--tf:#C2B092;--tt:#111;--ac:#7A5719}
+  .c-babyshower{--cf:var(--oro);--ct:#111;--cb:transparent;--pf:#fff;--pt:#111;--pl:#ddd;--tf:rgba(255,255,255,.45);--tt:#111;--ac:#7A5719}
+  .c-revelacion{--cf:linear-gradient(90deg,#E6D09A 50%,#F8F1E0 50%);--ct:#111;--cb:#E6D09A;--pf:#fff;--pt:#111;--pl:#ddd;--tf:rgba(255,255,255,.5);--tt:#111;--ac:#7A5719}
+  .c-cumpleanos{--cf:#DCDCDA;--ct:#111;--cb:#DCDCDA;--pf:#fff;--pt:#111;--pl:#d2d2ce;--tf:#CACAC7;--tt:#111;--ac:#7A5719}
+  .c-graduaciones{--cf:#5E4418;--ct:#fff;--cb:#5E4418;--pf:#fff;--pt:#111;--pl:#d8d2c4;--tf:#7A5C2A;--tt:#fff;--ac:#7A5719}
+  .evento{margin:0 calc(-1*var(--m));padding:clamp(56px,8vw,120px) var(--m);background:var(--cf);color:var(--ct);scroll-margin-top:60px}
+  .evento>h3{font-size:clamp(3.2rem,9vw,7rem);line-height:.95;letter-spacing:-.05em;margin-bottom:12px}
+  .evento>p{font-size:1.1rem;margin-bottom:clamp(28px,4vw,48px)}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);max-width:640px}
+  .tabs button{font:500 16px/1.25 'Instrument Sans',sans-serif;min-height:64px;padding:10px 8px;border:1px solid var(--tb,transparent);border-bottom:0;background:var(--tf);color:var(--tt);cursor:pointer}
+  .tabs button+button{margin-left:3px}
+  .tabs button b{display:block;font-weight:500;font-size:1.35rem;letter-spacing:-.02em}
+  .tabs button:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  .tabs [aria-selected=true]{background:var(--pf);color:var(--pt);border-color:var(--pf)}
+  .tabs [aria-selected=true] b{color:var(--ac)}
+  .tabs button:focus-visible{outline:3px solid var(--ac);outline-offset:2px;position:relative;z-index:1}
+  .panel{background:var(--pf);color:var(--pt);padding:clamp(26px,4vw,56px) clamp(20px,4vw,56px);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+  .panel[hidden]{display:none}
+  .panel .incl{list-style:none;padding:0;margin:0}.incl li{border-top:1px solid var(--pl);padding:11px 0;font-size:16px}
+  .panel .sin{font-size:16px;color:var(--ac);margin-top:14px;padding-top:14px;border-top:1px solid var(--pl)}
+  /* Diseños en fila que se desliza hacia un lado */
+  .dis{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,260px);gap:clamp(16px,2.4vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:4px}
+  .dis::-webkit-scrollbar{display:none}
+  .op{scroll-snap-align:start;min-width:0}
+  .fila{min-width:0}
+  .mover{display:flex;align-items:center;gap:12px;margin-top:18px}
+  .mover[hidden]{display:none}
+  .mover button{width:44px;height:44px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+  .mover button:disabled{opacity:.3;cursor:default}
+  .mover button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+  .mover span{font-size:15px;opacity:.85}
+  .op-foto{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:22px;border:6px solid #222;display:block}
+  .op-foto.inv{aspect-ratio:9/16;display:flex}.op-foto:not(.inv){background:#222}
+  .op h4{font-weight:500;font-size:1.2rem;margin:16px 0 4px}
+  .op a{color:var(--ac);font-weight:500;text-underline-offset:6px;display:inline-block;padding:8px 0;margin-right:20px}
+  .etq{font-size:13px;color:#C8973F;margin-bottom:6px}
+  @media(max-width:900px){.ir{grid-template-columns:1fr 1fr}.ir a:last-child:nth-child(odd){grid-column:1/-1}.panel{grid-template-columns:minmax(0,1fr)}.dis{grid-auto-columns:min(62%,240px);gap:14px;margin-right:calc(-1*clamp(20px,4vw,56px));padding-right:clamp(20px,4vw,56px);scroll-padding-left:0}.op-foto{border-width:4px;border-radius:16px}.op h4{font-size:1.05rem;margin-top:12px}.op a{margin-right:14px;font-size:15px}}
+
+  .guia{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 24px;padding:0;font-size:16px}
+  .guia li{display:flex;align-items:center;gap:10px}
+  .guia b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--oro);color:#111;font-size:14px;flex:none}
+  .elige{font-size:14px;margin:0 0 8px;opacity:.8}
+  .op a.pide{display:block;margin:10px 0 0;padding:12px 10px;text-align:center;text-decoration:none;background:var(--ac);color:var(--pf);font-weight:500;border-radius:2px}
+  .op a.pide:hover{filter:brightness(1.1)}
+  .comp{width:100%;max-width:900px;border-collapse:collapse;font-size:16px}
+  .comp th,.comp td{padding:12px 10px;border-bottom:1px solid #d8d2c4;text-align:center}
+  .comp th:first-child,.comp td:first-child{text-align:left;padding-left:0}
+  .comp th{font-weight:500;vertical-align:bottom}.comp th b{display:block;font-size:1.5rem;font-weight:500;color:#7A5719}
+  .otro{margin-top:clamp(40px,5vw,72px);padding-top:clamp(28px,3vw,40px);border-top:1px solid currentColor}.otro h4{font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:500;line-height:1.1;letter-spacing:-.03em;margin-bottom:10px}.otro p{max-width:36em;margin-bottom:20px}
+  .extras-t{font-size:clamp(1.6rem,3vw,2.2rem);margin:clamp(40px,6vw,72px) 0 6px}
+  .extras-p{margin-bottom:14px}
+  .extras{list-style:none;padding:0;max-width:900px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+  .extras li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid #d8d2c4;font-size:16px}
+  .extras small{display:block;font-size:14px;opacity:.7}
+  .extras b{font-weight:500;font-size:1.2rem;color:#7A5719;white-space:nowrap}
+  @media(max-width:700px){.extras{grid-template-columns:minmax(0,1fr)}}
+  .nota{margin-top:24px}.nota a{color:#7A5719;font-weight:500;text-underline-offset:6px}
+  @media(max-width:600px){.comp{font-size:14px}.comp th,.comp td{padding:10px 5px}.comp th b{font-size:1.15rem}}
+  .negro{background:var(--negro);color:#fff}
+  .pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none}
+  .pasos li{border-top:1px solid #fff;padding-top:28px;position:relative}
+  .pasos li::before{content:"";position:absolute;top:-10px;left:0;width:19px;height:19px;border-radius:50%;background:var(--oro)}
+  .pasos p{margin-top:10px}
+
+  .planes{display:grid;grid-template-columns:repeat(3,1fr)}
+  .plan{padding:36px 32px;display:flex;flex-direction:column;background:var(--gris)}
+  .plan:nth-child(2){background:var(--papel)}
+  .plan h3{font-size:2rem}
+  .precio{font-size:clamp(3.6rem,7vw,5.6rem);margin:30px 0}
+  .precio small{font:400 16px 'Instrument Sans',sans-serif;letter-spacing:0}
+  .plan ul{list-style:none;flex:1;margin-bottom:30px}
+  .plan li{padding:11px 0;border-top:1px solid rgba(17,17,17,.25)}
+
+  .dudas{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;padding-top:0}
+  details{border-top:1px solid var(--negro)}details:last-child{border-bottom:1px solid var(--negro)}
+  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-weight:500;font-size:1.1rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--dorado);flex:none;align-self:center}
+  details[open] summary::after{background:var(--oro)}
+  details p{padding:0 40px 24px 0}
+
+  .final{background:var(--oro);text-align:center;position:relative;overflow:hidden;padding:0 var(--m) clamp(64px,9vw,120px)}
+  .final svg.sol{width:min(560px,100%);margin:0 auto 40px}
+  .final p{margin:18px 0 28px;font-size:1.15rem}
+  footer{background:var(--negro);color:#fff;padding:48px var(--m) 100px;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+  footer .marca svg{width:150px}
+  footer .redes{display:flex;flex-wrap:wrap;gap:8px 26px}
+  footer a{text-underline-offset:6px;padding:8px 0}
+  .flotante{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:var(--negro);border:2px solid #fff;display:grid;place-items:center;z-index:20}
+  .flotante svg{width:28px;fill:#fff}
+  @media(max-width:900px){
+    nav{grid-template-columns:auto 1fr}nav ul{display:none}
+    .pasos{grid-template-columns:repeat(2,1fr)}.pasos{gap:44px 24px}
+    .planes,.dudas,.cab{grid-template-columns:1fr}
+  }
+  @media(max-width:700px){.hero{grid-template-columns:1fr}.sobre{min-height:0}.logo svg{width:140px}}
+  @media(max-width:420px){.pasos{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){html,.dis{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<!-- DATOS PARA CAMBIAR FÁCIL: busca "CONFIG" al final del archivo (WhatsApp, Instagram, correo, Facebook y TikTok). -->
+
+<nav>
+  <ul>
+    <li><a href="#catalogo">Diseños</a></li>
+    <li><a href="#como">Cómo funciona</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="#preguntas">Preguntas</a></li>
+  </ul>
+  <a href="#" class="logo"><svg role="img" aria-label="Invitarte" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 877.4 148.6"><defs><linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8F6A2A"/><stop offset="30%" stop-color="#F6E3A8"/><stop offset="52%" stop-color="#C8973F"/><stop offset="72%" stop-color="#FBEFC4"/><stop offset="100%" stop-color="#A67A32"/></linearGradient></defs><g transform="translate(0 30.119999999999976) scale(1.1648000000000003)"><rect width="100" height="100" fill="#111111"/><path d="M0 0A50 50 0 0 0 100 0" fill="none" stroke="#fff" stroke-width="4"/><circle cx="50" cy="50" r="12.5" fill="url(#oro)"/></g><path transform="translate(147.96000000000004 146.6)" fill="#111111" d="M38.60 0L13.40 0L13.40-102L38.60-102L38.60 0M39.60-118.80L12.20-118.80L12.20-146.60L39.60-146.60M83.60 0L58.40 0L58.40-102L83-102L83-83.20Q88-91.80 96.20-97.40Q106.20-104 120.20-104Q136.80-104 146.10-94.60Q155.40-85.20 155.40-69.60L155.40 0L130 0L130-64.40Q130-73.80 125.20-78.60Q120.40-83.40 111.20-83.40Q103.20-83.40 96.90-79.80Q90.60-76.20 87.10-69.80Q83.60-63.40 83.60-55M221.60 0L198 0L157.20-102L184.40-102L210.40-27.40L236.20-102L262.60-102M293.40 0L268.20 0L268.20-102L293.40-102L293.40 0M294.40-118.80L267-118.80L267-146.60L294.40-146.60M357.80 2Q339 2 330.10-6.90Q321.20-15.80 321.20-33.60L321.20-82.20L301.60-82.20L301.60-102L321.20-102L321.20-125.20L346.60-134.60L346.60-102L374.40-102L374.40-82.20L346.60-82.20L346.60-33Q346.60-25.60 350.60-22Q354.60-18.40 363.20-18.40Q366.60-18.40 369.30-18.90Q372-19.40 374.40-20.20L374.40-0.60Q372 0.60 367.60 1.30Q363.20 2 357.80 2M473.60 0L448.40 0Q447.40-4 447-8.80Q446.60-12 446.40-16Q442.40-8.20 435.40-3.80Q426.20 2 413 2Q397.60 2 388.50-5.70Q379.40-13.40 379.40-26.40Q379.40-40.40 389.60-48.60Q399.80-56.80 418.40-59.60L445.60-63.80L445.60-68.80Q445.60-76.80 441.10-80.90Q436.60-85 427.40-85Q418.40-85 413.10-81.70Q407.80-78.40 406.60-72.20L382.40-72.20Q384-86.40 396-95.20Q408-104 428.20-104Q449.20-104 460-94.50Q470.80-85 470.80-66.60L470.80-20.40Q470.80-15.60 471.50-10.60Q472.20-5.60 473.60 0M445.60-35.80L445.60-47.80L422.60-44.20Q413.60-42.80 409.10-39.20Q404.60-35.60 404.60-29.20Q404.60-23.40 408.80-20.30Q413-17.20 420.40-17.20Q431.20-17.20 438.40-22.60Q445.60-28 445.60-35.80M514.60 0L489.40 0L489.40-102L514-102L514-83.20Q517.60-92 524.20-97.20Q532.80-104 544.80-104Q549-104 550.80-103.20L550.80-79.40Q549.80-79.80 548-79.90Q546.20-80 543.60-80Q529-80 521.80-73.60Q514.60-67.20 514.60-53.20M608.80 2Q590 2 581.10-6.90Q572.20-15.80 572.20-33.60L572.20-82.20L552.60-82.20L552.60-102L572.20-102L572.20-125.20L597.60-134.60L597.60-102L625.40-102L625.40-82.20L597.60-82.20L597.60-33Q597.60-25.60 601.60-22Q605.60-18.40 614.20-18.40Q617.60-18.40 620.30-18.90Q623-19.40 625.40-20.20L625.40-0.60Q623 0.60 618.60 1.30Q614.20 2 608.80 2M679.80 2Q663.60 2 651.50-4.80Q639.40-11.60 632.70-23.60Q626-35.60 626-51.20Q626-66.80 632.70-78.70Q639.40-90.60 651.40-97.30Q663.40-104 679.40-104Q694.60-104 705.80-97.70Q717-91.40 723.20-80Q729.40-68.60 729.40-53.40Q729.40-50.60 729.20-48.20Q729-45.80 728.60-43.40L651.60-43.40Q653-32.40 658.80-25.80Q666.20-17 680-17Q688-17 694-20Q700-23 702.80-29.20L726.60-29.20Q721.60-14.80 709.70-6.40Q697.80 2 679.80 2M652-61L703.80-61Q702.80-71.80 697.40-77.80Q690.80-85 679-85Q666.20-85 658.80-76.20Q653.80-70.40 652-61"/></svg></a>
+  <a class="pedir wa" data-msg="Hola, quiero información de las invitaciones digitales" href="#">Pedir la mía</a>
+</nav>
+
+<header class="hero">
+  <div class="txt">
+    <h1>La fiesta empieza cuando llega la invitación</h1>
+    <p>Invitaciones digitales para bodas, XV años, bautizos, primeras comuniones, graduaciones, cumpleaños, baby showers y revelaciones de género. Listas para mandar por WhatsApp.</p>
+    <div class="acc">
+      <a class="btn wa oro" data-msg="Hola, quiero cotizar una invitación digital" href="#"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Cotizar por WhatsApp</a>
+      <a class="btn linea" href="#catalogo">Ver diseños</a>
+    </div>
+  </div>
+  <div class="sobre"><div class="cel">
+    <img src="img/terciopelo-basica.jpg" alt="Ejemplo de invitación de boda en terciopelo rojo con rosas" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block">
+  </div></div>
+</header>
+
+<section id="catalogo" class="sec">
+  <div class="cab"><h2>Diseños para cada celebración</h2><p>Todos se personalizan con tus nombres, fecha, lugar y colores.</p></div>
+  <ol class="guia"><li><b>1</b>Elige tu evento</li><li><b>2</b>Toca un paquete para ver qué incluye</li><li><b>3</b>Toca “Pedir este diseño”</li></ol>
+  <div class="ir" role="navigation" aria-label="Categorías"><a class="c-bodas" href="#bodas">Bodas</a><a class="c-xv" href="#xv">XV años</a><a class="c-bautizos" href="#bautizos">Bautizos</a><a class="c-comuniones" href="#comuniones">Primera comunión</a><a class="c-babyshower" href="#babyshower">Baby shower</a><a class="c-revelacion" href="#revelacion">Revelación de género</a><a class="c-cumpleanos" href="#cumpleanos">Cumpleaños</a><a class="c-graduaciones" href="#graduaciones">Graduaciones</a></div>
+  <!-- Cada evento tiene 3 pestañas de precio. Para agregar un diseño, copia un bloque <div class="op"> dentro de la pestaña que toque. -->
+  <div class="evento c-bodas" id="bodas">
+    <h3>Bodas</h3>
+    <p>Para anunciar el gran día.</p>
+    <p class="elige">Elige tu paquete</p>
+    <div class="tabs" role="tablist" aria-label="Precios para Bodas"><button type="button" role="tab" id="bodas-t0" aria-controls="bodas-p0" aria-selected="true">Básica<b>$199</b></button><button type="button" role="tab" id="bodas-t1" aria-controls="bodas-p1" aria-selected="false" tabindex="-1">Animada<b>$349</b></button><button type="button" role="tab" id="bodas-t2" aria-controls="bodas-p2" aria-selected="false" tabindex="-1">Premium<b>$500</b></button></div>
+    <div class="panel" role="tabpanel" id="bodas-p0" aria-labelledby="bodas-t0">
+      <div><ul class="incl"><li>Imagen para mandar por WhatsApp</li><li>PDF con botones que abren la ubicación</li><li>Nombres, fecha y lugar</li><li>1 ronda de cambios</li></ul></div>
+      <div class="dis">
+        <div class="op"><img class="op-foto" src="img/terciopelo-basica.jpg" alt="Invitación de boda en terciopelo rojo con rosas, versión en imagen" loading="lazy"><h4>Boda Terciopelo</h4><a href="ejemplos/terciopelo/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/terciopelo/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño Boda Terciopelo, versión Básica de $199" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/sobre-basica.jpg" alt="Invitación de boda blanca con detalles vino, versión en imagen" loading="lazy"><h4>Boda Sobre Blanco</h4><a href="ejemplos/sobre/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/sobre/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño Boda Sobre Blanco, versión Básica de $199" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="bodas-p1" aria-labelledby="bodas-t1" hidden>
+      <div><ul class="incl"><li>Video con música</li><li>Imagen para mandar por WhatsApp</li><li>Nombres, fecha y lugar</li><li>2 rondas de cambios</li></ul></div>
+      <div class="dis">
+        <div class="op"><video class="op-foto" src="ejemplos/terciopelo/animada.mp4" poster="img/terciopelo-animada.jpg" controls playsinline preload="none" aria-label="Invitación de boda en terciopelo rojo con rosas, versión en video"></video><h4>Boda Terciopelo</h4><a class="wa pide" data-msg="Hola, me interesa el diseño Boda Terciopelo, versión Animada de $349" href="#">Pedir este diseño</a></div>
+        <div class="op"><video class="op-foto" src="ejemplos/sobre/animada.mp4" poster="img/sobre-animada.jpg" controls playsinline preload="none" aria-label="Invitación de boda blanca con detalles vino, versión en video"></video><h4>Boda Sobre Blanco</h4><a class="wa pide" data-msg="Hola, me interesa el diseño Boda Sobre Blanco, versión Animada de $349" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="bodas-p2" aria-labelledby="bodas-t2" hidden>
+      <div><ul class="incl"><li>Página web con su propio enlace</li><li>Galería de fotos y cuenta regresiva</li><li>Confirmación de asistencia</li><li>Cambios ilimitados</li></ul></div>
+      <div class="dis">
+        <div class="op"><img class="op-foto" src="img/terciopelo.jpg" alt="Invitación de boda en terciopelo rojo con rosas, versión web" loading="lazy"><h4>Boda Terciopelo</h4><a href="ejemplos/terciopelo/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño Boda Terciopelo, versión Premium de $500" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/sobre.jpg" alt="Invitación de boda blanca con detalles vino, versión web" loading="lazy"><h4>Boda Sobre Blanco</h4><a href="ejemplos/sobre/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño Boda Sobre Blanco, versión Premium de $500" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="evento c-xv" id="xv">
+    <h3>XV años</h3>
+    <p>Para una noche que se recuerda siempre.</p>
+    <p class="elige">Elige tu paquete</p>
+    <div class="tabs" role="tablist" aria-label="Precios para XV años"><button type="button" role="tab" id="xv-t0" aria-controls="xv-p0" aria-selected="true">Básica<b>$199</b></button><button type="button" role="tab" id="xv-t1" aria-controls="xv-p1" aria-selected="false" tabindex="-1">Animada<b>$349</b></button><button type="button" role="tab" id="xv-t2" aria-controls="xv-p2" aria-selected="false" tabindex="-1">Premium<b>$500</b></button></div>
+    <div class="panel" role="tabpanel" id="xv-p0" aria-labelledby="xv-t0">
+      <div><ul class="incl"><li>Imagen para mandar por WhatsApp</li><li>PDF con botones que abren la ubicación</li><li>Nombres, fecha y lugar</li><li>1 ronda de cambios</li></ul></div>
+      <div class="dis">
+        <div class="op"><img class="op-foto" src="img/xv-basica.jpg" alt="Invitación de XV años rosa con flores en acuarela, versión en imagen" loading="lazy"><h4>XV Años Acuarela</h4><a href="ejemplos/xv/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/xv/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño XV Años Acuarela, versión Básica de $199" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/xv-clasica-basica.jpg" alt="Invitación de XV años en blanco y negro con foto, versión en imagen" loading="lazy"><h4>XV Años Clásica</h4><a href="ejemplos/xv-clasica/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/xv-clasica/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño XV Años Clásica, versión Básica de $199" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/xv-azul-basica.jpg" alt="Invitación de XV años azul rey y plateada con flores, versión en imagen" loading="lazy"><h4>XV Años Azul Real</h4><a href="ejemplos/xv-azul/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/xv-azul/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño XV Años Azul Real, versión Básica de $199" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="xv-p1" aria-labelledby="xv-t1" hidden>
+      <div><ul class="incl"><li>Video con música</li><li>Imagen para mandar por WhatsApp</li><li>Nombres, fecha y lugar</li><li>2 rondas de cambios</li></ul></div>
+      <div class="dis">
+        <div class="op"><video class="op-foto" src="ejemplos/xv/animada.mp4" poster="img/xv-animada.jpg" controls playsinline preload="none" aria-label="Invitación de XV años rosa con flores en acuarela, versión en video"></video><h4>XV Años Acuarela</h4><a class="wa pide" data-msg="Hola, me interesa el diseño XV Años Acuarela, versión Animada de $349" href="#">Pedir este diseño</a></div>
+        <div class="op"><video class="op-foto" src="ejemplos/xv-clasica/animada.mp4" poster="img/xv-clasica-animada.jpg" controls playsinline preload="none" aria-label="Invitación de XV años en blanco y negro con foto, versión en video"></video><h4>XV Años Clásica</h4><a class="wa pide" data-msg="Hola, me interesa el diseño XV Años Clásica, versión Animada de $349" href="#">Pedir este diseño</a></div>
+        <div class="op"><video class="op-foto" src="ejemplos/xv-azul/animada.mp4" poster="img/xv-azul-animada.jpg" controls playsinline preload="none" aria-label="Invitación de XV años azul rey y plateada con flores, versión en video"></video><h4>XV Años Azul Real</h4><a class="wa pide" data-msg="Hola, me interesa el diseño XV Años Azul Real, versión Animada de $349" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="xv-p2" aria-labelledby="xv-t2" hidden>
+      <div><ul class="incl"><li>Página web con su propio enlace</li><li>Galería de fotos y cuenta regresiva</li><li>Confirmación de asistencia</li><li>Cambios ilimitados</li></ul></div>
+      <div class="dis">
+        <div class="op"><img class="op-foto" src="img/xv.jpg" alt="Invitación de XV años rosa con flores en acuarela, versión web" loading="lazy"><h4>XV Años Acuarela</h4><a href="ejemplos/xv/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño XV Años Acuarela, versión Premium de $500" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/xv-clasica.jpg" alt="Invitación de XV años en blanco y negro con foto, versión web" loading="lazy"><h4>XV Años Clásica</h4><a href="ejemplos/xv-clasica/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño XV Años Clásica, versión Premium de $500" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/xv-azul.jpg" alt="Invitación de XV años azul rey y plateada con flores, versión web" loading="lazy"><h4>XV Años Azul Real</h4><a href="ejemplos/xv-azul/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño XV Años Azul Real, versión Premium de $500" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="evento c-bautizos" id="bautizos">
+    <h3>Bautizos</h3>
+    <p>Diseños tiernos y luminosos.</p>
+    <p class="elige">Elige tu paquete</p>
+    <div class="tabs" role="tablist" aria-label="Precios para Bautizos"><button type="button" role="tab" id="bautizos-t0" aria-controls="bautizos-p0" aria-selected="true">Básica<b>$199</b></button><button type="button" role="tab" id="bautizos-t1" aria-controls="bautizos-p1" aria-selected="false" tabindex="-1">Animada<b>$349</b></button><button type="button" role="tab" id="bautizos-t2" aria-controls="bautizos-p2" aria-selected="false" tabindex="-1">Premium<b>$500</b></button></div>
+    <div class="panel" role="tabpanel" id="bautizos-p0" aria-labelledby="bautizos-t0">
+      <div><ul class="incl"><li>Imagen para mandar por WhatsApp</li><li>PDF con botones que abren la ubicación</li><li>Nombres, fecha y lugar</li><li>1 ronda de cambios</li></ul></div>
+      <div class="dis">
+        <div class="op"><img class="op-foto" src="img/bautizo-basica.jpg" alt="Invitación de bautizo con ramas doradas, versión en imagen" loading="lazy"><h4>Bautizo Olivo</h4><a href="ejemplos/bautizo/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/bautizo/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño Bautizo Olivo, versión Básica de $199" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/bautizo-orquideas-basica.jpg" alt="Invitación de bautizo para niña con orquídeas rosas, lirios y cruz, versión en imagen" loading="lazy"><h4>Bautizo Orquídeas</h4><a href="ejemplos/bautizo-orquideas/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/bautizo-orquideas/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño Bautizo Orquídeas, versión Básica de $199" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="bautizos-p1" aria-labelledby="bautizos-t1" hidden>
+      <div><ul class="incl"><li>Video con música</li><li>Imagen para mandar por WhatsApp</li><li>Nombres, fecha y lugar</li><li>2 rondas de cambios</li></ul></div>
+      <div class="dis">
+        <div class="op"><video class="op-foto" src="ejemplos/bautizo/animada.mp4" poster="img/bautizo-animada.jpg" controls playsinline preload="none" aria-label="Invitación de bautizo con ramas doradas, versión en video"></video><h4>Bautizo Olivo</h4><a class="wa pide" data-msg="Hola, me interesa el diseño Bautizo Olivo, versión Animada de $349" href="#">Pedir este diseño</a></div>
+        <div class="op"><video class="op-foto" src="ejemplos/bautizo-orquideas/animada.mp4" poster="img/bautizo-orquideas-animada.jpg" controls playsinline preload="none" aria-label="Invitación de bautizo para niña con orquídeas rosas, lirios y cruz, versión en video"></video><h4>Bautizo Orquídeas</h4><a class="wa pide" data-msg="Hola, me interesa el diseño Bautizo Orquídeas, versión Animada de $349" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="bautizos-p2" aria-labelledby="bautizos-t2" hidden>
+      <div><ul class="incl"><li>Página web con su propio enlace</li><li>Galería de fotos y cuenta regresiva</li><li>Confirmación de asistencia</li><li>Cambios ilimitados</li></ul></div>
+      <div class="dis">
+        <div class="op"><img class="op-foto" src="img/bautizo.jpg" alt="Invitación de bautizo con ramas doradas, versión web" loading="lazy"><h4>Bautizo Olivo</h4><a href="ejemplos/bautizo/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño Bautizo Olivo, versión Premium de $500" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/bautizo-orquideas.jpg" alt="Invitación de bautizo para niña con orquídeas rosas, lirios y cruz, versión web" loading="lazy"><h4>Bautizo Orquídeas</h4><a href="ejemplos/bautizo-orquideas/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño Bautizo Orquídeas, versión Premium de $500" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="evento c-comuniones" id="comuniones">
+    <h3>Primera comunión</h3>
+    <p>Para compartir un día de fe en familia.</p>
+    <p class="elige">Elige tu paquete</p>
+    <div class="tabs" role="tablist" aria-label="Precios para Primera comunión"><button type="button" role="tab" id="comuniones-t0" aria-controls="comuniones-p0" aria-selected="true">Básica<b>$199</b></button><button type="button" role="tab" id="comuniones-t1" aria-controls="comuniones-p1" aria-selected="false" tabindex="-1">Animada<b>$349</b></button><button type="button" role="tab" id="comuniones-t2" aria-controls="comuniones-p2" aria-selected="false" tabindex="-1">Premium<b>$500</b></button></div>
+    <div class="panel" role="tabpanel" id="comuniones-p0" aria-labelledby="comuniones-t0">
+      <div><ul class="incl"><li>Imagen para mandar por WhatsApp</li><li>PDF con botones que abren la ubicación</li><li>Nombres, fecha y lugar</li><li>1 ronda de cambios</li></ul></div>
+      <div class="dis">
+        <div class="op"><img class="op-foto" src="img/comunion-lirios-basica.jpg" alt="Invitación de primera comunión en marfil y dorado con niña de espaldas, arco, lirios blancos, paloma y cáliz, versión en imagen" loading="lazy"><h4>Primera Comunión Lirios</h4><a href="ejemplos/comunion-lirios/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/comunion-lirios/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño Primera Comunión Lirios, versión Básica de $199" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="comuniones-p1" aria-labelledby="comuniones-t1" hidden>
+      <div><ul class="incl"><li>Video con música</li><li>Imagen para mandar por WhatsApp</li><li>Nombres, fecha y lugar</li><li>2 rondas de cambios</li></ul></div>
+      <div class="dis">
+        <div class="op"><video class="op-foto" src="ejemplos/comunion-lirios/animada.mp4" poster="img/comunion-lirios-animada.jpg" controls playsinline preload="none" aria-label="Invitación de primera comunión en marfil y dorado con niña de espaldas, arco, lirios blancos, paloma y cáliz, versión en video"></video><h4>Primera Comunión Lirios</h4><a class="wa pide" data-msg="Hola, me interesa el diseño Primera Comunión Lirios, versión Animada de $349" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="comuniones-p2" aria-labelledby="comuniones-t2" hidden>
+      <div><ul class="incl"><li>Página web con su propio enlace</li><li>Galería de fotos y cuenta regresiva</li><li>Confirmación de asistencia</li><li>Cambios ilimitados</li></ul></div>
+      <div class="dis">
+        <div class="op"><img class="op-foto" src="img/comunion-lirios.jpg" alt="Invitación de primera comunión en marfil y dorado con niña de espaldas, arco, lirios blancos, paloma y cáliz, versión web" loading="lazy"><h4>Primera Comunión Lirios</h4><a href="ejemplos/comunion-lirios/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño Primera Comunión Lirios, versión Premium de $500" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="evento c-babyshower" id="babyshower">
+    <h3>Baby shower</h3>
+    <p>Para celebrar a quien viene en camino.</p>
+    <p class="elige">Elige tu paquete</p>
+    <div class="tabs" role="tablist" aria-label="Precios para Baby shower"><button type="button" role="tab" id="babyshower-t0" aria-controls="babyshower-p0" aria-selected="true">Básica<b>$199</b></button><button type="button" role="tab" id="babyshower-t1" aria-controls="babyshower-p1" aria-selected="false" tabindex="-1">Animada<b>$349</b></button><button type="button" role="tab" id="babyshower-t2" aria-controls="babyshower-p2" aria-selected="false" tabindex="-1">Premium<b>$500</b></button></div>
+    <div class="panel" role="tabpanel" id="babyshower-p0" aria-labelledby="babyshower-t0">
+      <div><ul class="incl"><li>Imagen para mandar por WhatsApp</li><li>PDF con botones que abren la ubicación</li><li>Nombres, fecha y lugar</li><li>1 ronda de cambios</li></ul></div>
+      <div class="dis">
+        <div class="op"><img class="op-foto" src="img/babyshower-basica.jpg" alt="Invitación de baby shower azul con osito, globos y nubes en acuarela, versión en imagen" loading="lazy"><h4>Baby Shower Osito</h4><a href="ejemplos/babyshower/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/babyshower/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño Baby Shower Osito, versión Básica de $199" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/babyshower-arcos-basica.jpg" alt="Invitación de baby shower en rosa con dos arcos, moño, nubes y un osito que cuelga de globos en acuarela, versión en imagen" loading="lazy"><h4>Baby Shower Arcos</h4><a href="ejemplos/babyshower-arcos/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/babyshower-arcos/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño Baby Shower Arcos, versión Básica de $199" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="babyshower-p1" aria-labelledby="babyshower-t1" hidden>
+      <div><ul class="incl"><li>Video con música</li><li>Imagen para mandar por WhatsApp</li><li>Nombres, fecha y lugar</li><li>2 rondas de cambios</li></ul></div>
+      <div class="dis">
+        <div class="op"><video class="op-foto" src="ejemplos/babyshower/animada.mp4" poster="img/babyshower-animada.jpg" controls playsinline preload="none" aria-label="Invitación de baby shower azul con osito, globos y nubes en acuarela, versión en video"></video><h4>Baby Shower Osito</h4><a class="wa pide" data-msg="Hola, me interesa el diseño Baby Shower Osito, versión Animada de $349" href="#">Pedir este diseño</a></div>
+        <div class="op"><video class="op-foto" src="ejemplos/babyshower-arcos/animada.mp4" poster="img/babyshower-arcos-animada.jpg" controls playsinline preload="none" aria-label="Invitación de baby shower en rosa con dos arcos, moño, nubes y un osito que cuelga de globos en acuarela, versión en video"></video><h4>Baby Shower Arcos</h4><a class="wa pide" data-msg="Hola, me interesa el diseño Baby Shower Arcos, versión Animada de $349" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="babyshower-p2" aria-labelledby="babyshower-t2" hidden>
+      <div><ul class="incl"><li>Página web con su propio enlace</li><li>Galería de fotos y cuenta regresiva</li><li>Confirmación de asistencia</li><li>Cambios ilimitados</li></ul></div>
+      <div class="dis">
+        <div class="op"><img class="op-foto" src="img/babyshower.jpg" alt="Invitación de baby shower azul con osito, globos y nubes en acuarela, versión web" loading="lazy"><h4>Baby Shower Osito</h4><a href="ejemplos/babyshower/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño Baby Shower Osito, versión Premium de $500" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/babyshower-arcos.jpg" alt="Invitación de baby shower en rosa con dos arcos, moño, nubes y un osito que cuelga de globos en acuarela, versión web" loading="lazy"><h4>Baby Shower Arcos</h4><a href="ejemplos/babyshower-arcos/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño Baby Shower Arcos, versión Premium de $500" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="evento c-revelacion" id="revelacion">
+    <h3>Revelación de género</h3>
+    <p>Para saber juntos si es niño o niña.</p>
+    <p class="elige">Elige tu paquete</p>
+    <div class="tabs" role="tablist" aria-label="Precios para Revelación de género"><button type="button" role="tab" id="revelacion-t0" aria-controls="revelacion-p0" aria-selected="true">Básica<b>$199</b></button><button type="button" role="tab" id="revelacion-t1" aria-controls="revelacion-p1" aria-selected="false" tabindex="-1">Animada<b>$349</b></button><button type="button" role="tab" id="revelacion-t2" aria-controls="revelacion-p2" aria-selected="false" tabindex="-1">Premium<b>$500</b></button></div>
+    <div class="panel" role="tabpanel" id="revelacion-p0" aria-labelledby="revelacion-t0">
+      <div><ul class="incl"><li>Imagen para mandar por WhatsApp</li><li>PDF con botones que abren la ubicación</li><li>Nombres, fecha y lugar</li><li>1 ronda de cambios</li></ul></div>
+      <div class="dis">
+        <div class="op"><img class="op-foto" src="img/revelacion-basica.jpg" alt="Invitación de revelación de género con globos azules y rosas, versión en imagen" loading="lazy"><h4>Revelación Globo Negro</h4><a href="ejemplos/revelacion/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/revelacion/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño Revelación Globo Negro, versión Básica de $199" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="revelacion-p1" aria-labelledby="revelacion-t1" hidden>
+      <div><ul class="incl"><li>Video con música</li><li>Imagen para mandar por WhatsApp</li><li>Nombres, fecha y lugar</li><li>2 rondas de cambios</li></ul></div>
+      <div class="dis">
+        <div class="op"><video class="op-foto" src="ejemplos/revelacion/animada.mp4" poster="img/revelacion-animada.jpg" controls playsinline preload="none" aria-label="Invitación de revelación de género con globos azules y rosas, versión en video"></video><h4>Revelación Globo Negro</h4><a class="wa pide" data-msg="Hola, me interesa el diseño Revelación Globo Negro, versión Animada de $349" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="revelacion-p2" aria-labelledby="revelacion-t2" hidden>
+      <div><ul class="incl"><li>Página web con su propio enlace</li><li>Galería de fotos y cuenta regresiva</li><li>Confirmación de asistencia</li><li>Cambios ilimitados</li></ul></div>
+      <div class="dis">
+        <div class="op"><img class="op-foto" src="img/revelacion.jpg" alt="Invitación de revelación de género con globos azules y rosas, versión web" loading="lazy"><h4>Revelación Globo Negro</h4><a href="ejemplos/revelacion/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño Revelación Globo Negro, versión Premium de $500" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="evento c-cumpleanos" id="cumpleanos">
+    <h3>Cumpleaños</h3>
+    <p>Para chicos y grandes, con foto o con dibujos.</p>
+    <p class="elige">Elige tu paquete</p>
+    <div class="tabs" role="tablist" aria-label="Precios para Cumpleaños"><button type="button" role="tab" id="cumpleanos-t0" aria-controls="cumpleanos-p0" aria-selected="true">Básica<b>$199</b></button><button type="button" role="tab" id="cumpleanos-t1" aria-controls="cumpleanos-p1" aria-selected="false" tabindex="-1">Animada<b>$349</b></button><button type="button" role="tab" id="cumpleanos-t2" aria-controls="cumpleanos-p2" aria-selected="false" tabindex="-1">Premium<b>$500</b></button></div>
+    <div class="panel" role="tabpanel" id="cumpleanos-p0" aria-labelledby="cumpleanos-t0">
+      <div><ul class="incl"><li>Imagen para mandar por WhatsApp</li><li>PDF con botones que abren la ubicación</li><li>Nombres, fecha y lugar</li><li>1 ronda de cambios</li></ul></div>
+      <div class="dis">
+        <div class="op"><img class="op-foto" src="img/cumple-globos-basica.jpg" alt="Invitación de cumpleaños con globos plateados y foto en blanco y negro, versión en imagen" loading="lazy"><h4>Cumpleaños Globos</h4><a href="ejemplos/cumple-globos/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/cumple-globos/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Globos, versión Básica de $199" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/cumple-collage-basica.jpg" alt="Invitación de cumpleaños tipo collage con pastel, perrito y números de crayón, versión en imagen" loading="lazy"><h4>Cumpleaños Collage</h4><a href="ejemplos/cumple-collage/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/cumple-collage/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Collage, versión Básica de $199" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/cumple-crayon-basica.jpg" alt="Invitación de cumpleaños crema con números de crayón rojo y pastel dibujado, versión en imagen" loading="lazy"><h4>Cumpleaños Crayón</h4><a href="ejemplos/cumple-crayon/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/cumple-crayon/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Crayón, versión Básica de $199" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/cumple-neon-basica.jpg" alt="Invitación de cumpleaños infantil con ciudad al atardecer, palmeras, auto deportivo y lancha, versión en imagen" loading="lazy"><h4>Cumpleaños Ciudad Neón</h4><a href="ejemplos/cumple-neon/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/cumple-neon/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Ciudad Neón, versión Básica de $199" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/cumple-bloques-basica.jpg" alt="Invitación de cumpleaños infantil con paisaje, pastel y animales hechos de cubos, versión en imagen" loading="lazy"><h4>Cumpleaños Bloques</h4><a href="ejemplos/cumple-bloques/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/cumple-bloques/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Bloques, versión Básica de $199" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/cumple-cachorros-basica.jpg" alt="Invitación de cumpleaños infantil con dos cachorros, arcoíris y globos, versión en imagen" loading="lazy"><h4>Cumpleaños Cachorros</h4><a href="ejemplos/cumple-cachorros/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/cumple-cachorros/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Cachorros, versión Básica de $199" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="cumpleanos-p1" aria-labelledby="cumpleanos-t1" hidden>
+      <div><ul class="incl"><li>Video con música</li><li>Imagen para mandar por WhatsApp</li><li>Nombres, fecha y lugar</li><li>2 rondas de cambios</li></ul></div>
+      <div class="dis">
+        <div class="op"><video class="op-foto" src="ejemplos/cumple-globos/animada.mp4" poster="img/cumple-globos-animada.jpg" controls playsinline preload="none" aria-label="Invitación de cumpleaños con globos plateados y foto en blanco y negro, versión en video"></video><h4>Cumpleaños Globos</h4><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Globos, versión Animada de $349" href="#">Pedir este diseño</a></div>
+        <div class="op"><video class="op-foto" src="ejemplos/cumple-collage/animada.mp4" poster="img/cumple-collage-animada.jpg" controls playsinline preload="none" aria-label="Invitación de cumpleaños tipo collage con pastel, perrito y números de crayón, versión en video"></video><h4>Cumpleaños Collage</h4><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Collage, versión Animada de $349" href="#">Pedir este diseño</a></div>
+        <div class="op"><video class="op-foto" src="ejemplos/cumple-crayon/animada.mp4" poster="img/cumple-crayon-animada.jpg" controls playsinline preload="none" aria-label="Invitación de cumpleaños crema con números de crayón rojo y pastel dibujado, versión en video"></video><h4>Cumpleaños Crayón</h4><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Crayón, versión Animada de $349" href="#">Pedir este diseño</a></div>
+        <div class="op"><video class="op-foto" src="ejemplos/cumple-neon/animada.mp4" poster="img/cumple-neon-animada.jpg" controls playsinline preload="none" aria-label="Invitación de cumpleaños infantil con ciudad al atardecer, palmeras, auto deportivo y lancha, versión en video"></video><h4>Cumpleaños Ciudad Neón</h4><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Ciudad Neón, versión Animada de $349" href="#">Pedir este diseño</a></div>
+        <div class="op"><video class="op-foto" src="ejemplos/cumple-bloques/animada.mp4" poster="img/cumple-bloques-animada.jpg" controls playsinline preload="none" aria-label="Invitación de cumpleaños infantil con paisaje, pastel y animales hechos de cubos, versión en video"></video><h4>Cumpleaños Bloques</h4><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Bloques, versión Animada de $349" href="#">Pedir este diseño</a></div>
+        <div class="op"><video class="op-foto" src="ejemplos/cumple-cachorros/animada.mp4" poster="img/cumple-cachorros-animada.jpg" controls playsinline preload="none" aria-label="Invitación de cumpleaños infantil con dos cachorros, arcoíris y globos, versión en video"></video><h4>Cumpleaños Cachorros</h4><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Cachorros, versión Animada de $349" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="cumpleanos-p2" aria-labelledby="cumpleanos-t2" hidden>
+      <div><ul class="incl"><li>Página web con su propio enlace</li><li>Galería de fotos y cuenta regresiva</li><li>Confirmación de asistencia</li><li>Cambios ilimitados</li></ul></div>
+      <div class="dis">
+        <div class="op"><img class="op-foto" src="img/cumple-globos.jpg" alt="Invitación de cumpleaños con globos plateados y foto en blanco y negro, versión web" loading="lazy"><h4>Cumpleaños Globos</h4><a href="ejemplos/cumple-globos/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Globos, versión Premium de $500" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/cumple-collage.jpg" alt="Invitación de cumpleaños tipo collage con pastel, perrito y números de crayón, versión web" loading="lazy"><h4>Cumpleaños Collage</h4><a href="ejemplos/cumple-collage/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Collage, versión Premium de $500" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/cumple-crayon.jpg" alt="Invitación de cumpleaños crema con números de crayón rojo y pastel dibujado, versión web" loading="lazy"><h4>Cumpleaños Crayón</h4><a href="ejemplos/cumple-crayon/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Crayón, versión Premium de $500" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/cumple-neon.jpg" alt="Invitación de cumpleaños infantil con ciudad al atardecer, palmeras, auto deportivo y lancha, versión web" loading="lazy"><h4>Cumpleaños Ciudad Neón</h4><a href="ejemplos/cumple-neon/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Ciudad Neón, versión Premium de $500" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/cumple-bloques.jpg" alt="Invitación de cumpleaños infantil con paisaje, pastel y animales hechos de cubos, versión web" loading="lazy"><h4>Cumpleaños Bloques</h4><a href="ejemplos/cumple-bloques/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Bloques, versión Premium de $500" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/cumple-cachorros.jpg" alt="Invitación de cumpleaños infantil con dos cachorros, arcoíris y globos, versión web" loading="lazy"><h4>Cumpleaños Cachorros</h4><a href="ejemplos/cumple-cachorros/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño Cumpleaños Cachorros, versión Premium de $500" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="otro">
+      <h4>¿Quieres otro tema?</h4>
+      <p>Cuéntanos qué le gusta a quien cumple años y diseñamos una invitación original con ese ambiente. Un tema nuevo cuesta $200 extra, además del paquete que elijas.</p>
+      <a class="wa btn" data-msg="Hola, quiero una invitación de cumpleaños con otro tema. Le gusta: " href="#">Pedir otro tema</a>
+    </div>
+  </div>
+  <div class="evento c-graduaciones" id="graduaciones">
+    <h3>Graduaciones</h3>
+    <p>Para celebrar el título con quien estuvo ahí.</p>
+    <p class="elige">Elige tu paquete</p>
+    <div class="tabs" role="tablist" aria-label="Precios para Graduaciones"><button type="button" role="tab" id="graduaciones-t0" aria-controls="graduaciones-p0" aria-selected="true">Básica<b>$199</b></button><button type="button" role="tab" id="graduaciones-t1" aria-controls="graduaciones-p1" aria-selected="false" tabindex="-1">Animada<b>$349</b></button><button type="button" role="tab" id="graduaciones-t2" aria-controls="graduaciones-p2" aria-selected="false" tabindex="-1">Premium<b>$500</b></button></div>
+    <div class="panel" role="tabpanel" id="graduaciones-p0" aria-labelledby="graduaciones-t0">
+      <div><ul class="incl"><li>Imagen para mandar por WhatsApp</li><li>PDF con botones que abren la ubicación</li><li>Nombres, fecha y lugar</li><li>1 ronda de cambios</li></ul></div>
+      <div class="dis">
+        <div class="op"><img class="op-foto" src="img/graduacion-dorada-basica.jpg" alt="Invitación de graduación crema, negra y dorada con birrete y hojas doradas, versión en imagen" loading="lazy"><h4>Graduación Dorada</h4><a href="ejemplos/graduacion-dorada/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/graduacion-dorada/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño Graduación Dorada, versión Básica de $199" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/graduacion-minimalista-basica.jpg" alt="Invitación de graduación blanca con foto, año grande y letra manuscrita, versión en imagen" loading="lazy"><h4>Graduación Minimalista</h4><a href="ejemplos/graduacion-minimalista/basica.jpg" target="_blank" rel="noopener">Ver imagen</a><a href="ejemplos/graduacion-minimalista/basica.pdf" target="_blank" rel="noopener">Ver PDF</a><a class="wa pide" data-msg="Hola, me interesa el diseño Graduación Minimalista, versión Básica de $199" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="graduaciones-p1" aria-labelledby="graduaciones-t1" hidden>
+      <div><ul class="incl"><li>Video con música</li><li>Imagen para mandar por WhatsApp</li><li>Nombres, fecha y lugar</li><li>2 rondas de cambios</li></ul></div>
+      <div class="dis">
+        <div class="op"><video class="op-foto" src="ejemplos/graduacion-dorada/animada.mp4" poster="img/graduacion-dorada-animada.jpg" controls playsinline preload="none" aria-label="Invitación de graduación crema, negra y dorada con birrete y hojas doradas, versión en video"></video><h4>Graduación Dorada</h4><a class="wa pide" data-msg="Hola, me interesa el diseño Graduación Dorada, versión Animada de $349" href="#">Pedir este diseño</a></div>
+        <div class="op"><video class="op-foto" src="ejemplos/graduacion-minimalista/animada.mp4" poster="img/graduacion-minimalista-animada.jpg" controls playsinline preload="none" aria-label="Invitación de graduación blanca con foto, año grande y letra manuscrita, versión en video"></video><h4>Graduación Minimalista</h4><a class="wa pide" data-msg="Hola, me interesa el diseño Graduación Minimalista, versión Animada de $349" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" id="graduaciones-p2" aria-labelledby="graduaciones-t2" hidden>
+      <div><ul class="incl"><li>Página web con su propio enlace</li><li>Galería de fotos y cuenta regresiva</li><li>Confirmación de asistencia</li><li>Cambios ilimitados</li></ul></div>
+      <div class="dis">
+        <div class="op"><img class="op-foto" src="img/graduacion-dorada.jpg" alt="Invitación de graduación crema, negra y dorada con birrete y hojas doradas, versión web" loading="lazy"><h4>Graduación Dorada</h4><a href="ejemplos/graduacion-dorada/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño Graduación Dorada, versión Premium de $500" href="#">Pedir este diseño</a></div>
+        <div class="op"><img class="op-foto" src="img/graduacion-minimalista.jpg" alt="Invitación de graduación blanca con foto, año grande y letra manuscrita, versión web" loading="lazy"><h4>Graduación Minimalista</h4><a href="ejemplos/graduacion-minimalista/index.html" target="_blank" rel="noopener">Ver ejemplo en vivo</a><a class="wa pide" data-msg="Hola, me interesa el diseño Graduación Minimalista, versión Premium de $500" href="#">Pedir este diseño</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como" class="sec negro">
+  <div class="cab"><h2>De tu idea a su WhatsApp</h2></div>
+  <ol class="pasos">
+    <li><h3>Elige tu diseño</h3><p>Escoge uno del catálogo o cuéntanos tu idea.</p></li>
+    <li><h3>Mándanos tus datos</h3><p>Nombres, fecha, lugar y fotos, todo por WhatsApp.</p></li>
+    <li><h3>Revisa y ajusta</h3><p>Te enviamos una prueba y hacemos los cambios de tu paquete.</p></li>
+    <li><h3>Envíala</h3><p>Recibes tu invitación lista para compartir.</p></li>
+  </ol>
+</section>
+
+<section id="precios" class="sec">
+  <div class="cab"><h2>Compara los paquetes</h2><p>El precio del paquete es el mismo para cualquier evento y diseño del catálogo. Pesos mexicanos; pagas por transferencia o depósito.</p></div>
+  <div class="scroll"><table class="comp">
+    <thead><tr><th></th><th>Básica<b>$199</b></th><th>Animada<b>$349</b></th><th>Premium<b>$500</b></th></tr></thead>
+    <tbody>
+      <tr><td>Imagen para mandar por WhatsApp</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>PDF que abre la ubicación al tocarlo</td><td>✓</td><td>–</td><td>✓</td></tr>
+      <tr><td>Video con música</td><td>–</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Página web con su propio enlace</td><td>–</td><td>–</td><td>✓</td></tr>
+      <tr><td>Mapa, galería y cuenta regresiva</td><td>–</td><td>–</td><td>✓</td></tr>
+      <tr><td>Confirmación de asistencia</td><td>–</td><td>–</td><td>✓</td></tr>
+      <tr><td>Rondas de cambios</td><td>1</td><td>2</td><td>Sin límite</td></tr>
+      <tr><td>Entrega</td><td>1 a 2 días</td><td>1 a 2 días</td><td>1 a 2 días</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="extras-t">Extras</h3>
+  <p class="extras-p">Agrégalos a cualquier paquete. Pídelos en el mismo mensaje de WhatsApp.</p>
+  <ul class="extras">
+    <li><span>Entrega el mismo día<small>Sujeta a disponibilidad</small></span><b>$150</b></li>
+    <li><span>Ronda de cambios adicional<small>Para Básica y Animada</small></span><b>$50</b></li>
+    <li><span>Versión en inglés</span><b>$100</b></li>
+    <li><span>Aviso “Aparta la fecha”<small>En imagen</small></span><b>$99</b></li>
+    <li><span>Tarjeta de agradecimiento<small>En imagen, para después del evento</small></span><b>$79</b></li>
+    <li><span>Tema nuevo diseñado desde cero<small>Si no está en el catálogo</small></span><b>$200</b></li>
+  </ul>
+  <p class="nota"><a href="#catalogo">Ver los diseños de cada evento</a></p>
+</section>
+
+<section id="preguntas" class="sec dudas">
+  <h2>Preguntas frecuentes</h2>
+  <div>
+    <details><summary>¿Cuánto tarda en estar lista?</summary><p>Normalmente entre 24 y 48 horas después de recibir tus datos. Si la necesitas el mismo día, pide la entrega urgente por $150 extra, sujeta a disponibilidad.</p></details>
+    <details><summary>¿Cómo pago?</summary><p>Por transferencia o depósito. Pides el 50% para empezar y el resto al entregarla.</p></details>
+    <details><summary>¿Puedo cambiar colores y textos?</summary><p>Sí. Todos los diseños se adaptan a tus colores, nombres, fotos y frases.</p></details>
+    <details><summary>¿Cómo la comparto?</summary><p>La recibes en tu celular y la reenvías por WhatsApp, Facebook o Instagram a quien quieras.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <svg class="sol" viewBox="0 0 560 320" aria-hidden="true"><path d="M0 0a280 280 0 0 0 560 0z" fill="#111"/><circle cx="280" cy="280" r="34" fill="#fff"/></svg>
+  <h2>¿Ya tienes fecha?</h2>
+  <p>Escríbenos y hacemos tu invitación.</p>
+  <a class="btn wa " data-msg="Hola, quiero hacer mi invitación digital" href="#">Escribir por WhatsApp</a>
+</section>
+
+<footer>
+  <div class="marca"><svg role="img" aria-label="Invitarte" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 717.2 148.6"><path transform="translate(-12.200000000000001 146.6)" fill="#fff" d="M38.60 0L13.40 0L13.40-102L38.60-102L38.60 0M39.60-118.80L12.20-118.80L12.20-146.60L39.60-146.60M83.60 0L58.40 0L58.40-102L83-102L83-83.20Q88-91.80 96.20-97.40Q106.20-104 120.20-104Q136.80-104 146.10-94.60Q155.40-85.20 155.40-69.60L155.40 0L130 0L130-64.40Q130-73.80 125.20-78.60Q120.40-83.40 111.20-83.40Q103.20-83.40 96.90-79.80Q90.60-76.20 87.10-69.80Q83.60-63.40 83.60-55M221.60 0L198 0L157.20-102L184.40-102L210.40-27.40L236.20-102L262.60-102M293.40 0L268.20 0L268.20-102L293.40-102L293.40 0M294.40-118.80L267-118.80L267-146.60L294.40-146.60M357.80 2Q339 2 330.10-6.90Q321.20-15.80 321.20-33.60L321.20-82.20L301.60-82.20L301.60-102L321.20-102L321.20-125.20L346.60-134.60L346.60-102L374.40-102L374.40-82.20L346.60-82.20L346.60-33Q346.60-25.60 350.60-22Q354.60-18.40 363.20-18.40Q366.60-18.40 369.30-18.90Q372-19.40 374.40-20.20L374.40-0.60Q372 0.60 367.60 1.30Q363.20 2 357.80 2M473.60 0L448.40 0Q447.40-4 447-8.80Q446.60-12 446.40-16Q442.40-8.20 435.40-3.80Q426.20 2 413 2Q397.60 2 388.50-5.70Q379.40-13.40 379.40-26.40Q379.40-40.40 389.60-48.60Q399.80-56.80 418.40-59.60L445.60-63.80L445.60-68.80Q445.60-76.80 441.10-80.90Q436.60-85 427.40-85Q418.40-85 413.10-81.70Q407.80-78.40 406.60-72.20L382.40-72.20Q384-86.40 396-95.20Q408-104 428.20-104Q449.20-104 460-94.50Q470.80-85 470.80-66.60L470.80-20.40Q470.80-15.60 471.50-10.60Q472.20-5.60 473.60 0M445.60-35.80L445.60-47.80L422.60-44.20Q413.60-42.80 409.10-39.20Q404.60-35.60 404.60-29.20Q404.60-23.40 408.80-20.30Q413-17.20 420.40-17.20Q431.20-17.20 438.40-22.60Q445.60-28 445.60-35.80M514.60 0L489.40 0L489.40-102L514-102L514-83.20Q517.60-92 524.20-97.20Q532.80-104 544.80-104Q549-104 550.80-103.20L550.80-79.40Q549.80-79.80 548-79.90Q546.20-80 543.60-80Q529-80 521.80-73.60Q514.60-67.20 514.60-53.20M608.80 2Q590 2 581.10-6.90Q572.20-15.80 572.20-33.60L572.20-82.20L552.60-82.20L552.60-102L572.20-102L572.20-125.20L597.60-134.60L597.60-102L625.40-102L625.40-82.20L597.60-82.20L597.60-33Q597.60-25.60 601.60-22Q605.60-18.40 614.20-18.40Q617.60-18.40 620.30-18.90Q623-19.40 625.40-20.20L625.40-0.60Q623 0.60 618.60 1.30Q614.20 2 608.80 2M679.80 2Q663.60 2 651.50-4.80Q639.40-11.60 632.70-23.60Q626-35.60 626-51.20Q626-66.80 632.70-78.70Q639.40-90.60 651.40-97.30Q663.40-104 679.40-104Q694.60-104 705.80-97.70Q717-91.40 723.20-80Q729.40-68.60 729.40-53.40Q729.40-50.60 729.20-48.20Q729-45.80 728.60-43.40L651.60-43.40Q653-32.40 658.80-25.80Q666.20-17 680-17Q688-17 694-20Q700-23 702.80-29.20L726.60-29.20Q721.60-14.80 709.70-6.40Q697.80 2 679.80 2M652-61L703.80-61Q702.80-71.80 697.40-77.80Q690.80-85 679-85Q666.20-85 658.80-76.20Q653.80-70.40 652-61"/></svg></div>
+  <div class="redes">
+    <a id="ig" href="#" target="_blank" rel="noopener">Instagram</a>
+    <a id="tt" href="#" target="_blank" rel="noopener">TikTok</a>
+    <a id="fb" href="#" target="_blank" rel="noopener">Facebook</a>
+    <a class="wa" data-msg="Hola" href="#">WhatsApp</a>
+    <a id="mail" href="#">Correo</a>
+  </div>
+  <div>© <span id="anio"></span> Invitarte. Hecho en México.</div>
+</footer>
+
+<a class="flotante wa" data-msg="Hola, quiero información de las invitaciones digitales" href="#" aria-label="WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a>
+
+<script>
+  /* ===================== CONFIG =====================
+     Cambia estos datos y listo. Si uno queda vacío (""), su enlace se oculta.
+     WhatsApp: solo números, con 52 al inicio. Ej: "5215512345678"  */
+  const WHATSAPP  = "520000000000";
+  const INSTAGRAM = "https://www.instagram.com/its.invitarte/";
+  const CORREO    = "its.invitarte.mx@gmail.com";
+  const FACEBOOK  = "https://www.facebook.com/its.invitarte";
+  const TIKTOK    = "";
+  /* ================================================== */
+
+  document.querySelectorAll('.wa').forEach(a => {
+    const msg = encodeURIComponent(a.dataset.msg || 'Hola');
+    a.href = `https://wa.me/${WHATSAPP}?text=${msg}`;
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  // Filas de diseños: flechas, contador y teclado
+  document.querySelectorAll('.dis').forEach(d => {
+    const ops = [...d.querySelectorAll('.op')];
+    const m = document.createElement('div'); m.className = 'mover'; m.hidden = true;
+    m.innerHTML = '<button type="button" aria-label="Diseños anteriores">←</button><span></span><button type="button" aria-label="Más diseños">→</button>';
+    const caja = document.createElement('div'); caja.className = 'fila';
+    d.before(caja); caja.append(d, m);
+    const [prev, txt, next] = m.children;
+    const paso = () => (ops[0]?.getBoundingClientRect().width || 240) + parseFloat(getComputedStyle(d).columnGap || 16);
+    const act = () => {
+      const max = d.scrollWidth - d.clientWidth;
+      m.hidden = max < 8;
+      if (m.hidden) return;
+      const vis = Math.max(1, Math.floor((d.clientWidth + 16) / paso()));
+      const ini = Math.min(ops.length, Math.round(d.scrollLeft / paso()) + 1);
+      const fin = Math.min(ops.length, ini + vis - 1);
+      txt.textContent = (ini === fin ? ini : ini + '–' + fin) + ' de ' + ops.length + ' · desliza';
+      prev.disabled = d.scrollLeft < 8; next.disabled = d.scrollLeft > max - 8;
+    };
+    prev.onclick = () => d.scrollBy({left: -paso(), behavior: 'smooth'});
+    next.onclick = () => d.scrollBy({left: paso(), behavior: 'smooth'});
+    d.tabIndex = 0; d.setAttribute('aria-label', 'Diseños, usa las flechas para moverte');
+    d.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); } if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); } });
+    d.addEventListener('scroll', act, {passive: true});
+    new ResizeObserver(act).observe(d);
+  });
+  // Pestañas de precio
+  document.querySelectorAll('.tabs').forEach(t => {
+    const bs = [...t.children];
+    const ver = b => bs.forEach(x => {
+      const si = x === b, p = document.getElementById(x.getAttribute('aria-controls'));
+      x.setAttribute('aria-selected', si); x.tabIndex = si ? 0 : -1; p.hidden = !si;
+      if (!si) p.querySelectorAll('video').forEach(v => v.pause());
+    });
+    bs.forEach((b, i) => {
+      b.onclick = () => ver(b);
+      b.onkeydown = e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { e.preventDefault(); const n = bs[(i + d + 3) % 3]; ver(n); n.focus(); } };
+    });
+  });
+  const enlaces = {fb: FACEBOOK, ig: INSTAGRAM, tt: TIKTOK, mail: CORREO && 'mailto:' + CORREO};
+  for (const [id, url] of Object.entries(enlaces)) {
+    const a = document.getElementById(id);
+    if (url) a.href = url; else a.remove();
+  }
+  document.getElementById('mail')?.setAttribute('title', CORREO);
+  document.getElementById('anio').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graduación de Andrea</title>
+<meta name="description" content="Andrea Villaseñor Luna se gradúa. Sábado 10 de julio de 2027.">
+<meta property="og:title" content="Graduación de Andrea">
+<meta property="og:description" content="Sábado 10 de julio de 2027. Toca para abrir la invitación.">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Gloock;src:url(assets/gloock.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Lora;src:url(assets/lora.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Mont;src:url(assets/montserrat.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Mano;src:url(assets/haviland.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--fondo:#fff;--tinta:#1C1A18;--acento:#8A6236;--claro:#E9DFD3;--linea:#C9B08F}
+:root{color-scheme:light}[hidden]{display:none!important}*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}body{line-height:1.55;font-size:18px;color:var(--tinta);overflow-x:clip}
+body.cerrada{overflow:hidden;height:100vh;height:100dvh}main{position:relative;width:100%;max-width:480px;margin:0 auto;overflow:clip;box-shadow:0 0 60px rgba(0,0,0,.16);background:var(--fondo)}
+img,svg{display:block;max-width:100%}h2,h3{font-weight:400;text-wrap:balance}
+.poster{position:relative;overflow:hidden;aspect-ratio:540/960;container-type:inline-size;background:var(--fondo)}.poster>*{position:absolute;max-width:none}
+.p{animation:sube .9s calc(var(--b,0s) + var(--d,0s)) cubic-bezier(.2,.8,.2,1) both}@keyframes sube{from{opacity:0;transform:translateY(5cqw)}to{opacity:1;transform:none}}
+.ve{animation:ve 1.2s calc(var(--b,0s) + var(--d,0s)) ease both}@keyframes ve{from{opacity:0}}
+.es{animation:es 1.5s calc(var(--b,0s) + var(--d,0s)) cubic-bezier(.5,0,.3,1) both}@keyframes es{from{clip-path:inset(-60% 108% -60% -8%)}to{clip-path:inset(-60% -8% -60% -8%)}}
+.cerrada main .poster *{animation:none!important}.cerrada main .poster .p,.cerrada main .poster .ve,.cerrada main .poster .es{visibility:hidden}
+.poster>.bt{display:none}h1{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+section:not(.poster){position:relative;padding:84px 34px}section:not(.poster)>*{position:relative;z-index:1}.ad{position:absolute!important;z-index:0!important;max-width:none;pointer-events:none}
+.tx{max-width:21em;margin-left:auto;margin-right:auto;text-wrap:pretty}.aviso{min-height:1.5em;margin-top:8px;font-size:16px}
+.btn,.bt{align-items:center;justify-content:center;gap:10px;border:0;text-decoration:none;cursor:pointer;line-height:1.2}.btn{display:inline-flex;min-height:52px;padding:10px 26px;margin-top:22px}.btn svg,.bt svg{width:12px;flex:none}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+table{width:100%;max-width:380px;margin:22px auto 0;border-collapse:collapse;table-layout:fixed;text-align:center}th{font-size:15px;font-weight:600;padding-bottom:8px}td{height:46px;font-size:18px}td.hoy{position:relative;z-index:0}td.hoy::before{content:"";position:absolute;z-index:-1;left:50%;top:50%}
+.cuenta{display:grid;grid-template-columns:repeat(4,1fr);max-width:400px;margin:18px auto 0;text-align:center}.cuenta b{display:block;font-weight:400;line-height:1.1;font-variant-numeric:tabular-nums lining-nums}.cuenta span{font-size:16px}
+.prog{list-style:none;max-width:360px;margin:24px auto 0;text-align:left}.prog li{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid var(--linea)}.prog li:last-child{border-bottom:1px solid var(--linea)}.prog time{white-space:nowrap;font-size:20px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.gal img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.muestras{display:flex;justify-content:center;gap:12px;margin-top:20px}.muestras i{width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.hoteles{list-style:none;margin-top:20px}.hoteles li{padding:14px 0}.hoteles p,.tx{text-wrap:balance}.qr{width:176px;height:176px;margin:22px auto 0;padding:8px;background:#fff}
+form{max-width:360px;margin:26px auto 0;text-align:left;display:grid;gap:20px}label,legend{display:block;margin-bottom:7px;font-weight:600}
+input[type=text],select{width:100%;min-height:54px;padding:9px 14px;font:inherit;color:var(--tinta);background:#fff;border:1px solid var(--acento);border-radius:0;-webkit-appearance:none;appearance:none}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238C5E22' stroke-width='1.6'/%3E%3C/svg%3E") right 16px center/13px no-repeat}
+fieldset{border:0}.op{display:grid;grid-template-columns:1fr 1fr;gap:12px}.op label{position:relative;margin:0;font-weight:400}.op input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.op span{display:grid;place-items:center;min-height:54px;border:1px solid var(--acento);background:#fff;color:var(--tinta)}.op input:checked+span{background:var(--tinta);color:#fff;border-color:var(--tinta)}.op input:focus-visible+span{outline:3px solid var(--acento);outline-offset:3px}
+form .btn{width:100%;margin:0}form .aviso{text-align:center;margin:0}
+#abre{position:fixed;inset:0;z-index:10;width:100%;border:0;cursor:pointer;font:inherit;display:grid;align-content:center;justify-items:center}
+#musica{position:fixed;z-index:8;right:max(16px,calc(50vw - 224px));bottom:16px;width:52px;height:52px;border:1px solid var(--claro);border-radius:50%;background:#111;color:var(--claro);display:grid;place-items:center;cursor:pointer}#musica svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#musica .no{display:none}#musica[aria-pressed=false] .no{display:block}.cerrada #musica{display:none}
+@media(max-width:350px){section:not(.poster){padding-left:24px;padding-right:24px}.prog li{grid-template-columns:92px 1fr;gap:12px}}
+@media(prefers-reduced-motion:reduce){.poster *{animation:none!important}#abre,#abre *{transition:none!important;animation:none!important}}
+body{font-family:Mont;font-size:17px}.gris{font-family:Gloock;color:#EFEAE5;line-height:.74;letter-spacing:-.03em}.mano{font-family:Mano;line-height:1;-webkit-text-stroke:.012em;white-space:nowrap}
+.poster{text-align:center}.may{text-transform:uppercase;letter-spacing:.075em;line-height:1.5}.lo{font-family:Lora;line-height:1.15;text-transform:uppercase;letter-spacing:.055em;color:#A87B48;white-space:nowrap}
+.fila{display:grid;grid-template-columns:1fr 22.222cqw 1fr;gap:4.815cqw;align-items:end}.fila em{font-style:normal;border:solid #A87B48;border-width:0.259cqw 0;padding:1.852cqw 0;margin-bottom:1.481cqw;font-family:Lora}.num{font-family:Lora;line-height:1.1}.num b{display:block;font:400 12.222cqw/1 Lora;font-feature-settings:"lnum";letter-spacing:.01em;color:#A87B48}
+section:not(.poster){padding-top:96px;text-align:center}.cab{position:relative;height:150px;margin:0 -34px 22px;display:grid;place-items:center}.cab .gris{position:absolute;left:0;right:0;top:0;font-size:184px}.cab.solo{height:96px;margin-bottom:14px}.cab h2{position:relative;font:400 78px/1 Mano;-webkit-text-stroke:.8px;rotate:-4deg}
+h3{font:400 25px/1.3 Lora}.btn,.bt{background:#1C1A18;color:#fff;font:600 16px/1.2 Mont}.btn:hover{background:#8A6236}.padres{margin:28px auto 0;max-width:300px;border:solid #A87B48;border-width:1.4px 0;padding:16px 0}.padres b{display:block;font:500 20px/1.5 Lora}
+.gr{background:#F5F2EF}.gr .gris{color:#E7E0D9}th{font-weight:600}td.hoy{color:#fff;font-weight:600}td.hoy::before{width:44px;height:44px;margin:-22px;border-radius:50%;background:#A87B48}
+.cuenta b{font:400 min(11.2vw,52px)/1.15 Lora;font-feature-settings:"lnum";color:#A87B48}.prog time{font:500 20px/1.3 Lora;font-feature-settings:"lnum";color:#8A6236}.lugar+.lugar{margin-top:44px;padding-top:40px;border-top:1.4px solid #C9B08F}.lugar .hora{font:400 44px/1.2 Lora;font-feature-settings:"lnum";color:#A87B48}
+.ancha{padding:0!important}.ancha img{width:100%}.gal{margin-left:-14px;margin-right:-14px}.hoteles li{border-top:1.4px solid var(--linea)}.hoteles li:last-child{border-bottom:1.4px solid var(--linea)}.dos{padding-top:0!important}
+#abre{background:#fff;color:#1C1A18;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}#abre .gris{font-size:min(60vw,290px)}#abre .mano{font-size:min(35vw,165px);margin-top:-.95em;rotate:-5deg;margin-bottom:.55em}#abre .toca{background:#1C1A18;color:#fff;padding:15px 28px;font-weight:600;font-size:17px;line-height:1.2;margin-top:44px}#abre.va{transform:translateY(-101%);pointer-events:none}
+.pers{animation:foto 1.3s calc(var(--b,0s) + var(--d)) cubic-bezier(.6,0,.2,1) both}@keyframes foto{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}.cerrada .pers{visibility:hidden}</style>
+</head>
+<body class="cerrada">
+<!-- PARA PERSONALIZAR: cambia los textos marcados con EDITAR y el bloque CONFIG al final. Fotos y dibujos están en assets/ -->
+<main>
+<!-- EDITAR: portada (nombre, carrera, fecha y lugar) -->
+<section class="poster"><h1>Graduación de Andrea Villaseñor Luna</h1><img class="pers" src="assets/portada.jpg" alt="" style="left:0cqw;top:0cqw;width:54.444cqw;--d:0.2s;"><div class="p gris" style="left:45.556cqw;top:6.296cqw;width:54.444cqw;font-size:45.926cqw;--d:0.9s;">20</div><div class="p gris" style="left:45.556cqw;top:46.296cqw;width:54.444cqw;font-size:45.926cqw;--d:1.1s;">27</div>
+<div class="mano es" style="left:43.704cqw;top:37.778cqw;width:55.556cqw;font-size:20.741cqw;rotate:-7deg;--d:1.6s">Graduada</div>
+<div class="p may" style="left:0cqw;top:97.407cqw;width:100cqw;font-size:3.426cqw;--d:2.4s;">Acompáñame a celebrar mi graduación</div><div class="p lo" style="left:0cqw;top:104.444cqw;width:100cqw;font-size:7.407cqw;--d:2.7s;">Andrea Villaseñor</div><div class="p " style="left:0cqw;top:114.444cqw;width:100cqw;font-size:3.426cqw;--d:2.9s;">Licenciada en Diseño Gráfico</div>
+<div class="p may" style="left:10cqw;top:122.963cqw;width:80cqw;font-size:4.074cqw;--d:3.2s;"><span class="fila"><em>Sábado</em><span class="num">Julio<b>10</b></span><em>7:00 pm</em></span></div>
+<div class="p " style="left:0cqw;top:146.296cqw;width:100cqw;font-size:4.63cqw;--d:3.6s;font-family:Lora">Jardín Las Acacias</div><div class="p " style="left:0cqw;top:153.333cqw;width:100cqw;font-size:3.426cqw;--d:3.8s;">Calle Fresno 64, Colonia Santa Lucía</div></section>
+<!-- EDITAR: agradecimiento y padres -->
+<section><div class="cab"><span class="gris" aria-hidden="true">2027</span><h2>Gracias</h2></div><p class="tx">Por pagar la primera tableta, por preguntar cómo iba la tesis y por no preguntar cuando iba mal. Este día también es suyo.</p><div class="padres"><p>Mis papás</p><b>Patricia Luna Cordero</b><b>Javier Villaseñor Ríos</b></div></section>
+<section class="ancha"><img src="assets/vuelta.jpg" alt="Andrea girando con toga, birrete y diploma" loading="lazy"></section>
+<!-- El calendario se arma solo con la fecha de CONFIG -->
+<section ><div class="cab"><span class="gris" aria-hidden="true">10</span><h2>Aparta la fecha</h2></div><h3>Julio 2027</h3><table id="mes" aria-label="Calendario de Julio 2027"></table><button class="btn" id="calendario" type="button">Guardar en mi calendario</button></section>
+<section class="gr" style="padding-top:64px;padding-bottom:64px"><h2 id="tituloCuenta" class="mano" style="font-size:62px;-webkit-text-stroke:.7px">Falta poco</h2><div class="cuenta" id="cuenta"><div><b id="d">0</b><span>días</span></div><div><b id="h">00</b><span>horas</span></div><div><b id="m">00</b><span>min</span></div><div><b id="s">00</b><span>seg</span></div></div></section>
+<!-- EDITAR: lugares -->
+<section><div class="cab solo"><h2>Los lugares</h2></div><div class="lugar"><p class="hora">5:00 pm</p><p>Ceremonia</p><h3>Auditorio Los Fresnos</h3><p>Calle Encino 8,<br>Colonia Santa Lucía</p><a class="btn" id="mapa1" href="#"><svg viewBox="0 0 24 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 0a12 12 0 0 1 12 12c0 8-12 20-12 20S0 20 0 12A12 12 0 0 1 12 0zm0 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>Ver ubicación</a><p class="aviso" role="status"></p></div><div class="lugar"><p class="hora">7:00 pm</p><p>Fiesta</p><h3>Jardín Las Acacias</h3><p>Calle Fresno 64,<br>Colonia Santa Lucía</p><a class="btn" id="mapa2" href="#"><svg viewBox="0 0 24 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 0a12 12 0 0 1 12 12c0 8-12 20-12 20S0 20 0 12A12 12 0 0 1 12 0zm0 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>Ver ubicación</a><p class="aviso" role="status"></p></div></section>
+<!-- EDITAR: programa -->
+<section class="gr" ><div class="cab solo"><h2>El plan</h2></div><ol class="prog"><li><time>5:00 pm</time><span>Ceremonia</span></li><li><time>7:00 pm</time><span>Cóctel en el jardín</span></li><li><time>8:30 pm</time><span>Cena</span></li><li><time>10:00 pm</time><span>Brindis</span></li><li><time>10:30 pm</time><span>Baile</span></li><li><time>2:00 am</time><span>Despedida</span></li></ol></section>
+<!-- EDITAR: fotos -->
+<section><div class="cab"><span class="gris" aria-hidden="true">2027</span><h2>Lo logré</h2></div><div class="gal"><figure class=""><img src="assets/borla.jpg" alt="Andrea acomodándose la borla con el diploma en la mano" loading="lazy"></figure><figure class=""><img src="assets/titulo.jpg" alt="Andrea sonriendo con su diploma" loading="lazy"></figure><figure class=""><img src="assets/risa.jpg" alt="Andrea riendo con el diploma sobre los ojos" loading="lazy"></figure><figure class=""><img src="assets/para-ti.jpg" alt="Andrea extendiendo su diploma hacia la cámara" loading="lazy"></figure></div></section>
+<!-- EDITAR: vestimenta, hospedaje y regalos -->
+<section class="gr"><div class="cab solo"><h2>Qué ponerte</h2></div><p class="tx">Cóctel, en tonos neutros. Trae zapatos cómodos: la fiesta es sobre pasto.</p><div class="muestras" aria-hidden="true"><i style="background:#1C1A18"></i><i style="background:#9A9C9B"></i><i style="background:#CDB391"></i><i style="background:#F5F2EF"></i></div></section>
+<section ><div class="cab solo"><h2>Dónde dormir</h2></div><p class="tx">Di que vienes a la graduación de Andrea Villaseñor.</p><ul class="hoteles"><li><h3>Hotel Patio Encino</h3><p>Calle Encino 30. A 3 minutos del auditorio.</p></li><li><h3>Casa Lucía Hotel</h3><p>Calle Fresno 12. A 5 minutos a pie del jardín.</p></li></ul></section>
+<section class="gr"><div class="cab solo"><h2>Regalos</h2></div><p class="tx">Con que vengas basta. Si quieres traer algo, habrá una caja para sobres junto a la entrada.</p></section>
+<section class="" ><div class="cab solo"><h2>Tus fotos</h2></div><p class="tx">Escanea el código y sube las que tomes en la ceremonia y en la fiesta.</p><img class="qr" src="assets/qr.png" alt="Código QR del álbum" loading="lazy"><a class="btn" id="album" href="#">Subir mis fotos</a><p class="aviso" role="status"></p></section>
+<section id="confirmar" class="gr"><div class="cab"><span class="gris" aria-hidden="true">2027</span><h2>¿Vienes?</h2></div><p class="tx">Avísame antes del 26 de junio.</p>
+<form id="rsvp" novalidate>
+<div><label for="nombre">Tu nombre</label><input type="text" id="nombre" autocomplete="name"></div>
+<fieldset><legend>Asistencia</legend><div class="op"><label><input type="radio" name="va" value="si"><span>Ahí estaré</span></label><label><input type="radio" name="va" value="no"><span>No podré ir</span></label></div></fieldset>
+<div id="cuantos"><label for="personas">Personas</label><select id="personas"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div><label for="respuesta">¿Qué canción pongo para ti?</label><input type="text" id="respuesta"></div>
+<button class="btn" type="submit">Confirmar por WhatsApp</button><p class="aviso" id="avisoRsvp" role="status"></p></form></section>
+<section class="poster cierre" ><img class="pers quieto" src="assets/para-ti.jpg" alt="" loading="lazy" style="left:0;top:0;width:100cqw;height:111.111cqw;object-fit:cover;object-position:50% 0;--d:.2s"><div class="gris quieto" style="left:0;right:0;top:110.37cqw;font-size:48.519cqw;--d:.7s">2027</div><div class="mano quieto" style="left:0;right:0;top:114.815cqw;font-size:27.778cqw;rotate:-5deg;--d:1.2s">Te espero</div><p class="lo quieto" style="left:0;right:0;top:156.667cqw;font-size:5.185cqw;--d:1.8s">Andrea Villaseñor</p></section>
+</main>
+<button id="musica" type="button" aria-pressed="false" aria-label="Poner música"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/><path class="no" d="M3 3l18 18"/></svg></button>
+<button id="abre" type="button" aria-label="Abrir la invitación de Andrea"><span class="gris" aria-hidden="true">20<br>27</span><span class="mano">Graduada</span><span class="toca">Abrir invitación</span></button>
+<script>
+/* ================= CONFIG: EDITAR ================= */
+const CONFIG = {
+  nombre: 'Andrea',
+  inicio: '2027-07-10T19:00:00-06:00',
+  fin: '2027-07-11T02:00:00-06:00',
+  lugar: 'Jardín Las Acacias, Calle Fresno 64, Colonia Santa Lucía',
+  whatsapp: '',        // con lada y sin signos, ej. 5215512345678. Vacío = modo ejemplo
+  mapaCeremonia: '',   // enlaces de Google Maps. Vacío = modo ejemplo
+  mapaFiesta: '',
+  album: '',           // enlace del álbum de fotos. Vacío = modo ejemplo
+  pregunta: ' Quiero oír: ',
+  musica: 'alegria',
+  abre: [300,1300]
+};
+/* ---- Melodías de dominio público tocadas por el navegador: "Gaudeamus igitur" (tradicional) e "Himno a la alegría" (Beethoven) ---- */
+const HZ = s => 440 * 2 ** (({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[s[0]] + (s[1] === '#' ? 1 : s[1] === 'b' ? -1 : 0) + 12 * (+s.at(-1) + 1) - 69) / 12);
+const CANCION = {
+  gaudeamus() {
+  const q = .4, n = [], A = 'Bb4 .75,F4 .25,F4 1,Bb4 1,G4 .75,G4 .25,G4 2,A4 .75,Bb4 .25,C5 1,A4 1,Bb4 .5,D5 .5,Bb4 2', B = 'A4 .75,Bb4 .25,C5 1,C5 1,D5 .5,Bb4 .5,C5 1,C5 1',
+    C = 'Bb4 .75,A4 .25,G4 .5,Eb5 .5,D5 .5,C5 .5,D5 1,C5 1,Bb4 1,Bb4 .75,A4 .25,G4 .5,Eb5 .5,D5 .5,C5 .5,F5 1,A4 1,Bb4 1';
+  let t = 0; [A, A, B, B, C].join(',').split(',').forEach(x => { const [k, d] = x.split(' '); n.push([t * q, HZ(k), .2, .35 + d * .5, 1]); if (t >= 12) n.push([t * q, HZ(k) / 2, .07, .3 + d * .4, 1]); t += +d; });
+  const I = ['Bb2', 'D4', 'F4'], IV = ['Eb3', 'G3', 'Eb4'], V = ['F2', 'C4', 'Eb4'], b = [I, IV, V, I, I, IV, V, I, V, V, V, V, null, null, null, null], fin = [[I, IV, I], [V, V, I], [I, IV, I], [V, V, I]];
+  for (let c = 0; c < 16; c++) for (let p = 0; p < 3; p++) { const a = b[c] || fin[c - 12][p], x = (c * 3 + p) * q; if (p === 0 || !b[c]) n.push([x, HZ(a[0]), .17, .7, 0]); if (p || !b[c]) a.slice(1).forEach(f => n.push([x, HZ(f), .06, .4, 0])); }
+  return [n.sort((a, b) => a[0] - b[0]), 48 * q + .8];
+  },
+  alegria() {
+    const q = .5, n = [], f = ['E5 1,E5 1,F5 1,G5 1', 'G5 1,F5 1,E5 1,D5 1', 'C5 1,C5 1,D5 1,E5 1'], m = [...f, 'E5 1.5,D5 .5,D5 2', ...f, 'D5 1.5,C5 .5,C5 2'], A = { C: ['C3', 'G3', 'E4', 'G3'], G: ['G2', 'D3', 'B3', 'D3'], F: ['F2', 'C3', 'A3', 'C3'], a: ['A2', 'E3', 'C4', 'E3'] }, ac = ['CC', 'GG', 'aF', 'CG', 'CC', 'GG', 'aF', 'GC'];
+    let t = 0; m.join(',').split(',').forEach(x => { const [k, d] = x.split(' '); n.push([t * q, HZ(k), .17, .8 + d * .5, 0]); t += +d; });
+    ac.forEach((par, c) => [...par].forEach((h, p) => A[h].forEach((k, i) => n.push([(c * 4 + p * 2 + i * .5) * q, HZ(k), i ? .05 : .09, .9, 0]))));
+    return [n.sort((a, b) => a[0] - b[0]), 32 * q + .6];
+  }
+};
+function sonar(ctx, sal, f, t, v, d, metal) {
+  const g = ctx.createGain(), k = ctx.createBiquadFilter(); k.type = 'lowpass'; k.frequency.setValueAtTime(metal ? 900 : 1400, t); if (metal) k.frequency.linearRampToValueAtTime(2600, t + .06);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + (metal ? .03 : .008)); g.gain.setTargetAtTime(0, t + (metal ? d * .55 : .02), metal ? .09 : d * .3);
+  (metal ? [['sawtooth', 1, .5], ['triangle', 1, .6], ['sawtooth', 1.004, .25]] : [['triangle', 1, 1], ['sine', 2, .3]]).forEach(([w, m, a]) => { const o = ctx.createOscillator(), h = ctx.createGain(); o.type = w; o.frequency.value = f * m; h.gain.value = a; o.connect(h).connect(g); o.start(t); o.stop(t + d + .8); });
+  g.connect(k).connect(sal);
+}
+const $ = id => document.getElementById(id), quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---- Abrir ---- */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+$('abre').onclick = () => {
+  if ($('abre').classList.contains('va')) return;
+  $('abre').classList.add('va'); tocar(true);
+  setTimeout(() => document.body.classList.remove('cerrada'), quieto ? 0 : CONFIG.abre[0]); setTimeout(() => $('abre').remove(), quieto ? 0 : CONFIG.abre[1]);
+};
+/* ---- Calendario ---- */
+{
+  const f = new Date(CONFIG.inicio.slice(0, 10) + 'T12:00:00'), n = new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate(), v = (new Date(f.getFullYear(), f.getMonth(), 1).getDay() + 6) % 7;
+  let h = '<thead><tr>' + ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map(d => `<th scope="col">${d}</th>`).join('') + '</tr></thead><tbody><tr>' + '<td></td>'.repeat(v);
+  for (let d = 1; d <= n; d++) h += (d > 1 && (v + d - 1) % 7 === 0 ? '</tr><tr>' : '') + `<td${d === f.getDate() ? ' class="hoy"' : ''}>${d}</td>`;
+  $('mes').innerHTML = h + '</tr></tbody>';
+}
+/* ---- Cuenta regresiva ---- */
+const t0 = +new Date(CONFIG.inicio), t1 = +new Date(CONFIG.fin), dos = n => String(n).padStart(2, '0');
+function tic() {
+  const r = t0 - Date.now();
+  if (r <= 0) { $('cuenta').hidden = $('calendario').hidden = true; $('tituloCuenta').textContent = Date.now() < t1 ? '¡Es hoy!' : 'Gracias por acompañarme'; clearInterval(reloj); return; }
+  $('d').textContent = Math.floor(r / 864e5); $('h').textContent = dos(Math.floor(r / 36e5) % 24); $('m').textContent = dos(Math.floor(r / 6e4) % 60); $('s').textContent = dos(Math.floor(r / 1e3) % 60);
+}
+const reloj = setInterval(tic, 1000); tic();
+$('calendario').onclick = () => {
+  const f = t => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, ''), e = s => s.replace(/([,;\\])/g, '\\$1');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invitacion//ES', 'BEGIN:VEVENT', 'UID:graduacion-' + t0, 'DTSTAMP:' + f(Date.now()), 'DTSTART:' + f(t0), 'DTEND:' + f(t1), 'SUMMARY:' + e('Graduación de ' + CONFIG.nombre), 'LOCATION:' + e(CONFIG.lugar), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'graduacion-' + CONFIG.nombre.toLowerCase() + '.ics'; a.click();
+};
+/* ---- Enlaces (en modo ejemplo solo explican) ---- */
+function enlace(a, url, texto) { if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else a.onclick = e => { e.preventDefault(); a.nextElementSibling.textContent = texto; }; }
+enlace($('mapa1'), CONFIG.mapaCeremonia, 'Esto es un ejemplo. En tu invitación se abre Google Maps.');
+enlace($('mapa2'), CONFIG.mapaFiesta, 'Esto es un ejemplo. En tu invitación se abre Google Maps.');
+enlace($('album'), CONFIG.album, 'Esto es un ejemplo. En tu invitación se abre tu álbum.');
+/* ---- Confirmación ---- */
+document.querySelectorAll('[name=va]').forEach(r => r.onchange = () => { $('cuantos').hidden = r.value === 'no'; });
+$('rsvp').onsubmit = e => {
+  e.preventDefault();
+  const n = $('nombre').value.trim(), v = document.querySelector('[name=va]:checked'), av = $('avisoRsvp');
+  if (!n) { av.textContent = 'Escribe tu nombre.'; $('nombre').focus(); return; }
+  if (!v) { av.textContent = 'Elige si vienes o no.'; return; }
+  if (!CONFIG.whatsapp) { av.textContent = 'Esto es un ejemplo. En tu invitación, la respuesta llega a tu WhatsApp.'; return; }
+  const p = $('personas').value, x = $('respuesta').value.trim();
+  const m = (v.value === 'si' ? `Hola, soy ${n}. Confirmo para la graduación de ${CONFIG.nombre}: ${p} ${p === '1' ? 'persona' : 'personas'}.` : `Hola, soy ${n}. Gracias por invitarme a la graduación de ${CONFIG.nombre}, pero no podré ir.`) + (x ? CONFIG.pregunta + x : '');
+  av.textContent = ''; location.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
+};
+/* ---- Música ---- */
+let ctx, sal, ini = 0, sig = 0, sonando = false; const [NOTAS, DUR] = CANCION[CONFIG.musica]();
+function programar() {
+  if (!sonando) return; let pos = ctx.currentTime - ini;
+  if (pos >= DUR) { const k = Math.floor(pos / DUR); ini += DUR * k; pos -= DUR * k; sig = 0; }
+  while (sig < NOTAS.length && NOTAS[sig][0] < pos + .5) { const [t, f, v, d, m] = NOTAS[sig++]; if (t >= pos - .05) sonar(ctx, sal, f, Math.max(ini + t, ctx.currentTime), v, d, m); }
+}
+function tocar(si) {
+  try {
+    if (!ctx) { ctx = new (window.AudioContext || webkitAudioContext)(); sal = ctx.createGain(); sal.gain.value = .6; sal.connect(ctx.destination); ini = ctx.currentTime + .5; setInterval(programar, 120); }
+    sonando = si; si ? ctx.resume() : ctx.suspend(); $('musica').setAttribute('aria-pressed', si); $('musica').setAttribute('aria-label', si ? 'Pausar música' : 'Poner música');
+  } catch (e) { $('musica').hidden = true; }
+}
+$('musica').onclick = () => tocar(!sonando);
+document.addEventListener('visibilitychange', () => { if (ctx && sonando) document.hidden ? ctx.suspend() : ctx.resume(); });
+</script>
+</body>
+</html>

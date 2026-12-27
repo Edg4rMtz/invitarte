@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boda de Ana y Luis</title>
+    <meta name="claude:search" content="Invitación de boda web con sobre animado que se abre al tocarlo, música de fondo, cuenta regresiva, calendario, ubicaciones con mapa, itinerario, hospedaje, código de vestimenta y confirmación de asistencia por WhatsApp. Estilo editorial elegante en negro, crema y dorado, en tres columnas. Plantilla de invitación digital con pases personalizados por invitado.">
+
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Iconos FontAwesome (versión gratuita) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        // Si una foto todavía no existe en /assets, se muestra un recuadro "Foto" en su lugar.
+        function ph(img, label) {
+            img.onerror = null;
+            const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='800'><rect width='100%' height='100%' fill='#E9E4D8'/><text x='50%' y='50%' font-family='Georgia,serif' font-size='34' fill='#7A1F33' text-anchor='middle' dominant-baseline='middle'>${label || 'Foto'}</text></svg>`;
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+    </script>
+
+    <style>
+        /* ==========================================================================
+           VARIABLES Y ESTILOS BASE - ESTILO EDITORIAL
+           ========================================================================== */
+        :root {
+            --bg-color: #F8F6F0;
+            --col-color: #F6F4EE;
+            --white: #FFFFFF;
+            --main-dark: #1A1A1A;
+            --text-color: #333333;
+            --vino: #7A1F33;
+            --champagne: #E6C9A8;
+
+            --font-title: 'Playfair Display', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-body: 'Lora', serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .anim-el { opacity: 1 !important; transform: none !important; }
+        }
+
+        /* ==========================================================================
+           ANIMACIONES ESCALONADAS
+           ========================================================================== */
+        .anim-el { opacity: 0; will-change: opacity, transform; }
+
+        .fade-in-up {
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+        .scale-in {
+            transform: scale(0.9);
+            transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1), transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .scale-in.visible { opacity: 1; transform: scale(1); }
+
+        .fade-in-left {
+            transform: translateX(-40px);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fade-in-left.visible { opacity: 1; transform: translateX(0); }
+
+        @keyframes pulseText { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+        /* ==========================================================================
+           PANTALLA DEL SOBRE ANIMADO
+           ========================================================================== */
+        #envelope-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background-color: #2B0B14;
+            background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+            z-index: 9999; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .envelope-wrapper {
+            position: relative; width: 340px; height: 230px;
+            z-index: 2; cursor: pointer; perspective: 1200px;
+            transition: transform 0.4s ease;
+        }
+        .envelope-wrapper:hover { transform: scale(1.05); }
+
+        .envelope-body {
+            position: absolute; inset: 0; background-color: #FFFFFF;
+            border-radius: 4px; box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+        .envelope-front {
+            position: absolute; inset: 0; z-index: 3;
+            border-left: 170px solid #F5F5F5; border-right: 170px solid #F5F5F5;
+            border-bottom: 120px solid #EBEBEB; border-top: 110px solid transparent;
+            pointer-events: none;
+        }
+        .envelope-flap {
+            position: absolute; top: 0; left: 0; width: 0; height: 0;
+            border-left: 170px solid transparent; border-right: 170px solid transparent;
+            border-top: 130px solid #FFFFFF; transform-origin: top;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 4; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        .seal {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            width: 55px; height: 55px; background-color: var(--vino);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: var(--champagne); font-family: var(--font-title); font-size: 1.4rem;
+            z-index: 5; transition: opacity 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); border: 1px solid var(--champagne);
+        }
+
+        .envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); z-index: 1; filter: none; }
+        .envelope-wrapper.open .seal { opacity: 0; }
+        .envelope-text {
+            position: relative; z-index: 2; color: var(--champagne);
+            font-family: var(--font-sans); font-size: 0.85rem; letter-spacing: 4px;
+            margin-top: 50px; text-transform: uppercase; animation: pulseText 2.5s infinite;
+        }
+
+        @media (max-width: 380px) {
+            .envelope-wrapper { transform: scale(0.85); }
+            .envelope-wrapper:hover { transform: scale(0.9); }
+        }
+
+        /* ==========================================================================
+           BOTÓN DE AUDIO
+           ========================================================================== */
+        #audio-btn {
+            position: fixed; bottom: 25px; right: 25px;
+            background-color: var(--white); color: var(--main-dark);
+            border: 1px solid var(--vino); border-radius: 50%;
+            width: 55px; height: 55px; font-size: 1.2rem; cursor: pointer; z-index: 9000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s ease;
+            display: none; align-items: center; justify-content: center;
+        }
+        #audio-btn:hover { transform: scale(1.1); background-color: var(--main-dark); color: var(--vino); }
+
+        /* ==========================================================================
+           ESTRUCTURA GENERAL (TRÍPTICO EDITORIAL)
+           ========================================================================== */
+        #invitation-content {
+            display: flex; justify-content: center; padding: 20px 10px;
+            visibility: hidden; opacity: 0; transition: opacity 1.5s ease;
+        }
+
+        .invitation-container {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px;
+            max-width: 1200px; width: 100%; background-color: transparent;
+        }
+
+        .column {
+            display: flex; flex-direction: column; align-items: center;
+            padding: 50px 30px; text-align: center; position: relative; overflow: hidden;
+            background-color: var(--col-color); box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+        .column:not(:last-child) { border-right: 1px solid rgba(122, 31, 51, 0.3); }
+
+        h1, h2, h3 { font-family: var(--font-title); font-weight: 400; color: var(--main-dark); }
+        .divider { display: flex; align-items: center; justify-content: center; margin: 25px 0; color: var(--vino); width: 100%; opacity: 0.8; }
+        .divider::before, .divider::after { content: ""; height: 1px; flex-grow: 1; max-width: 60px; background-color: var(--vino); margin: 0 15px; opacity: 0.5; }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background: var(--main-dark); color: var(--white);
+            padding: 14px 28px; text-decoration: none; font-family: var(--font-sans);
+            font-size: 0.8rem; letter-spacing: 2px; font-weight: 500; text-transform: uppercase;
+            margin-top: 15px; border: 1px solid var(--main-dark); cursor: pointer;
+            transition: all 0.3s ease; border-radius: 2px;
+        }
+        .btn:hover { background: var(--white); color: var(--main-dark); }
+
+        /* ==========================================================================
+           BLOQUES ESPECÍFICOS
+           ========================================================================== */
+        .intro-text { font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; color: var(--main-dark); font-weight: 500; }
+
+        .names-container { display: flex; flex-direction: column; align-items: center; line-height: 1; margin: 5px 0 15px 0; }
+        .names-container span.name { font-family: var(--font-title); font-size: clamp(2.6rem, 9vw, 3.8rem); color: var(--main-dark); letter-spacing: 1px; }
+        .names-container span.ampersand { font-family: var(--font-script); font-size: 3.5rem; margin: -10px 0 -15px 0; color: var(--vino); z-index: 2; }
+
+        .welcome-phrase { font-family: var(--font-body); font-size: 0.95rem; line-height: 1.6; color: var(--text-color); margin: 15px 0 25px 0; font-style: italic; }
+
+        .parents-section { margin: 30px 0; width: 100%; }
+        .parents-group { margin-bottom: 25px; }
+        .parents-group h4 { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 2px; color: var(--vino); margin-bottom: 8px; text-transform: uppercase; font-weight: 600; }
+        .parents-group p { font-family: var(--font-body); font-size: 1rem; line-height: 1.6; color: var(--text-color); font-style: italic; }
+
+        .save-date-title { font-family: var(--font-sans); font-size: 0.85rem; letter-spacing: 3px; margin-top: 30px; margin-bottom: 5px; color: var(--main-dark); }
+        .save-date-date { font-family: var(--font-title); font-size: clamp(2.2rem, 6vw, 3.5rem); color: var(--main-dark); margin-bottom: 5px; white-space: nowrap; }
+
+        .calendar-wrapper { width: 100%; max-width: 320px; margin: 25px auto; font-family: var(--font-sans); font-size: 0.85rem; }
+        .calendar-month { text-transform: uppercase; letter-spacing: 3px; margin-bottom: 15px; font-weight: 500; color: var(--main-dark); }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+        .calendar-header { font-weight: 600; color: var(--vino); margin-bottom: 10px; font-size: 0.75rem; border-bottom: 1px solid rgba(122, 31, 51, 0.3); padding-bottom: 5px; }
+        .calendar-day { padding: 8px 0; }
+        .calendar-day.highlight { background: var(--main-dark); color: var(--white); border-radius: 50%; font-weight: bold; border: 1px solid var(--main-dark); }
+
+        .timer-block { width: 100%; margin: 30px 0; padding: 25px 0; border-top: 1px solid rgba(122, 31, 51, 0.4); border-bottom: 1px solid rgba(122, 31, 51, 0.4); }
+        #countdown-timer { display: flex; justify-content: space-evenly; gap: 10px; font-family: var(--font-sans); }
+        #countdown-timer span { display: flex; flex-direction: column; font-size: 0.7rem; letter-spacing: 2px; color: var(--text-color); align-items: center; }
+        #countdown-timer b { font-size: 1.8rem; color: var(--main-dark); font-weight: 400; font-family: var(--font-title); line-height: 1; margin-bottom: 5px; }
+
+        .venue-card { width: 100%; margin-bottom: 40px; background: var(--white); padding: 30px 20px; border-radius: 2px; box-shadow: 0 5px 15px rgba(0,0,0,0.03); border: 1px solid rgba(122, 31, 51, 0.15); transition: transform 0.4s; }
+        .venue-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+        .venue-icon { font-size: 2rem; color: var(--vino); margin-bottom: 15px; }
+        .venue-type { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 3px; color: var(--vino); margin-bottom: 5px; font-weight: 600; }
+        .venue-name { font-family: var(--font-title); font-size: 1.8rem; color: var(--main-dark); margin-bottom: 10px; }
+        .venue-time { font-family: var(--font-sans); font-weight: 500; font-size: 1.1rem; color: var(--text-color); margin-bottom: 20px; }
+
+        .venue-img-wrapper { width: 100%; height: 200px; overflow: hidden; margin-bottom: 15px; border-radius: 2px; }
+        .venue-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .venue-card:hover .venue-img { transform: scale(1.05); }
+
+        .map-iframe-container { width: 100%; height: 200px; overflow: hidden; margin-bottom: 20px; border: 1px solid #EAEAEA; background: #EEE; }
+        .map-iframe-container iframe { width: 100%; height: 100%; border: 0; }
+
+        .timeline-section { width: 100%; padding: 10px; position: relative; text-align: left; margin-bottom: 40px; }
+        .timeline-section::before { content: ''; position: absolute; left: 24px; top: 10px; bottom: 10px; width: 1px; background-color: rgba(122, 31, 51, 0.4); z-index: 0; }
+        .timeline-item { display: flex; align-items: flex-start; margin-bottom: 35px; position: relative; z-index: 1; }
+        .timeline-icon {
+            width: 30px; height: 30px; background-color: var(--white); color: var(--vino);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; position: relative; z-index: 2; margin-right: 20px; flex-shrink: 0;
+            box-shadow: 0 0 0 6px var(--col-color); border: 1px solid var(--vino);
+        }
+        .timeline-time { font-family: var(--font-sans); font-weight: 600; font-size: 0.95rem; color: var(--vino); letter-spacing: 1px; }
+        .timeline-event { font-family: var(--font-title); font-size: 1.3rem; color: var(--main-dark); margin-top: 2px; }
+
+        .hotel-card {
+            width: 100%; background: var(--white);
+            border-radius: 2px; overflow: hidden; margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03); border: 1px solid rgba(122, 31, 51, 0.2);
+            transition: transform 0.3s ease;
+        }
+        .hotel-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .hotel-img-wrapper { width: 100%; height: 200px; overflow: hidden; }
+        .hotel-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .hotel-card:hover .hotel-img { transform: scale(1.05); }
+        .hotel-content { padding: 25px; text-align: center; }
+        .hotel-content h4 { font-family: var(--font-title); font-size: 1.4rem; font-weight: 400; color: var(--main-dark); margin-bottom: 10px; }
+        .hotel-content small { display: block; font-family: var(--font-sans); font-size: 0.8rem; color: var(--text-color); }
+        .hotel-btn { width: 100%; padding: 10px; font-size: 0.75rem; background: transparent; color: var(--main-dark); border-color: var(--main-dark); }
+        .hotel-btn:hover { background: var(--main-dark); color: var(--white); }
+
+        .satin-black {
+            background: linear-gradient(135deg, #3A0D18 0%, #6B1A2C 25%, #2A0810 50%, #5A1525 75%, #1E050B 100%);
+            color: var(--white); width: calc(100% + 60px); margin: 0 -30px 40px -30px;
+            padding: 50px 30px; position: relative; overflow: hidden;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.9), 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .dress-code-title { font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 4px; margin-bottom: 15px; color: var(--champagne) !important; font-weight: 500; }
+        .dress-code-main { font-family: var(--font-title); font-size: 2.8rem; margin-bottom: 10px; line-height: 1.1; color: var(--white); }
+
+        .inspo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 30px; }
+        .inspo-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 2px; border: 1px solid rgba(255,255,255,0.2); transition: transform 0.3s; }
+        .inspo-img:hover { transform: scale(1.03); border-color: var(--champagne); }
+
+        .no-kids-block {
+            background: transparent; padding: 25px; width: 100%;
+            border-top: 1px solid rgba(122, 31, 51, 0.4); border-bottom: 1px solid rgba(122, 31, 51, 0.4); margin-bottom: 40px;
+        }
+
+        .qr-code { width: 150px; height: 150px; margin: 25px 0; border: 2px solid var(--vino); padding: 5px; background: #fff; }
+
+        /* ==========================================================================
+           FORMULARIOS EDITORIALES
+           ========================================================================== */
+        .editorial-form-box {
+            width: 100%; background: var(--white); padding: 40px 30px;
+            border-radius: 2px; border: 1px solid rgba(122, 31, 51, 0.3); position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03); margin-top: 20px;
+        }
+
+        .rsvp-header { font-family: var(--font-title); font-size: 2rem; color: var(--main-dark); margin-bottom: 5px; }
+        .rsvp-subtitle { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 3px; color: var(--vino); margin-bottom: 30px; text-transform: uppercase; }
+
+        .form-group-ed { margin-bottom: 25px; text-align: left; }
+        .form-group-ed label { display: block; font-family: var(--font-sans); font-size: 0.75rem; color: var(--main-dark); margin-bottom: 8px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+
+        .form-group-ed input[type="text"], .form-group-ed select, .form-group-ed textarea {
+            width: 100%; padding: 10px 0; background: transparent;
+            border: none; border-bottom: 1px solid #DDDDDD;
+            border-radius: 0; font-family: var(--font-body); font-size: 1rem; color: var(--text-color);
+            outline: none; transition: all 0.3s;
+        }
+        .form-group-ed input:focus, .form-group-ed select:focus, .form-group-ed textarea:focus { border-bottom-color: var(--vino); }
+
+        #paseSection { padding-bottom: 20px; border-bottom: 1px dashed rgba(122, 31, 51, 0.5); margin-bottom: 25px; }
+
+        .btn-whatsapp {
+            width: 100%; background: var(--main-dark); color: var(--white);
+            border: none; font-size: 0.85rem; font-weight: 500; padding: 15px; letter-spacing: 2px;
+            border-radius: 2px; display: flex; justify-content: center; align-items: center; gap: 10px;
+            cursor: pointer; transition: all 0.3s; text-transform: uppercase; font-family: var(--font-sans);
+            text-decoration: none;
+        }
+        .btn-whatsapp:hover { background: var(--vino); }
+
+        .form-msg { font-family: var(--font-sans); font-size: 0.8rem; color: #A33; margin-top: 12px; min-height: 1em; text-align: center; }
+        .form-msg a { color: var(--main-dark); font-weight: 600; }
+
+        .deadline-text { font-family: var(--font-sans); font-size: 0.7rem; color: var(--text-color); text-align: center; margin-top: 25px; letter-spacing: 2px; }
+
+        .guest-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #DDDDDD; }
+        .guest-row .rsvp-name-ext { font-family: var(--font-body); font-size: 1rem; color: var(--text-color); flex: 1; min-width: 120px; }
+        .radio-ed-container { display: flex; gap: 20px; margin-top: 10px; flex-shrink: 0; }
+        .radio-ed-label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.95rem; font-family: var(--font-body); }
+        .radio-ed-label input[type="radio"] { accent-color: var(--vino); width: 18px; height: 18px; }
+
+        /* ==========================================================================
+           GALERÍA Y LIGHTBOX
+           ========================================================================== */
+        .clickable-photo {
+            width: 100%; height: auto; object-fit: cover; border-radius: 2px;
+            cursor: zoom-in; border: 1px solid rgba(122, 31, 51, 0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s;
+        }
+        .clickable-photo:hover { transform: scale(1.02); }
+        .photo-margin { margin: 25px 0; }
+
+        .gallery-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 30px 0; width: 100%; }
+
+        #lightbox {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: rgba(0,0,0,0.95); z-index: 10000;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: opacity 0.3s ease;
+        }
+        #lightbox.active { opacity: 1; visibility: visible; }
+        #lightbox img {
+            max-width: 95%; max-height: 90vh; border-radius: 4px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.5); transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #lightbox.active img { transform: scale(1); }
+        .lightbox-close {
+            position: absolute; top: 25px; right: 25px; color: white; font-size: 2.5rem;
+            cursor: pointer; background: none; border: none; z-index: 10001; transition: color 0.3s;
+        }
+        .lightbox-close:hover { color: var(--vino); }
+
+        .footer-editorial {
+            width: 100%; background: transparent; text-align: center; padding: 40px 20px;
+            border-top: 1px solid rgba(122, 31, 51, 0.3); margin-top: 40px;
+        }
+        .footer-editorial p { font-family: var(--font-sans); font-size: 0.6rem; letter-spacing: 5px; color: var(--main-dark); text-transform: uppercase; margin: 0; font-weight: 500; }
+
+        /* ==========================================================================
+           EFECTO DE BRILLO EN TEXTOS PRINCIPALES
+           ========================================================================== */
+        h2:not(.dress-code-main),
+        .names-container span.name,
+        .save-date-date {
+            background: linear-gradient(110deg, var(--main-dark) 35%, var(--vino) 50%, var(--main-dark) 65%);
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineSweep 5s linear infinite;
+        }
+        .dress-code-main {
+            background: linear-gradient(110deg, var(--white) 35%, var(--champagne) 50%, var(--white) 65%);
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineSweep 5s linear infinite;
+        }
+        @keyframes shineSweep { 0% { background-position: 200% center; } 100% { background-position: -200% center; } }
+
+        @media (max-width: 992px) {
+            .invitation-container { grid-template-columns: minmax(0, 1fr); }
+            .column:not(:last-child) { border-right: none; border-bottom: 1px solid rgba(122, 31, 51, 0.3); }
+        }
+        @media (max-width: 480px) {
+            .column { padding: 40px 20px; }
+            .satin-black { width: calc(100% + 40px); margin: 0 -20px 40px -20px; padding: 45px 20px; }
+            .editorial-form-box { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO: sube tu canción como assets/song.mp3 -->
+    <audio id="bg-audio" loop preload="none">
+        <source src="assets/song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- LIGHTBOX PARA FOTOS -->
+    <div id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()" aria-label="Cerrar">&times;</button>
+        <img id="lightbox-img" src="" alt="Ampliación" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- PANTALLA DEL SOBRE -->
+    <div id="envelope-screen">
+        <div class="envelope-wrapper" onclick="openInvitation()" role="button" aria-label="Abrir invitación">
+            <div class="envelope-front"></div>
+            <div class="envelope-flap">
+                <div class="seal" data-cfg="iniciales">A&amp;L</div>
+            </div>
+            <div class="envelope-body"></div>
+        </div>
+        <div class="envelope-text">Toca para abrir</div>
+    </div>
+
+    <!-- BOTÓN DE MÚSICA -->
+    <button id="audio-btn" onclick="toggleAudio()" aria-label="Música">
+        <i class="fa-solid fa-music" id="audio-icon"></i>
+    </button>
+
+    <div id="invitation-content">
+        <div class="invitation-container">
+
+            <!-- ================= COLUMNA 1: PORTADA, PADRES Y FECHA ================= -->
+            <div class="column">
+                <p class="intro-text anim-el fade-in-up">Nuestra Boda</p>
+
+                <div class="names-container anim-el scale-in" style="transition-delay: 0.2s;">
+                    <span class="name" data-cfg="novia">ANA</span>
+                    <span class="ampersand">y</span>
+                    <span class="name" data-cfg="novio">LUIS</span>
+                </div>
+
+                <div class="divider anim-el fade-in-up" style="transition-delay: 0.3s;"><i class="fa-solid fa-ring" style="font-size: 0.9rem;"></i></div>
+
+                <img src="assets/1.jpg" onerror="ph(this,'Foto 1')" class="clickable-photo photo-margin anim-el fade-in-up" onclick="openLightbox(this.src)" alt="Los novios">
+
+                <!-- ✏️ EDITAR: frase de bienvenida -->
+                <p class="welcome-phrase anim-el fade-in-up" style="transition-delay: 0.4s;">
+                    "Con mucha ilusión queremos compartir contigo uno de los días más importantes de nuestras vidas. Después de tantos momentos compartidos, ha llegado el momento de celebrar nuestro amor y comenzar un nuevo capítulo juntos.<br><br>Será un honor contar con tu presencia y celebrar este día tan especial a nuestro lado."
+                </p>
+
+                <!-- ✏️ EDITAR: padres y padrinos -->
+                <div class="parents-section anim-el fade-in-up" style="transition-delay: 0.5s;">
+                    <p style="font-family: var(--font-script); font-size: 2.2rem; color: var(--vino); margin-bottom: 25px;">Con la bendición de nuestros padres</p>
+
+                    <div class="parents-group">
+                        <h4>Padres de la Novia</h4>
+                        <p>Jorge Medina<br>Silvia Navarro</p>
+                    </div>
+                    <div class="parents-group">
+                        <h4>Padres del Novio</h4>
+                        <p>Héctor Salinas<br>Teresa Vega</p>
+                    </div>
+                    <div class="parents-group" style="margin-top: 35px;">
+                        <h4>Padrinos</h4>
+                        <p>Ricardo Fuentes<br>Daniela Rosas</p>
+                    </div>
+                </div>
+
+                <div class="divider anim-el fade-in-up"><i class="fa-solid fa-heart" style="font-size: 0.7rem;"></i></div>
+
+                <!-- Fecha, día y calendario se generan solos a partir de CONFIG.fecha -->
+                <div class="save-date anim-el fade-in-up" style="transition-delay: 0.1s;">
+                    <p class="save-date-title">RESERVA LA FECHA</p>
+                    <div class="save-date-date" id="saveDate"></div>
+                    <p class="intro-text" id="saveDay"></p>
+                </div>
+
+                <div class="calendar-wrapper anim-el fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="calendar-month" id="calMonth"></div>
+                    <div class="calendar-grid calendar-header">
+                        <div>DOM</div><div>LUN</div><div>MAR</div><div>MIE</div><div>JUE</div><div>VIE</div><div>SAB</div>
+                    </div>
+                    <div class="calendar-grid" id="calDays"></div>
+                </div>
+
+                <img src="assets/2.jpg" onerror="ph(this,'Foto 2')" class="clickable-photo photo-margin anim-el fade-in-up" onclick="openLightbox(this.src)" alt="Los novios">
+
+                <div class="timer-block anim-el fade-in-up" style="transition-delay: 0.3s;">
+                    <p style="font-family: var(--font-script); font-size: 1.8rem; text-align: center; margin-bottom: 15px; color: var(--vino);">Faltan</p>
+                    <div id="countdown-timer">
+                        <span><b id="dias">00</b> DÍAS</span>
+                        <span><b id="horas">00</b> HRS</span>
+                        <span><b id="minutos">00</b> MIN</span>
+                        <span><b id="segundos">00</b> SEG</span>
+                    </div>
+                </div>
+
+                <button onclick="downloadICS()" class="btn anim-el fade-in-up" style="width: 100%; transition-delay: 0.4s;"><i class="fa-regular fa-calendar-plus"></i> AGREGAR AL CALENDARIO</button>
+            </div>
+
+            <!-- ================= COLUMNA 2: UBICACIONES, ITINERARIO Y HOSPEDAJE ================= -->
+            <div class="column">
+                <h2 class="anim-el fade-in-up" style="font-size: 2.2rem; margin-bottom: 5px;">UBICACIONES</h2>
+                <div class="divider anim-el fade-in-up"><i class="fa-solid fa-map-location-dot" style="font-size: 0.9rem;"></i></div>
+
+                <!-- CEREMONIA (nombre, hora y mapa salen de CONFIG.ceremonia) -->
+                <div class="venue-card anim-el fade-in-up" style="transition-delay: 0.1s;">
+                    <i class="fa-solid fa-church venue-icon"></i>
+                    <p class="venue-type">CEREMONIA RELIGIOSA</p>
+                    <h3 class="venue-name" data-cfg="ceremonia.nombre"></h3>
+                    <div class="venue-img-wrapper">
+                        <img src="assets/templo.jpg" onerror="ph(this,'Templo')" alt="Templo" class="venue-img">
+                    </div>
+                    <p class="venue-time" data-cfg="ceremonia.hora"></p>
+                    <div class="map-iframe-container"><iframe id="mapCeremonia" loading="lazy" allowfullscreen title="Mapa de la ceremonia"></iframe></div>
+                    <a id="linkCeremonia" href="#" target="_blank" rel="noopener" class="btn" style="width: 100%;"><i class="fa-solid fa-location-dot"></i> UBICACIÓN EXACTA</a>
+                </div>
+
+                <div style="display: flex; gap: 10px; width: 100%;">
+                    <img src="assets/3.jpg" onerror="ph(this,'Foto 3')" class="clickable-photo anim-el fade-in-up" onclick="openLightbox(this.src)" style="flex:1; height: 180px; min-width: 0;" alt="Momento 1">
+                    <img src="assets/4.jpg" onerror="ph(this,'Foto 4')" class="clickable-photo anim-el fade-in-up" onclick="openLightbox(this.src)" style="flex:1; height: 180px; min-width: 0;" alt="Momento 2">
+                </div>
+
+                <!-- RECEPCIÓN (nombre, hora y mapa salen de CONFIG.recepcion) -->
+                <div class="venue-card anim-el fade-in-up" style="transition-delay: 0.2s; margin-top: 25px;">
+                    <i class="fa-solid fa-champagne-glasses venue-icon"></i>
+                    <p class="venue-type">CELEBRACIÓN</p>
+                    <h3 class="venue-name" data-cfg="recepcion.nombre"></h3>
+                    <div class="venue-img-wrapper">
+                        <img src="assets/salon.jpg" onerror="ph(this,'Salón')" alt="Salón de eventos" class="venue-img">
+                    </div>
+                    <p class="venue-time" data-cfg="recepcion.hora"></p>
+                    <div class="map-iframe-container"><iframe id="mapRecepcion" loading="lazy" allowfullscreen title="Mapa de la recepción"></iframe></div>
+                    <a id="linkRecepcion" href="#" target="_blank" rel="noopener" class="btn" style="width: 100%;"><i class="fa-solid fa-location-dot"></i> UBICACIÓN EXACTA</a>
+                </div>
+
+                <h2 class="anim-el fade-in-up" style="font-size: 2rem; margin-top: 30px;">ITINERARIO</h2>
+                <div class="divider anim-el fade-in-up"><i class="fa-regular fa-clock" style="font-size: 0.9rem;"></i></div>
+
+                <!-- ✏️ EDITAR: horarios del itinerario -->
+                <div class="timeline-section">
+                    <div class="timeline-item anim-el fade-in-left" style="transition-delay: 0.1s;">
+                        <div class="timeline-icon"><i class="fa-solid fa-church"></i></div>
+                        <div><div class="timeline-time">17:00 HRS</div><div class="timeline-event">Ceremonia Religiosa</div></div>
+                    </div>
+                    <div class="timeline-item anim-el fade-in-left" style="transition-delay: 0.2s;">
+                        <div class="timeline-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+                        <div><div class="timeline-time">20:00 HRS</div><div class="timeline-event">Recepción y Cóctel</div></div>
+                    </div>
+                    <!-- ⚠️ Horarios de banquete y baile tentativos: confirmar con los novios -->
+                    <div class="timeline-item anim-el fade-in-left" style="transition-delay: 0.3s;">
+                        <div class="timeline-icon"><i class="fa-solid fa-utensils"></i></div>
+                        <div><div class="timeline-time">21:00 HRS</div><div class="timeline-event">Banquete</div></div>
+                    </div>
+                    <div class="timeline-item anim-el fade-in-left" style="transition-delay: 0.4s;">
+                        <div class="timeline-icon"><i class="fa-solid fa-music"></i></div>
+                        <div><div class="timeline-time">22:30 HRS</div><div class="timeline-event">Música y Celebración</div></div>
+                    </div>
+                </div>
+
+                <img src="assets/5.jpg" onerror="ph(this,'Foto 5')" class="clickable-photo anim-el fade-in-up" onclick="openLightbox(this.src)" alt="Momento 3">
+
+                <h2 class="anim-el fade-in-up" style="font-size: 2rem; margin-top: 30px;">HOSPEDAJE</h2>
+                <div class="divider anim-el fade-in-up"><i class="fa-solid fa-bed" style="font-size: 0.9rem;"></i></div>
+                <p class="anim-el fade-in-up" style="font-size: 0.9rem; margin-bottom: 25px;">Para tu comodidad, sugerimos las siguientes opciones:</p>
+
+                <!-- ✏️ EDITAR: hoteles (nombre, zona y link) -->
+                <div class="hotel-card anim-el fade-in-up" style="transition-delay: 0.1s;">
+                    <div class="hotel-img-wrapper"><img src="assets/hotel1.jpg" onerror="ph(this,'Hotel 1')" alt="Hotel 1" class="hotel-img"></div>
+                    <div class="hotel-content">
+                        <h4>Hotel Brisa Dorada<small>Frente al mar</small></h4>
+                        <a href="assets/hotel1.jpg" target="_blank" rel="noopener" class="btn hotel-btn">VISITAR SITIO WEB</a>
+                    </div>
+                </div>
+                <div class="hotel-card anim-el fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="hotel-img-wrapper"><img src="assets/hotel2.jpg" onerror="ph(this,'Hotel 2')" alt="Hotel 2" class="hotel-img"></div>
+                    <div class="hotel-content">
+                        <h4>Hotel Palmar del Pacífico<small>Zona hotelera</small></h4>
+                        <a href="assets/hotel2.jpg" target="_blank" rel="noopener" class="btn hotel-btn">VISITAR SITIO WEB</a>
+                    </div>
+                </div>
+                <div class="hotel-card anim-el fade-in-up" style="transition-delay: 0.3s;">
+                    <div class="hotel-img-wrapper"><img src="assets/hotel3.jpg" onerror="ph(this,'Hotel 3')" alt="Hotel 3" class="hotel-img"></div>
+                    <div class="hotel-content">
+                        <h4>Suites Arena Blanca<small>A 2 minutos del club</small></h4>
+                        <a href="assets/hotel3.jpg" target="_blank" rel="noopener" class="btn hotel-btn">VISITAR SITIO WEB</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= COLUMNA 3: HISTORIA, VESTIMENTA, REGALOS Y RSVP ================= -->
+            <div class="column">
+                <h2 class="anim-el fade-in-up" style="font-size: 2.2rem; margin-bottom: 5px;">NUESTRA HISTORIA</h2>
+                <div class="divider anim-el fade-in-up"><i class="fa-solid fa-camera" style="font-size: 0.9rem;"></i></div>
+                <p class="anim-el fade-in-up" style="font-size: 0.95rem; font-style: italic; margin-bottom: 15px;">Coleccionando momentos inolvidables...</p>
+
+                <div class="gallery-grid anim-el fade-in-up">
+                    <img src="assets/6.jpg" onerror="ph(this,'Foto 6')" class="clickable-photo" style="height:180px;" onclick="openLightbox(this.src)" alt="Historia">
+                    <img src="assets/7.jpg" onerror="ph(this,'Foto 7')" class="clickable-photo" style="height:180px;" onclick="openLightbox(this.src)" alt="Historia">
+                    <img src="assets/8.jpg" onerror="ph(this,'Foto 8')" class="clickable-photo" style="grid-column: span 2; height: 280px;" onclick="openLightbox(this.src)" alt="Historia">
+                    <img src="assets/9.jpg" onerror="ph(this,'Foto 9')" class="clickable-photo" style="height:180px;" onclick="openLightbox(this.src)" alt="Historia">
+                    <img src="assets/10.jpg" onerror="ph(this,'Foto 10')" class="clickable-photo" style="height:180px;" onclick="openLightbox(this.src)" alt="Historia">
+                    <img src="assets/11.jpg" onerror="ph(this,'Foto 11')" class="clickable-photo" style="grid-column: span 2; height: 280px;" onclick="openLightbox(this.src)" alt="Historia">
+                </div>
+
+                <!-- ✏️ EDITAR: código de vestimenta -->
+                <div class="satin-black anim-el scale-in" style="margin-top: 30px;">
+                    <p class="dress-code-title">CÓDIGO DE VESTIMENTA</p>
+                    <h2 class="dress-code-main">Formal<br>de playa</h2>
+                    <p style="font-family: var(--font-sans); letter-spacing: 3px; font-size: 0.85rem; margin-bottom: 20px; color: var(--champagne);">FORMAL / PLAYA</p>
+                    <p style="font-size: 0.95rem; font-style: italic; opacity: 0.9; line-height: 1.6;">Telas ligeras y colores claros o vino. Ellos de guayabera o traje de lino; ellas de vestido largo y sandalia cómoda para la arena.</p>
+
+                    <div class="inspo-grid">
+                        <img src="assets/dress1.jpg" onerror="ph(this,'Inspo')" class="inspo-img anim-el fade-in-up" style="transition-delay: 0.1s;" alt="Inspiración">
+                        <img src="assets/dress2.jpg" onerror="ph(this,'Inspo')" class="inspo-img anim-el fade-in-up" style="transition-delay: 0.2s;" alt="Inspiración">
+                        <img src="assets/dress3.jpg" onerror="ph(this,'Inspo')" class="inspo-img anim-el fade-in-up" style="transition-delay: 0.3s;" alt="Inspiración">
+                        <img src="assets/dress4.jpg" onerror="ph(this,'Inspo')" class="inspo-img anim-el fade-in-up" style="transition-delay: 0.4s;" alt="Inspiración">
+                        <img src="assets/dress5.jpg" onerror="ph(this,'Inspo')" class="inspo-img anim-el fade-in-up" style="transition-delay: 0.5s;" alt="Inspiración">
+                        <img src="assets/dress6.jpg" onerror="ph(this,'Inspo')" class="inspo-img anim-el fade-in-up" style="transition-delay: 0.6s;" alt="Inspiración">
+                    </div>
+                </div>
+
+                <!-- ✏️ EDITAR o BORRAR: solo adultos -->
+                <div class="no-kids-block anim-el fade-in-up">
+                    <p style="font-size: 1rem; font-style: italic; line-height: 1.6; margin:0; text-align: center;">
+                        <i class="fa-solid fa-children" style="color: var(--vino); font-size: 1.5rem; display: block; margin-bottom: 12px;"></i>
+                        Para que todos podamos disfrutar de una velada inolvidable, hemos decidido que nuestra boda sea un evento <b>exclusivamente para adultos</b>. Agradecemos profundamente su comprensión.
+                    </p>
+                </div>
+
+                <!-- ✏️ EDITAR: mesa de regalos -->
+                <h2 class="anim-el fade-in-up" style="font-size: 2rem; margin-top: 20px;">MESA DE REGALOS</h2>
+                <div class="divider anim-el fade-in-up"><i class="fa-solid fa-gift" style="font-size: 0.9rem;"></i></div>
+                <p class="anim-el fade-in-up" style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px;">El mejor regalo es su presencia. Si desean tener un detalle adicional con nosotros, tendremos lluvia de sobres el día del evento.</p>
+
+                <div class="anim-el fade-in-up" style="width: 100%; transition-delay: 0.1s;">
+                    <div class="btn" style="width: 100%; border: 1px solid var(--vino); background: transparent; color: var(--vino); cursor: default; padding: 18px; margin-top: 0;">
+                        <i class="fa-regular fa-envelope" style="font-size: 1.2rem;"></i> Lluvia de Sobres
+                    </div>
+                </div>
+
+                <!-- GALERÍA EN VIVO (el QR se genera con CONFIG.galeriaUrl) -->
+                <h2 class="anim-el fade-in-up" style="font-size: 2rem; margin-top: 50px;">GALERÍA EN VIVO</h2>
+                <div class="divider anim-el fade-in-up"><i class="fa-solid fa-camera-retro" style="font-size: 0.9rem;"></i></div>
+                <p class="anim-el fade-in-up" style="font-size: 0.95rem; line-height: 1.6;">¡Queremos ver la boda a través de tus ojos! Escanea para compartir tus fotos y videos.</p>
+                <img id="qrGaleria" alt="QR de la galería" class="qr-code anim-el scale-in" style="transition-delay: 0.2s;" onerror="ph(this,'QR')">
+                <a id="linkGaleria" href="#" target="_blank" rel="noopener" class="btn anim-el fade-in-up" style="width: 100%;"><i class="fa-brands fa-google-drive"></i> SUBIR MIS FOTOS</a>
+
+                <!-- RSVP -->
+                <div class="editorial-form-box anim-el fade-in-up" style="margin-top: 50px;">
+                    <h2 class="rsvp-header">R.S.V.P.</h2>
+                    <p class="rsvp-subtitle">Confirmación de Asistencia</p>
+
+                    <div id="paseSection" style="display: none;">
+                        <p style="font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 2px; color: var(--vino); margin-bottom: 5px; text-transform: uppercase;">Pase Personal</p>
+                        <h2 id="guestNameDisplay" style="font-size: 1.8rem; margin: 5px 0; font-family: var(--font-title);">Invitado</h2>
+                        <p style="font-size: 1.1rem; font-family: var(--font-body); color: var(--text-color);">Lugares reservados: <span id="guestPassesDisplay" style="font-weight: bold; color: var(--vino); font-size: 1.4rem;"></span></p>
+                        <p style="font-family: var(--font-body); font-size: 0.85rem; line-height: 1.5; color: var(--text-color); margin-top: 15px; font-style: italic;">
+                            Queremos compartir este día tan especial con las personas que amamos. Por ello, los lugares han sido reservados especialmente para cada invitado.<br>
+                            <span style="font-size: 0.75rem; color: #666;">(Los boletos son únicos e intransferibles, agradecemos su comprensión)</span>
+                        </p>
+                    </div>
+
+                    <form id="rsvpForm" onsubmit="event.preventDefault(); sendRSVP();">
+                        <div id="genericRSVPInputs">
+                            <div class="form-group-ed">
+                                <label for="rsvpNombre">Nombre del Titular:</label>
+                                <input type="text" id="rsvpNombre" placeholder="Escribe tu nombre completo" autocomplete="name">
+                            </div>
+                            <div class="form-group-ed">
+                                <label for="rsvpAsistencia">Respuesta:</label>
+                                <select id="rsvpAsistencia">
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="¡Sí, asistiré con gusto!">¡Sí, asistiré con gusto!</option>
+                                    <option value="Lamentablemente no podré asistir">Lamento no poder acompañarlos</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="dynamicGuestList" style="width: 100%; text-align: left;"></div>
+
+                        <button type="submit" class="btn-whatsapp" style="margin-top: 25px;">
+                            <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> CONFIRMAR VÍA WHATSAPP
+                        </button>
+                        <p class="form-msg" id="rsvpMsg" aria-live="polite"></p>
+
+                        <p class="deadline-text" id="deadlineText"></p>
+                    </form>
+                </div>
+
+                <!-- BUENOS DESEOS -->
+                <div class="editorial-form-box anim-el fade-in-up" style="margin-top: 30px;">
+                    <p style="font-family: var(--font-script); font-size: 2.5rem; color: var(--vino); margin-bottom: 10px; text-align: center;">Buenos Deseos</p>
+                    <p style="font-size: 0.9rem; text-align: center; margin-bottom: 25px; color: var(--text-color);">Nos encantaría atesorar tus palabras. Déjanos un mensaje para recordar este día por siempre.</p>
+
+                    <form id="wishesForm" onsubmit="event.preventDefault(); sendWishes();">
+                        <div class="form-group-ed">
+                            <textarea id="wishesText" rows="3" placeholder="Con cariño para los novios..."></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%; font-size: 0.85rem; padding: 15px;">
+                            <i class="fa-solid fa-paper-plane"></i> ENVIAR MENSAJE
+                        </button>
+                        <p class="form-msg" id="wishesMsg" aria-live="polite"></p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           ✏️ CONFIGURACIÓN — TODO LO QUE CAMBIA DE UNA BODA A OTRA ESTÁ AQUÍ
+           ========================================================================== */
+        const CONFIG = {
+            novia: "ANA",
+            novio: "LUIS",
+            iniciales: "A&L",
+
+            // Fecha y hora de la ceremonia, con la zona horaria (-06:00 = Nuevo León / centro de México)
+            fecha: "2027-10-16T17:00:00-06:00",
+            duracionHoras: 9,                       // para el evento del calendario (5 pm a 2 am)
+
+            ceremonia: {
+                nombre: "Capilla de Nuestra Señora del Mar",
+                hora: "5:00 P.M.",
+                // Lo que escribirías en Google Maps para encontrar el lugar
+                buscarEnMaps: "Centro Histórico, Ciudad de México",
+                mapa: "assets/mapa-ceremonia.svg",       // solo en el ejemplo: mapa ilustrado
+                linkMaps: "",                        // opcional: link de "Compartir" de Google Maps (maps.app.goo.gl/...)
+                embedMaps: ""                        // opcional: el src="..." de "Insertar un mapa" de Google Maps
+            },
+            recepcion: {
+                nombre: "Club de Playa Arena Blanca",
+                hora: "8:00 P.M.",
+                buscarEnMaps: "Centro Histórico, Ciudad de México",
+                mapa: "assets/mapa-recepcion.svg",
+                linkMaps: "",
+                embedMaps: ""
+            },
+
+            whatsapp: "",  // vacío en el ejemplo: no envía confirmaciones                // 52 + número a 10 dígitos, sin espacios
+            fechaLimiteRSVP: "CONFIRMAR ANTES DEL 30 DE SEPTIEMBRE DE 2027",
+            galeriaUrl: "",  // carpeta compartida para subir fotos
+
+            // Pases personalizados: cada invitado recibe su link así →  https://tu-sitio.com/?id=1
+            invitados: {
+                "1": { inv: "Familia Ejemplo",       nombres: ["Juan Ejemplo", "María Ejemplo", "Juan Ejemplo Jr."] },
+                "2": { inv: "Ana Muestra",           nombres: ["Ana Muestra"] },
+                "3": { inv: "Luis Prueba y Acompañante", nombres: ["Luis Prueba", "Acompañante"] }
+                // El número de pases se calcula solo con la cantidad de nombres.
+            }
+        };
+
+        /* ==========================================================================
+           A PARTIR DE AQUÍ NO HACE FALTA EDITAR
+           ========================================================================== */
+        {
+            const MESES = ["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"];
+            const DIAS  = ["DOMINGO","LUNES","MARTES","MIÉRCOLES","JUEVES","VIERNES","SÁBADO"];
+            const $ = id => document.getElementById(id);
+
+            // ---------- Textos desde CONFIG ----------
+            const get = path => path.split('.').reduce((o, k) => (o ? o[k] : undefined), CONFIG);
+            document.querySelectorAll('[data-cfg]').forEach(el => {
+                const v = get(el.dataset.cfg);
+                if (v !== undefined) el.textContent = v;
+            });
+            document.title = `Boda de ${cap(CONFIG.novia)} y ${cap(CONFIG.novio)}`;
+            $('deadlineText').textContent = CONFIG.fechaLimiteRSVP;
+
+            function cap(s) { return s.charAt(0) + s.slice(1).toLowerCase(); }
+
+            // ---------- Fecha, día y calendario ----------
+            const [y, m, d] = CONFIG.fecha.slice(0, 10).split('-').map(Number);
+            const pad = n => String(n).padStart(2, '0');
+            $('saveDate').textContent = `${pad(d)} • ${pad(m)} • ${y}`;
+            $('saveDay').textContent = DIAS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+            $('calMonth').textContent = `${MESES[m - 1]} ${y}`;
+
+            const primerDia = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+            const diasMes = new Date(Date.UTC(y, m, 0)).getUTCDate();
+            let cal = '<div></div>'.repeat(primerDia);
+            for (let i = 1; i <= diasMes; i++) cal += `<div class="calendar-day${i === d ? ' highlight' : ''}">${i}</div>`;
+            $('calDays').innerHTML = cal;
+
+            // ---------- Mapas ----------
+            function setMapa(lugar, iframeId, linkId) {
+                const q = encodeURIComponent(lugar.buscarEnMaps);
+                // Si pegaste el código de "Insertar un mapa", se usa tal cual; si no, se arma un mapa satelital con la dirección
+                if (lugar.mapa) {
+                    // Ejemplo: mapa ilustrado en lugar de Google Maps
+                    const img = document.createElement('img'); img.src = lugar.mapa; img.alt = 'Mapa de ' + lugar.nombre;
+                    img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+                    $(iframeId).replaceWith(img); $(linkId).href = lugar.mapa; return;
+                }
+                $(iframeId).src = lugar.embedMaps || `https://www.google.com/maps?q=${q}&t=k&z=17&output=embed`;
+                $(linkId).href = lugar.linkMaps || `https://www.google.com/maps/search/?api=1&query=${q}`;
+            }
+            setMapa(CONFIG.ceremonia, 'mapCeremonia', 'linkCeremonia');
+            setMapa(CONFIG.recepcion, 'mapRecepcion', 'linkRecepcion');
+
+            // ---------- Galería QR ----------
+            if (CONFIG.galeriaUrl) {
+                $('qrGaleria').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(CONFIG.galeriaUrl)}`;
+                $('linkGaleria').href = CONFIG.galeriaUrl;
+            } else {
+                // Ejemplo: QR local y botón que solo explica
+                $('qrGaleria').src = 'assets/qr.png';
+                $('linkGaleria').removeAttribute('target');
+                $('linkGaleria').addEventListener('click', e => { e.preventDefault(); $('linkGaleria').textContent = 'Ejemplo: aquí tus invitados suben sus fotos'; });
+            }
+
+            // ---------- Animaciones al hacer scroll ----------
+            const animObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        animObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.anim-el').forEach(el => animObserver.observe(el));
+
+            // ---------- Pase personalizado (?id=) ----------
+            const params = new URLSearchParams(window.location.search);
+            const guest = CONFIG.invitados[params.get('id')];
+            let invitado = params.get('invitado');
+            let pases = params.get('pases') || params.get('p');
+            let nombres = [];
+
+            if (guest) {
+                invitado = guest.inv;
+                nombres = guest.nombres;
+                pases = guest.pases || nombres.length;
+            } else if (params.get('nombres')) {
+                nombres = params.get('nombres').split(',').map(s => s.trim()).filter(Boolean);
+            }
+
+            if (pases) {
+                $('paseSection').style.display = 'block';
+                $('guestNameDisplay').textContent = invitado || 'Pase Especial';
+                $('guestPassesDisplay').textContent = pases;
+            }
+
+            if (nombres.length > 0) {
+                const list = $('dynamicGuestList');
+                const titulo = document.createElement('label');
+                titulo.textContent = 'SELECCIONA QUIÉNES ASISTEN:';
+                titulo.style.cssText = 'font-family: var(--font-sans); font-size: 0.75rem; color: var(--main-dark); margin-bottom: 15px; display: block; letter-spacing: 2px; font-weight: 500;';
+                list.appendChild(titulo);
+
+                nombres.forEach((nombre, i) => {
+                    const row = document.createElement('div');
+                    row.className = 'guest-row';
+                    const span = document.createElement('span');
+                    span.className = 'rsvp-name-ext';
+                    span.textContent = nombre;   // textContent: nada del link se interpreta como HTML
+                    const radios = document.createElement('div');
+                    radios.className = 'radio-ed-container';
+                    radios.innerHTML = `
+                        <label class="radio-ed-label"><input type="radio" name="asistencia_${i}" value="Sí"> Sí</label>
+                        <label class="radio-ed-label"><input type="radio" name="asistencia_${i}" value="No"> No</label>`;
+                    row.append(span, radios);
+                    list.appendChild(row);
+                });
+                $('genericRSVPInputs').style.display = 'none';
+            }
+
+            // ---------- Cuenta regresiva ----------
+            const inicio = new Date(CONFIG.fecha).getTime();
+            const fin = inicio + CONFIG.duracionHoras * 3600 * 1000;
+            function tick() {
+                const now = Date.now();
+                const dist = inicio - now;
+                if (dist <= 0) {
+                    clearInterval(timer);
+                    const msg = now < fin + 24 * 3600 * 1000 ? '¡HOY ES EL GRAN DÍA!' : '¡Gracias por acompañarnos!';
+                    $('countdown-timer').innerHTML = `<span style="font-size: 1.8rem; text-align: center; width: 100%; color: var(--main-dark); font-family: var(--font-title);">${msg}</span>`;
+                    return;
+                }
+                $('dias').textContent = pad(Math.floor(dist / 86400000));
+                $('horas').textContent = pad(Math.floor((dist % 86400000) / 3600000));
+                $('minutos').textContent = pad(Math.floor((dist % 3600000) / 60000));
+                $('segundos').textContent = pad(Math.floor((dist % 60000) / 1000));
+            }
+            const timer = setInterval(tick, 1000);
+            tick();
+
+            // ---------- Abrir WhatsApp ----------
+            function abrirWhatsApp(mensaje, msgId) {
+                if (!CONFIG.whatsapp) { const p = $(msgId); if (p) p.textContent = "Esto es un ejemplo. En tu invitación, este botón manda la respuesta a tu WhatsApp."; return; }
+                const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+                const w = window.open(url, '_blank');
+                if (!w) {
+                    // Si el navegador bloquea la ventana, dejamos un enlace para tocarlo
+                    const p = $(msgId);
+                    p.textContent = '';
+                    const a = document.createElement('a');
+                    a.href = url; a.target = '_blank'; a.rel = 'noopener';
+                    a.textContent = 'Toca aquí para abrir WhatsApp';
+                    p.appendChild(a);
+                }
+            }
+
+            // ---------- RSVP ----------
+            window.sendRSVP = function () {
+                const msg = $('rsvpMsg');
+                msg.textContent = '';
+                const filas = $('dynamicGuestList').querySelectorAll('.rsvp-name-ext');
+                let mensaje = '';
+
+                if (filas.length > 0) {
+                    const si = [], no = [];
+                    let completos = true;
+                    filas.forEach((el, i) => {
+                        const opc = document.querySelector(`input[name="asistencia_${i}"]:checked`);
+                        if (!opc) completos = false;
+                        else (opc.value === 'Sí' ? si : no).push(el.textContent);
+                    });
+                    if (!completos) { msg.textContent = 'Por favor, indica si asiste o no cada persona de la lista.'; return; }
+
+                    const titular = $('guestNameDisplay').textContent;
+                    mensaje = `¡Hola! Somos *${titular}* y esta es nuestra confirmación para la boda de ${cap(CONFIG.novia)} y ${cap(CONFIG.novio)}:\n\n`;
+                    if (si.length) mensaje += `✅ *Asistirán con gusto:*\n- ${si.join('\n- ')}\n\n`;
+                    if (no.length) mensaje += `❌ *Lamentablemente no podrán asistir:*\n- ${no.join('\n- ')}\n\n`;
+                } else {
+                    const nombre = $('rsvpNombre').value.trim();
+                    const asistencia = $('rsvpAsistencia').value;
+                    if (!nombre || !asistencia) { msg.textContent = 'Por favor, completa tu nombre y tu respuesta.'; return; }
+                    mensaje = `Hola, soy *${nombre}*.\n\nQuiero confirmar mi respuesta a la boda de ${cap(CONFIG.novia)} y ${cap(CONFIG.novio)}: *${asistencia}*\n\n`;
+                }
+                abrirWhatsApp(mensaje, 'rsvpMsg');
+            };
+
+            // ---------- Buenos deseos ----------
+            window.sendWishes = function () {
+                const msg = $('wishesMsg');
+                msg.textContent = '';
+                const texto = $('wishesText').value.trim();
+                if (!texto) { msg.textContent = 'Por favor, escribe un mensaje primero.'; return; }
+                abrirWhatsApp(`¡Hola ${cap(CONFIG.novia)} y ${cap(CONFIG.novio)}! Les dejo este mensaje para su libro de firmas:\n\n"${texto}"`, 'wishesMsg');
+            };
+
+            // ---------- Archivo de calendario (.ics) ----------
+            window.downloadICS = function () {
+                const fmt = t => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+                const esc = s => String(s).replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n');
+                const novios = `${cap(CONFIG.novia)} y ${cap(CONFIG.novio)}`;
+                const lineas = [
+                    'BEGIN:VCALENDAR',
+                    'VERSION:2.0',
+                    `PRODID:-//Boda ${esc(novios)}//ES`,
+                    'CALSCALE:GREGORIAN',
+                    'METHOD:PUBLISH',
+                    'BEGIN:VEVENT',
+                    `UID:boda-${inicio}@invitacion`,
+                    `DTSTAMP:${fmt(Date.now())}`,
+                    `DTSTART:${fmt(inicio)}`,
+                    `DTEND:${fmt(fin)}`,
+                    `SUMMARY:${esc('Boda de ' + novios)}`,
+                    `LOCATION:${esc(CONFIG.ceremonia.nombre)}`,
+                    `DESCRIPTION:${esc(`Ceremonia: ${CONFIG.ceremonia.nombre} (${CONFIG.ceremonia.hora}).\nRecepción: ${CONFIG.recepcion.nombre} (${CONFIG.recepcion.hora}).`)}`,
+                    'END:VEVENT',
+                    'END:VCALENDAR'
+                ];
+                const blob = new Blob([lineas.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Boda_${cap(CONFIG.novia)}_y_${cap(CONFIG.novio)}.ics`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            };
+        }
+
+        /* ---------- Sobre, música y lightbox ---------- */
+        const audio = document.getElementById('bg-audio');
+        const audioIcon = document.getElementById('audio-icon');
+        const audioBtn = document.getElementById('audio-btn');
+        let envelopeOpened = false;
+
+        function setAudioIcon(playing) {
+            audioIcon.classList.toggle('fa-pause', playing);
+            audioIcon.classList.toggle('fa-music', !playing);
+        }
+
+        function openInvitation() {
+            if (envelopeOpened) return;
+            envelopeOpened = true;
+
+            const envelopeScreen = document.getElementById('envelope-screen');
+            const content = document.getElementById('invitation-content');
+            document.querySelector('.envelope-wrapper').classList.add('open');
+
+            audio.play().then(() => setAudioIcon(true)).catch(() => setAudioIcon(false));
+
+            setTimeout(() => {
+                envelopeScreen.style.opacity = '0';
+                content.style.visibility = 'visible';
+                content.style.opacity = '1';
+                audioBtn.style.display = 'flex';
+                setTimeout(() => { envelopeScreen.style.display = 'none'; }, 1000);
+            }, 900);
+        }
+
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play().then(() => setAudioIcon(true)).catch(() => setAudioIcon(false));
+            } else {
+                audio.pause();
+                setAudioIcon(false);
+            }
+        }
+
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('active');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+    </script>
+</body>
+</html>

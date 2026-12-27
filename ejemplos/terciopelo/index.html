@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boda de Ana y Luis</title>
+    <meta name="claude:search" content="Invitación de boda web con sobre animado que se abre al tocarlo, música de fondo, cuenta regresiva, calendario, ubicaciones con mapa, itinerario, hospedaje, código de vestimenta y confirmación de asistencia por WhatsApp. Estilo editorial elegante en negro, crema y dorado, en tres columnas. Abre con un sobre de terciopelo vino con rosas en relieve, sello de cera y destellos de luz. Plantilla de invitación digital con pases personalizados por invitado.">
+
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Iconos FontAwesome (versión gratuita) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        // Si una foto todavía no existe en /assets, se muestra un recuadro "Foto" en su lugar.
+        function ph(img, label) {
+            img.onerror = null;
+            const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='800'><rect width='100%' height='100%' fill='#E9E4D8'/><text x='50%' y='50%' font-family='Georgia,serif' font-size='34' fill='#7A1F33' text-anchor='middle' dominant-baseline='middle'>${label || 'Foto'}</text></svg>`;
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+    </script>
+
+    <style>
+        /* ==========================================================================
+           VARIABLES Y ESTILOS BASE - ESTILO EDITORIAL
+           ========================================================================== */
+        :root {
+            --bg-color: #F8F6F0;
+            --col-color: #F6F4EE;
+            --white: #FFFFFF;
+            --main-dark: #1A1A1A;
+            --text-color: #333333;
+            --vino: #7A1F33;
+            --champagne: #E6C9A8;
+
+            --font-title: 'Playfair Display', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-body: 'Lora', serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .anim-el { opacity: 1 !important; transform: none !important; }
+        }
+
+        /* ==========================================================================
+           ANIMACIONES ESCALONADAS
+           ========================================================================== */
+        .anim-el { opacity: 0; will-change: opacity, transform; }
+
+        .fade-in-up {
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+        .scale-in {
+            transform: scale(0.9);
+            transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1), transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .scale-in.visible { opacity: 1; transform: scale(1); }
+
+        .fade-in-left {
+            transform: translateX(-40px);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fade-in-left.visible { opacity: 1; transform: translateX(0); }
+
+        @keyframes pulseText { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+        /* ==========================================================================
+           PANTALLA DEL SOBRE (IMÁGENES: assets/sobre.jpg y assets/sello.png)
+           ========================================================================== */
+        #envelope-screen {
+            position: fixed; inset: 0; z-index: 9999; overflow: hidden; cursor: pointer;
+            background: #14040A;
+            transition: background-color 0.9s ease 0.6s, visibility 0s linear 2.3s;
+        }
+        #envelope-screen.opening { background-color: transparent; visibility: hidden; pointer-events: none; }
+
+        /* Terciopelo difuminado que rellena la pantalla alrededor del sobre (así nunca se recorta) */
+        #env-backdrop {
+            position: absolute; inset: -60px;
+            background: url('assets/sobre.jpg') center / cover no-repeat;
+            filter: blur(26px) brightness(.62) saturate(1.1);
+            transition: opacity 0.8s ease 0.5s;
+        }
+        #envelope-screen.opening #env-backdrop { opacity: 0; }
+
+        #env-stage {
+            position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+            perspective: 2000px; overflow: hidden;
+        }
+        /* Orillas suaves cuando el sobre no llega al borde de la pantalla */
+        #env-stage.fx { -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
+        #env-stage.fy { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent); }
+        #envelope-screen.opening #env-stage { -webkit-mask-image: none; mask-image: none; }
+        .env-inside { position: absolute; inset: 0; background: #2A0911; transition: opacity 0.8s ease 0.6s; }
+        #envelope-screen.opening .env-inside { opacity: 0; }
+
+        .flap {
+            position: absolute; inset: 0;
+            background: url('assets/sobre.jpg') center / cover no-repeat;
+            transition: transform 1.3s cubic-bezier(0.65, 0, 0.35, 1), filter 1.3s ease, opacity 0.5s ease 1.5s;
+        }
+        #envelope-screen.opening .flap { opacity: 0; }
+        .flap-bottom { z-index: 1; }
+        .flap-left, .flap-right { z-index: 2; }
+        .flap-top { z-index: 3; transform-origin: top center; }
+        #envelope-screen.opening .flap-top    { transform: rotateX(180deg); filter: brightness(.6); }
+        #envelope-screen.opening .flap-left   { transform: translateX(-105%); transition-delay: 0.6s; }
+        #envelope-screen.opening .flap-right  { transform: translateX(105%);  transition-delay: 0.6s; }
+        #envelope-screen.opening .flap-bottom { transform: translateY(105%);  transition-delay: 0.6s; }
+
+        /* Sello de cera con monograma */
+        .seal {
+            position: absolute; z-index: 6; width: calc(var(--sw) * 0.36);
+            left: calc(var(--cx) - var(--sw) * 0.18); top: calc(var(--cy) - var(--sw) * 0.1932);
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            animation: sealBreath 3.2s ease-in-out infinite;
+        }
+        .seal img { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 12px rgba(0,0,0,.55)) drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+        .seal .mono {
+            position: absolute; left: 50%; top: 49.4%; transform: translate(-50%, -50%);
+            font-family: var(--font-script); white-space: nowrap; line-height: 1;
+            font-size: calc(var(--sw) * 0.36 * 0.26); color: #D3BC97;
+            text-shadow: -1px -1px 1px rgba(255,252,244,.9), 1px 1.5px 1.5px rgba(105,76,42,.55), 0 0 6px rgba(255,248,235,.25);
+        }
+        #envelope-screen.opening .seal { animation: none; transform: scale(1.3); opacity: 0; }
+        @keyframes sealBreath { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+
+        .envelope-text {
+            position: absolute; left: 0; right: 0; bottom: 7%; z-index: 7; text-align: center;
+            color: #EAD7B5; font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 4px;
+            text-transform: uppercase; text-shadow: 0 1px 6px rgba(0,0,0,.6);
+            animation: pulseText 2.5s infinite; transition: opacity 0.3s;
+        }
+        #envelope-screen.opening .envelope-text { opacity: 0; animation: none; }
+
+        /* ---------- Luz ---------- */
+        .light { position: absolute; inset: 0; z-index: 4; pointer-events: none; transition: opacity 0.4s ease; }
+        #envelope-screen.opening .light { opacity: 0; }
+        .light svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .light path { fill: none; stroke-linecap: round; }
+        .seam-glow { filter: blur(6px); mix-blend-mode: screen; animation: seamPulse 3.2s ease-in-out infinite; }
+        .seam-glow path { stroke: #FFDDA8; stroke-width: 8; }
+        .seam-line { mix-blend-mode: screen; }
+        .seam-line path { stroke: #FFF1D6; stroke-width: 1.2; opacity: .55; }
+        .seam-run { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px #FFD9A0); }
+        .seam-run path { stroke: #FFFFFF; stroke-width: 2.2; stroke-dasharray: 12 88; animation: runLight 3.2s ease-in-out infinite; }
+        .seam-run path:nth-child(2), .seam-run path:nth-child(4) { animation-delay: .25s; }
+        @keyframes seamPulse { 0%,100% { opacity: .35; } 50% { opacity: .95; } }
+        @keyframes runLight { 0% { stroke-dashoffset: 12; opacity: 0; } 10% { opacity: 1; } 75% { opacity: 1; } 100% { stroke-dashoffset: -88; opacity: 0; } }
+
+        .seal-glow {
+            position: absolute; left: var(--cx); top: var(--cy); width: calc(var(--sw) * 0.95); aspect-ratio: 1;
+            transform: translate(-50%, -50%); border-radius: 50%; z-index: 4; pointer-events: none; mix-blend-mode: screen;
+            background: radial-gradient(circle, rgba(255,232,200,.38) 0%, rgba(255,210,160,.14) 30%, rgba(255,200,150,0) 62%);
+            animation: seamPulse 3.2s ease-in-out infinite; transition: opacity .4s;
+        }
+        #envelope-screen.opening .seal-glow { opacity: 0; animation: none; }
+
+        .sheen {
+            position: absolute; inset: 0; z-index: 4; pointer-events: none; mix-blend-mode: soft-light;
+            background: linear-gradient(115deg, transparent 36%, rgba(255,235,210,.35) 47%, rgba(255,250,240,.55) 50%, rgba(255,235,210,.35) 53%, transparent 64%);
+            background-size: 300% 100%; animation: sheen 7s ease-in-out infinite; transition: opacity .4s;
+        }
+        @keyframes sheen { 0% { background-position: 130% 0; } 45%,100% { background-position: -30% 0; } }
+        #envelope-screen.opening .sheen { opacity: 0; }
+
+        .burst {
+            position: absolute; left: var(--cx); top: var(--cy); width: calc(var(--sw) * 1.1); aspect-ratio: 1; border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0); z-index: 8; pointer-events: none; opacity: 0;
+            background: radial-gradient(circle, #FFFFFF 0%, rgba(255,240,215,.85) 25%, rgba(255,225,180,.35) 50%, rgba(255,220,170,0) 70%);
+        }
+        #envelope-screen.opening .burst { animation: burst 1.3s ease-out forwards; }
+        @keyframes burst { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.1); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%,-50%) scale(3); } }
+
+        /* ==========================================================================
+           PORTADA ANIMADA (assets/fondo.jpg, paloma.webp, rosas.webp)
+           ========================================================================== */
+        #hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; visibility: hidden; background: #D8E0EA; }
+        #hero.play { visibility: visible; }
+        .hero-bg {
+            position: absolute; inset: 0; background: url('assets/fondo.jpg') center 38% / cover no-repeat;
+            transform: scale(1.14); transition: transform 16s cubic-bezier(.2,.6,.2,1);
+        }
+        #hero.play .hero-bg { transform: scale(1); }
+        .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,35,60,.38) 0%, rgba(25,35,60,.08) 38%, rgba(0,0,0,0) 100%); }
+
+        .hero-text { position: absolute; left: 0; right: 0; top: 8%; z-index: 4; text-align: center; color: #fff; padding: 0 16px; filter: drop-shadow(0 3px 12px rgba(10,20,40,.45)); }
+        .hero-kicker { font-family: var(--font-script); font-size: clamp(2rem, 8vw, 2.8rem); line-height: 1; }
+        .hero-date { font-family: var(--font-sans); font-weight: 500; letter-spacing: 5px; font-size: clamp(.9rem, 3.6vw, 1.05rem); margin-top: 8px; }
+        .hero-names { font-family: var(--font-script); font-size: clamp(4rem, 19vw, 7rem); line-height: .92; margin-top: 5vh; }
+        .hero-names span { display: block; }
+        .hero-names .amp { font-size: .5em; margin: .08em 0 .02em; }
+        /* Nombres en blanco sólido con resplandor que pulsa (sin recortes en ningún navegador) */
+        .hero-names .n { color: #FFFFFF; padding: 0 .3em; animation: nameGlow 4s ease-in-out infinite; }
+        @keyframes nameGlow {
+            0%,100% { text-shadow: 0 0 10px rgba(255,236,205,.25), 0 2px 14px rgba(10,20,40,.35); }
+            50%     { text-shadow: 0 0 22px rgba(255,236,205,.85), 0 0 4px rgba(255,248,235,.9), 0 2px 14px rgba(10,20,40,.35); }
+        }
+        .reveal { opacity: 0; transform: translateY(22px); filter: blur(8px); transition: opacity 1.6s ease, transform 1.6s ease, filter 1.6s ease; }
+        #hero.play .reveal { opacity: 1; transform: none; filter: none; }
+
+        /* Palomas: planean y se alejan hacia el cielo (más realista que aletear con una sola foto) */
+        .dove { position: absolute; z-index: 3; left: 0; top: 0; width: var(--w); opacity: 0; pointer-events: none; will-change: transform, opacity; }
+        .dove .wrap { transform: scaleX(var(--flip, 1)); }
+        .dove .sprite { position: relative; width: 100%; aspect-ratio: 300 / 373; overflow: hidden; transform-origin: 55% 60%; animation: glide 2.6s ease-in-out infinite; filter: drop-shadow(0 10px 14px rgba(40,50,70,.22)); }
+        /* Tira de 12 cuadros del aleteo (assets/paloma-vuelo.webp) */
+        .dove .sprite img { position: absolute; top: 0; left: 0; height: 100%; width: 1200%; max-width: none; animation: flapStrip var(--f, .55s) steps(12) infinite; }
+        @keyframes flapStrip { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+        #hero.play .dove { animation: var(--path) var(--d) linear var(--delay) infinite; }
+        /* pequeños ajustes del cuerpo y las alas en el aire */
+        @keyframes glide { 0%,100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(2.5deg) translateY(-4px); } }
+        /* Sale de abajo a la izquierda, cerca de la cámara, y se aleja arriba a la derecha */
+        /* La foto de la paloma viene con el cuerpo inclinado ~43° hacia arriba; la rotación la endereza
+           para que apunte hacia donde vuela */
+        @keyframes pathA {
+            0%   { transform: translate(-20vw, 46vh) scale(.62) rotate(14deg); opacity: 0; }
+            10%  { opacity: .92; }
+            50%  { transform: translate(35vw, 24vh) scale(.42) rotate(20deg); }
+            85%  { opacity: .9; }
+            100% { transform: translate(90vw, 4vh) scale(.2) rotate(24deg); opacity: 0; }
+        }
+        /* Sale de la derecha y se aleja arriba a la izquierda (paloma volteada) */
+        @keyframes pathB {
+            0%   { transform: translate(100vw, 40vh) scale(.55) rotate(-14deg); opacity: 0; }
+            10%  { opacity: .9; }
+            50%  { transform: translate(55vw, 22vh) scale(.36) rotate(-20deg); }
+            85%  { opacity: .88; }
+            100% { transform: translate(10vw, 6vh) scale(.18) rotate(-24deg); opacity: 0; }
+        }
+        /* A lo lejos, cruzando casi horizontal de lado a lado */
+        @keyframes pathC {
+            0%   { transform: translate(-15vw, 20vh) scale(.26) rotate(32deg); opacity: 0; }
+            10%  { opacity: .8; }
+            30%  { transform: translate(25vw, 17vh) scale(.26) rotate(29deg); }
+            60%  { transform: translate(65vw, 19vh) scale(.24) rotate(34deg); }
+            90%  { opacity: .8; }
+            100% { transform: translate(110vw, 15vh) scale(.22) rotate(31deg); opacity: 0; }
+        }
+
+        /* Rosas */
+        .hero-roses {
+            position: absolute; left: -6%; right: -6%; bottom: -3%; z-index: 5; height: clamp(170px, 30vh, 320px);
+            background: url('assets/rosas.webp') center bottom / auto 100% repeat-x;
+            transform: translateY(70%); transition: transform 2s cubic-bezier(.2,.8,.2,1) .4s;
+            filter: drop-shadow(0 -6px 14px rgba(0,0,0,.25));
+        }
+        #hero.play .hero-roses { transform: translateY(0); animation: sway 7s ease-in-out 2.4s infinite; }
+        @keyframes sway { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(.4deg); } }
+
+        /* Pétalos */
+        .petal {
+            position: absolute; top: -6%; left: var(--x); z-index: 4; width: var(--w); height: calc(var(--w) * .72);
+            border-radius: 70% 0 70% 0; opacity: 0; pointer-events: none;
+            background: radial-gradient(circle at 30% 30%, var(--c1), var(--c2));
+        }
+        #hero.play .petal { animation: fall var(--d) linear var(--delay) infinite; }
+        @keyframes fall {
+            0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            8%   { opacity: .95; }
+            100% { transform: translate(var(--dx), 112vh) rotate(var(--r)); opacity: .9; }
+        }
+
+        .hero-scroll {
+            position: absolute; left: 0; right: 0; bottom: calc(clamp(170px, 30vh, 320px) * 0.8 + 8px); z-index: 6; text-align: center; color: #fff;
+            font-family: var(--font-sans); font-size: .7rem; letter-spacing: 4px; text-shadow: 0 1px 6px rgba(0,0,0,.6);
+        }
+        .hero-scroll i { display: block; font-size: 1.1rem; margin-top: 4px; animation: bounce 1.8s ease-in-out infinite; }
+        @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+        /* ==========================================================================
+           CARTA A LOS INVITADOS + CUENTA REGRESIVA (después de la portada)
+           ========================================================================== */
+        #hero { overflow: visible; z-index: 2; }
+        .hero-clip { position: absolute; inset: 0; overflow: hidden; }
+        /* Rosas nítidas; el terciopelo sube con un borde ondulado (como tela) y las tapa por abajo */
+        #hero .hero-roses { bottom: calc(clamp(170px, 30vh, 320px) * -0.12); }
+        .carta {
+            --wave: clamp(40px, 6vw, 70px);
+            margin-top: calc(var(--wave) * -1); z-index: 3;
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%2060%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2C24%20C140%2C6%20290%2C8%20410%2C26%20C530%2C44%20660%2C46%20790%2C28%20C910%2C11%201060%2C8%201200%2C26%20L1200%2C60%20L0%2C60%20Z%27%20fill%3D%27%23fff%27/%3E%3C/svg%3E"), linear-gradient(#000, #000);
+                    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%2060%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2C24%20C140%2C6%20290%2C8%20410%2C26%20C530%2C44%20660%2C46%20790%2C28%20C910%2C11%201060%2C8%201200%2C26%20L1200%2C60%20L0%2C60%20Z%27%20fill%3D%27%23fff%27/%3E%3C/svg%3E"), linear-gradient(#000, #000);
+            -webkit-mask-size: 100% var(--wave), 100% calc(100% - var(--wave) + 2px);
+                    mask-size: 100% var(--wave), 100% calc(100% - var(--wave) + 2px);
+            -webkit-mask-position: top, bottom; mask-position: top, bottom;
+            -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+        }
+        .carta-edge { position: absolute; left: 0; top: 0; width: 100%; height: var(--wave); pointer-events: none; overflow: visible; }
+        .carta-edge path { fill: none; stroke: #EBCF92; stroke-width: 2; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px rgba(246,226,180,.7)); }
+        .roses-shadow { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(40px, 6vw, 70px); z-index: 6; pointer-events: none; filter: blur(7px); transform: translateY(-6px); }
+        #hero.play .hero-roses { transform: translateY(0); }
+
+        .carta {
+            position: relative; z-index: 3; visibility: hidden; text-align: center; color: #FFF6EC;
+            background: radial-gradient(90% 55% at 50% 38%, rgba(170,40,62,.28), rgba(0,0,0,0) 70%), url('assets/terciopelo.jpg') center / cover;
+            padding: calc(clamp(60px, 9vh, 100px) + clamp(40px, 6vw, 70px)) 24px clamp(90px, 16vw, 180px);
+        }
+        #carta h2 {
+            font-family: var(--font-script); font-size: clamp(2.3rem, 9vw, 3.2rem); color: #FFF6EC;
+            background: none; -webkit-text-fill-color: #FFF6EC; animation: none; margin-bottom: 26px; line-height: 1.15;
+        }
+        .carta p { font-family: var(--font-title); font-size: clamp(1.05rem, 4.4vw, 1.3rem); line-height: 1.6; max-width: 30ch; margin: 0 auto 22px; }
+        /* Papel rasgado: va encima del terciopelo y se funde con el papel crema de abajo */
+        .torn {
+            --th: clamp(70px, 17.7vw, 170px);
+            position: absolute; left: 0; right: 0; top: calc(var(--th) * -0.62); height: var(--th); z-index: 2;
+            background: url('assets/papel-rasgado.webp') center top / cover no-repeat; pointer-events: none;
+            -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+        }
+        /* Papel rasgado también abajo, volteado, para entrar a las columnas */
+        .torn-bottom {
+            --th: clamp(70px, 17.7vw, 170px);
+            position: absolute; left: 0; right: 0; bottom: calc(var(--th) * -0.62); height: var(--th); z-index: 2; pointer-events: none;
+            background: url('assets/papel-rasgado.webp') center top / cover no-repeat; transform: scaleY(-1);
+            -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+            filter: drop-shadow(0 -3px 3px rgba(0,0,0,.12));
+        }
+        #invitation-content { padding-top: 20px !important; background: #EFE9DE url('assets/papel.jpg') center top / 100% auto repeat-y; }
+        .torn-shadow { position: absolute; left: 0; right: 0; top: calc(clamp(70px, 17.7vw, 170px) * -0.66); height: 30px; z-index: 1; pointer-events: none;
+            background: radial-gradient(60% 100% at 50% 100%, rgba(0,0,0,.35), transparent 70%); filter: blur(6px); }
+        .adorno { display: block; width: min(80%, 430px); height: auto; margin: -8px auto 26px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+
+        .cuenta {
+            position: relative; z-index: 4; visibility: hidden; text-align: center; background: #EFE9DE url('assets/papel.jpg') center / cover;
+            padding: 30px 16px 64px;
+        }
+        #cuenta h2 {
+            font-family: var(--font-script); font-size: clamp(2.2rem, 9vw, 3.1rem); color: #7A1F33;
+            background: none; -webkit-text-fill-color: #7A1F33; animation: none; margin-bottom: 18px; line-height: 1.2;
+        }
+        /* Contador en marco dorado clásico */
+        .cuenta-marco {
+            max-width: 560px; margin: 0 auto; width: calc(100% - 24px); padding: clamp(20px, 4vw, 30px) clamp(6px, 2vw, 20px) clamp(16px, 3vw, 22px);
+            border: 1.5px solid #C9A46A; outline: 1px solid #C9A46A; outline-offset: 6px;
+            background: rgba(255,252,245,.35);
+        }
+        #countdown-timer { display: flex; justify-content: center; font-family: var(--font-title); color: #7A1F33; }
+        #countdown-timer .u { flex: 1; display: flex; flex-direction: column; align-items: center; border-right: 1px solid rgba(201,164,106,.6); }
+        #countdown-timer .u:last-child { border-right: 0; }
+        #countdown-timer b { font-weight: 400; font-size: clamp(2.4rem, 11vw, 3.8rem); line-height: 1; font-variant-numeric: tabular-nums; }
+        #countdown-timer small { font-family: var(--font-sans); font-size: clamp(.62rem, 2.6vw, .72rem); letter-spacing: 2.5px; color: #8A7468; margin-top: 10px; text-transform: uppercase; }
+        .cuenta-fecha { font-family: var(--font-sans); font-size: clamp(.68rem, 3vw, .85rem); letter-spacing: clamp(2px, 1vw, 5px); color: #7A1F33; margin-top: clamp(16px, 3vw, 22px); text-transform: uppercase; }
+        .cuenta-final { font-family: var(--font-script); font-size: 2.4rem; color: #7A1F33; }
+
+        /* ==========================================================================
+           ITINERARIO SOBRE TERCIOPELO
+           ========================================================================== */
+        .agenda {
+            position: relative; z-index: 3; visibility: hidden; text-align: center; color: #FFF6EC;
+            background: radial-gradient(90% 55% at 50% 40%, rgba(170,40,62,.28), rgba(0,0,0,0) 70%), url('assets/terciopelo.jpg') center / cover;
+            padding: calc(clamp(70px, 17.7vw, 170px) * 0.5 + 40px) 20px calc(clamp(70px, 17.7vw, 170px) * 0.5 + 60px);
+        }
+        #agenda h2 { font-family: var(--font-script); font-size: clamp(2.3rem, 9vw, 3.2rem); color: #FFF6EC; background: none; -webkit-text-fill-color: #FFF6EC; animation: none; margin-bottom: 6px; line-height: 1.2; }
+        .agenda-list.anim-el { opacity: 1; }
+        .agenda-list { position: relative; max-width: 440px; margin: 10px auto 0; padding: 6px 0 0; list-style: none; }
+        .agenda-list::before {
+            content: ""; position: absolute; left: 50%; top: 22px; bottom: 34px; width: 1.5px; transform: translateX(-50%) scaleY(0); transform-origin: top;
+            background: linear-gradient(#F3DDB0, #C9A46A); box-shadow: 0 0 6px rgba(243,221,176,.5); transition: transform 2.2s ease .3s;
+        }
+        .agenda-list.visible::before { transform: translateX(-50%) scaleY(1); }
+        .agenda-list li { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; min-height: clamp(64px, 15vw, 84px); }
+        .agenda-list .hora { text-align: right; font-family: var(--font-title); font-size: clamp(1.5rem, 6.4vw, 2rem); color: #FFF6EC; letter-spacing: 1px; }
+        .agenda-list .punto { justify-self: center; width: 9px; height: 9px; background: #F3DDB0; transform: rotate(45deg); box-shadow: 0 0 8px rgba(243,221,176,.8); position: relative; z-index: 1; }
+        .agenda-list .evento { text-align: left; font-family: var(--font-title); font-size: clamp(1rem, 4.4vw, 1.25rem); line-height: 1.25; color: #F7E9D4; }
+        .agenda-list li.fin .punto { width: 38px; height: 38px; background: url('assets/sello.png') center / contain no-repeat; transform: none; box-shadow: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
+        .agenda-list li { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; }
+        .agenda-list.visible li { opacity: 1; transform: none; }
+        .agenda-list.visible li:nth-child(2) { transition-delay: .5s; } .agenda-list.visible li:nth-child(3) { transition-delay: 1s; }
+        .agenda-list.visible li:nth-child(4) { transition-delay: 1.5s; } .agenda-list.visible li:nth-child(5) { transition-delay: 2s; }
+        /* papel rasgado que sube al final del terciopelo */
+        .torn-up {
+            --th: clamp(70px, 17.7vw, 170px);
+            position: absolute; left: 0; right: 0; bottom: calc(var(--th) * -0.4); height: var(--th); pointer-events: none; z-index: 2;
+            background: url('assets/papel-rasgado.webp') center top / cover no-repeat;
+            -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+        }
+
+        /* ==========================================================================
+           UBICACIÓN (papel + dibujo a lápiz) y CÓDIGO DE VESTIMENTA (terciopelo)
+           ========================================================================== */
+        .lugar { position: relative; z-index: 2; visibility: hidden; text-align: center; background: #EFE9DE url('assets/papel.jpg') center / cover; padding: 30px 20px 0; }
+        #lugar h2, #vestimenta h2 { font-family: var(--font-script); font-size: clamp(2.3rem, 9vw, 3.2rem); background: none; animation: none; margin-bottom: 6px; line-height: 1.2; }
+        #lugar h2 { color: #7A1F33; -webkit-text-fill-color: #7A1F33; }
+        .sitios { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px clamp(30px, 8vw, 90px); max-width: 860px; margin: 0 auto; }
+        .sitio { flex: 1 1 260px; max-width: 340px; }
+        .sitio .tipo { font-family: var(--font-sans); font-size: .72rem; letter-spacing: 3px; color: #A07A45; text-transform: uppercase; }
+        .sitio .nombre { font-family: var(--font-title); font-size: clamp(1.45rem, 6vw, 1.8rem); color: #2A1A1D; margin: 6px 0 4px; line-height: 1.2; }
+        .sitio .dir { font-family: var(--font-body); font-style: italic; font-size: .95rem; color: #5E504C; line-height: 1.5; }
+        .sitio a {
+            display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 22px; min-height: 44px;
+            border: 1px solid #7A1F33; color: #7A1F33; text-decoration: none; font-family: var(--font-sans); font-size: .72rem; letter-spacing: 2.5px; text-transform: uppercase; transition: background .3s, color .3s;
+        }
+        .sitio a:hover { background: #7A1F33; color: #FFF6EC; }
+        .boceto { display: block; width: min(100%, 900px); height: auto; margin: 26px auto 0; mix-blend-mode: multiply; opacity: .9; }
+
+        .vestimenta {
+            position: relative; z-index: 3; visibility: hidden; text-align: center; color: #FFF6EC;
+            background: radial-gradient(90% 55% at 50% 40%, rgba(170,40,62,.28), rgba(0,0,0,0) 70%), url('assets/terciopelo.jpg') center / cover;
+            padding: 40px 24px calc(clamp(70px, 17.7vw, 170px) * 0.5 + 60px);
+        }
+        /* el terciopelo sube con borde rasgado sobre el dibujo: una sola capa, sin cortes */
+        .vestimenta { --th: clamp(70px, 17.7vw, 170px); background: none; }
+        .vestimenta::before {
+            content: ""; position: absolute; left: 0; right: 0; top: calc(var(--th) * -0.55); bottom: 0; z-index: 0;
+            background: radial-gradient(90% 55% at 50% 45%, rgba(170,40,62,.28), rgba(0,0,0,0) 70%), url('assets/terciopelo.jpg') center / cover;
+            -webkit-mask-image: url('assets/papel-rasgado.webp'), linear-gradient(#000, #000);
+                    mask-image: url('assets/papel-rasgado.webp'), linear-gradient(#000, #000);
+            -webkit-mask-size: 100% var(--th), 100% calc(100% - var(--th) + 4px); mask-size: 100% var(--th), 100% calc(100% - var(--th) + 4px);
+            -webkit-mask-position: top, bottom; mask-position: top, bottom;
+            -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+            filter: drop-shadow(0 -3px 4px rgba(0,0,0,.3));
+        }
+        .vestimenta > :not(.torn-up) { position: relative; z-index: 1; }
+        .vestimenta > .torn-up { z-index: 2; }
+        #vestimenta h2 { color: #FFF6EC; -webkit-text-fill-color: #FFF6EC; position: relative; }
+        .vestimenta .tipo-vest { font-family: var(--font-sans); font-size: .8rem; letter-spacing: 4px; color: #F3DDB0; text-transform: uppercase; margin-bottom: 14px; }
+        .vestimenta p { font-family: var(--font-title); font-size: clamp(1.05rem, 4.4vw, 1.3rem); line-height: 1.6; max-width: 30ch; margin: 0 auto; position: relative; }
+        .colores { display: flex; justify-content: center; gap: 18px; margin: 28px 0 8px; position: relative; }
+        .colores span { width: clamp(46px, 12vw, 58px); aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(243,221,176,.85); box-shadow: 0 4px 10px rgba(0,0,0,.35), inset 0 2px 6px rgba(255,255,255,.25); }
+        .colores-nota { font-family: var(--font-body); font-style: italic; font-size: .85rem; color: #E9D3BF; position: relative; }
+
+        /* ==========================================================================
+           SECCIONES DE ABAJO (alternan papel crema y terciopelo)
+           ========================================================================== */
+        #invitation-content { display: block !important; padding: 0 !important; background: none !important; }
+        .sec { position: relative; text-align: center; padding: 70px 20px calc(clamp(70px, 17.7vw, 170px) * 0.55 + 50px); }
+        .sec-p { z-index: 2; background: #EFE9DE url('assets/papel.jpg') center / cover; color: #2A1A1D; }
+        .sec-v { --th: clamp(70px, 17.7vw, 170px); z-index: 3; color: #FFF6EC; padding-top: 60px; padding-bottom: calc(var(--th) * 0.5 + 70px); }
+        .sec-v::before {
+            content: ""; position: absolute; left: 0; right: 0; top: calc(var(--th) * -0.55); bottom: 0; z-index: 0;
+            background: radial-gradient(90% 55% at 50% 45%, rgba(170,40,62,.28), rgba(0,0,0,0) 70%), url('assets/terciopelo.jpg') center / cover;
+            -webkit-mask-image: url('assets/papel-rasgado.webp'), linear-gradient(#000, #000); mask-image: url('assets/papel-rasgado.webp'), linear-gradient(#000, #000);
+            -webkit-mask-size: 100% var(--th), 100% calc(100% - var(--th) + 4px); mask-size: 100% var(--th), 100% calc(100% - var(--th) + 4px);
+            -webkit-mask-position: top, bottom; mask-position: top, bottom; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+            filter: drop-shadow(0 -3px 4px rgba(0,0,0,.3));
+        }
+        .sec-v > :not(.torn-up) { position: relative; z-index: 1; }
+        .sec-v > .torn-up { z-index: 2; }
+        .sec-p + .sec-p { padding-top: 20px; }
+
+        #invitation-content .sec h2 { font-family: var(--font-script); font-weight: 400; font-size: clamp(2.3rem, 9vw, 3.2rem); line-height: 1.2; margin-bottom: 6px; background: none; animation: none; }
+        #invitation-content .sec-p h2 { color: #7A1F33; -webkit-text-fill-color: #7A1F33; }
+        #invitation-content .sec-v h2 { color: #FFF6EC; -webkit-text-fill-color: #FFF6EC; }
+        .sec .lead { font-family: var(--font-title); font-size: clamp(1.05rem, 4.3vw, 1.25rem); line-height: 1.6; max-width: 34ch; margin: 0 auto 26px; }
+        .sec .lead.it { font-family: var(--font-body); font-style: italic; }
+        .sec-p .lead { color: #4A3B38; }
+
+        /* Padres y padrinos */
+        .familia { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 30px 40px; max-width: 900px; margin: 0 auto; }
+        .familia .rol { font-family: var(--font-sans); font-size: .72rem; letter-spacing: 3px; color: #A07A45; text-transform: uppercase; margin-bottom: 8px; }
+        .familia .nombres { font-family: var(--font-title); font-size: clamp(1.15rem, 4.6vw, 1.35rem); line-height: 1.55; color: #2A1A1D; }
+
+        /* Carrusel de fotos */
+        .carrusel { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px max(20px, calc(50% - 150px)) 26px; margin: 0 -20px; scrollbar-width: none; }
+        .carrusel::-webkit-scrollbar { display: none; }
+        .carrusel figure { flex: 0 0 min(72vw, 300px); scroll-snap-align: center; margin: 0; }
+        .marco-oro {
+            padding: 10px; background: linear-gradient(135deg, #8C6A32, #F3DDB0 25%, #B8914E 50%, #F6E2B4 75%, #8C6A32);
+            box-shadow: 0 12px 24px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.4);
+        }
+        .marco-oro img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: inset 0 0 0 1px rgba(0,0,0,.3); cursor: zoom-in; }
+        .carrusel-nav { display: flex; justify-content: center; gap: 14px; }
+        .carrusel-nav button {
+            width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(243,221,176,.8); background: rgba(0,0,0,.15); color: #F3DDB0;
+            font-size: 1rem; cursor: pointer; transition: background .3s;
+        }
+        .carrusel-nav button:hover { background: rgba(243,221,176,.2); }
+
+        /* Hospedaje */
+        .hoteles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 22px; max-width: 980px; margin: 0 auto; text-align: left; }
+        .hotel { background: rgba(255,252,246,.75); border: 1px solid rgba(201,164,106,.55); box-shadow: 0 6px 16px rgba(90,60,30,.08); }
+        .hotel img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+        .hotel div { padding: 16px 18px 20px; }
+        .hotel h3 { font-family: var(--font-title); font-size: 1.3rem; color: #2A1A1D; margin-bottom: 2px; }
+        .hotel p { font-family: var(--font-body); font-style: italic; font-size: .9rem; color: #6B5B57; margin-bottom: 12px; }
+
+        /* Botones elegantes */
+        .boton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 12px 26px; text-decoration: none; cursor: pointer;
+                 font-family: var(--font-sans); font-size: .74rem; letter-spacing: 2.5px; text-transform: uppercase; transition: background .3s, color .3s; border-radius: 0; }
+        .sec-p .boton { border: 1px solid #7A1F33; color: #7A1F33; background: transparent; }
+        .sec-p .boton:hover { background: #7A1F33; color: #FFF6EC; }
+        .sec-v .boton { border: 1px solid #E8CB8E; color: #F6E2B4; background: rgba(0,0,0,.12); }
+        .sec-v .boton:hover { background: #E8CB8E; color: #4A0E1A; }
+        .boton.lleno { background: #7A1F33 !important; color: #FFF6EC !important; border-color: #7A1F33 !important; width: 100%; }
+        .boton.lleno:hover { background: #5C1424 !important; }
+
+        /* Regalos y solo adultos */
+        .regalos { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 360px; margin: 0 auto; }
+        .regalos .boton { width: 100%; }
+        .regalos .sobres { display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: var(--font-title); font-size: 1.2rem; color: #F6E2B4; }
+        .regalos .sobres i { font-size: 1.9rem; }
+        .aviso { margin: 46px auto 0; max-width: 420px; padding-top: 30px; border-top: 1px solid rgba(232,203,142,.5); }
+        .aviso i { font-size: 1.6rem; color: #F3DDB0; display: block; margin-bottom: 10px; }
+        .aviso p { font-family: var(--font-body); font-style: italic; font-size: 1rem; line-height: 1.6; color: #F7E9D4; }
+
+        /* Galería en vivo */
+        .qr-marco { display: inline-block; padding: 12px; background: #fff; border: 1px solid #C9A46A; outline: 1px solid #C9A46A; outline-offset: 6px; margin: 6px 0 26px; }
+        .qr-marco img { width: 160px; height: 160px; display: block; }
+
+        /* Confirmación (tarjeta de papel sobre el terciopelo) */
+        .tarjeta {
+            max-width: 480px; margin: 0 auto; padding: 34px clamp(20px, 6vw, 36px) 30px; text-align: left; color: #2A1A1D;
+            background: #F4EFE5 url('assets/papel.jpg') center / cover; box-shadow: 0 18px 40px rgba(0,0,0,.45); border: 1px solid rgba(201,164,106,.6);
+        }
+        .tarjeta .fecha-limite { text-align: center; font-family: var(--font-sans); font-size: .72rem; letter-spacing: 3px; color: #7A1F33; margin-bottom: 22px; }
+        .tarjeta #paseSection { text-align: center; }
+        .tarjeta .form-group-ed input[type="text"], .tarjeta .form-group-ed select, .tarjeta textarea { border-bottom-color: #C9B79A; }
+        .tarjeta .form-group-ed label { color: #7A1F33; }
+        .tarjeta .deadline-text { display: none; }
+
+        /* Buenos deseos y cierre */
+        .deseos { max-width: 480px; margin: 0 auto; }
+        .deseos textarea { width: 100%; min-height: 110px; padding: 14px; font-family: var(--font-body); font-size: 1rem; color: #2A1A1D; background: rgba(255,252,246,.7); border: 1px solid #C9B79A; resize: vertical; outline: none; margin-bottom: 14px; }
+        .deseos textarea:focus { border-color: #7A1F33; }
+        .cierre { padding-top: 40px; }
+        .cierre .sello-final { width: 110px; margin: 0 auto 10px; position: relative; animation: flotar 4s ease-in-out infinite; filter: drop-shadow(0 8px 10px rgba(0,0,0,.3)); }
+        .cierre .sello-final img { width: 100%; display: block; }
+        .cierre .sello-final span { position: absolute; left: 50%; top: 49%; transform: translate(-50%, -50%); font-family: var(--font-script); font-size: 1.7rem; color: #CDB48E; white-space: nowrap;
+                                    text-shadow: -1px -1px 1px rgba(255,252,244,.9), 1px 1.5px 1.5px rgba(105,76,42,.5); }
+        @keyframes flotar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .cierre .gracias { font-family: var(--font-script); font-size: clamp(2.4rem, 10vw, 3.4rem); color: #7A1F33; line-height: 1.1; }
+        .cierre .firma { font-family: var(--font-sans); font-size: .75rem; letter-spacing: 4px; color: #8A7468; margin-top: 8px; text-transform: uppercase; }
+
+        .btn-cal { margin-top: 26px; }
+
+        /* ==========================================================================
+           MÁS ANIMACIONES EN LA PARTE DE ABAJO
+           ========================================================================== */
+        /* El adorno dorado se "abre" desde el centro */
+        .adorno.fade-in-up { transform: scaleX(.15); transition: opacity 1.2s ease, transform 1.4s cubic-bezier(.22,1,.36,1); }
+        .adorno.fade-in-up.visible { transform: scaleX(1); }
+
+        /* Fotos: un destello dorado recorre los marcos */
+        .marco-oro { position: relative; overflow: hidden; }
+        .marco-oro::after {
+            content: ""; position: absolute; top: -20%; bottom: -20%; width: 40%; left: -60%; pointer-events: none;
+            background: linear-gradient(105deg, transparent, rgba(255,248,230,.55), transparent); transform: skewX(-12deg);
+            animation: destello 6s ease-in-out infinite;
+        }
+        .carrusel figure:nth-child(2n) .marco-oro::after { animation-delay: 1.5s; }
+        .carrusel figure:nth-child(3n) .marco-oro::after { animation-delay: 3s; }
+        @keyframes destello { 0%, 60% { left: -60%; } 85%, 100% { left: 130%; } }
+
+        /* Hoteles: entran uno por uno y se elevan al pasar el dedo/ratón */
+        .hotel { overflow: hidden; transition: transform .4s ease, box-shadow .4s ease; }
+        .hotel img { transition: transform .8s ease; }
+        .hotel:hover { transform: translateY(-6px); box-shadow: 0 16px 30px rgba(90,60,30,.16); }
+        .hotel:hover img { transform: scale(1.06); }
+
+        /* Regalos: el sobre se mece */
+        .regalos .sobres i { display: inline-block; animation: mecer 3s ease-in-out infinite; transform-origin: 50% 0; }
+        @keyframes mecer { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+        .aviso i { animation: brindis 2.6s ease-in-out infinite; display: inline-block; }
+        @keyframes brindis { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(-6deg); } }
+
+        /* QR: marco con brillo dorado que respira */
+        .qr-marco { animation: respirar 3s ease-in-out infinite; }
+        @keyframes respirar { 0%,100% { box-shadow: 0 0 0 rgba(201,164,106,0); } 50% { box-shadow: 0 0 22px rgba(201,164,106,.55); } }
+
+        /* Confirmación: la tarjeta "se coloca" sobre el terciopelo */
+        .tarjeta.anim-el { transform: translateY(60px) rotate(-3deg); transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.22,1,.36,1); }
+        .tarjeta.anim-el.visible { opacity: 1; transform: none; }
+        .guest-row { animation: filaEntra .6s ease both; }
+        .guest-row:nth-of-type(2) { animation-delay: .1s; } .guest-row:nth-of-type(3) { animation-delay: .2s; }
+        .guest-row:nth-of-type(4) { animation-delay: .3s; } .guest-row:nth-of-type(5) { animation-delay: .4s; }
+        @keyframes filaEntra { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+
+        /* Botón principal con brillo que pasa */
+        .boton.lleno { position: relative; overflow: hidden; }
+        .boton.lleno::after {
+            content: ""; position: absolute; top: 0; bottom: 0; width: 35%; left: -50%;
+            background: linear-gradient(105deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-15deg);
+            animation: destello 4.5s ease-in-out infinite;
+        }
+
+        /* Cierre: "¡Te esperamos!" se escribe de izquierda a derecha y caen pétalos */
+        .cierre .gracias.fade-in-up { transform: none; transition: opacity .4s ease; }
+        .cierre .gracias span { display: inline-block; padding: 0 .3em; clip-path: inset(0 100% 0 0); transition: clip-path 2.2s ease .2s; }
+        .cierre .gracias.visible span { clip-path: inset(-20% -10% -20% 0); }
+        .cierre { position: relative; overflow: hidden; }
+        .cierre-petalos { position: absolute; inset: 0; pointer-events: none; }
+        .cierre-petalos .petal { animation: fall var(--d) linear var(--delay) infinite; }
+
+        /* ==========================================================================
+           BOTÓN DE AUDIO
+           ========================================================================== */
+        #audio-btn {
+            position: fixed; bottom: 25px; right: 25px;
+            background-color: var(--white); color: var(--main-dark);
+            border: 1px solid var(--vino); border-radius: 50%;
+            width: 55px; height: 55px; font-size: 1.2rem; cursor: pointer; z-index: 9000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s ease;
+            display: none; align-items: center; justify-content: center;
+        }
+        #audio-btn:hover { transform: scale(1.1); background-color: var(--main-dark); color: var(--vino); }
+
+        /* ==========================================================================
+           ESTRUCTURA GENERAL (TRÍPTICO EDITORIAL)
+           ========================================================================== */
+        #invitation-content {
+            display: flex; justify-content: center; padding: 20px 10px;
+            visibility: hidden; opacity: 0; transition: opacity 1.5s ease;
+        }
+
+        .invitation-container {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px;
+            max-width: 1200px; width: 100%; background-color: transparent;
+        }
+
+        .column {
+            display: flex; flex-direction: column; align-items: center;
+            padding: 50px 30px; text-align: center; position: relative; overflow: hidden;
+            background-color: var(--col-color); box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+        .column:not(:last-child) { border-right: 1px solid rgba(122, 31, 51, 0.3); }
+
+        h1, h2, h3 { font-family: var(--font-title); font-weight: 400; color: var(--main-dark); }
+        .divider { display: flex; align-items: center; justify-content: center; margin: 25px 0; color: var(--vino); width: 100%; opacity: 0.8; }
+        .divider::before, .divider::after { content: ""; height: 1px; flex-grow: 1; max-width: 60px; background-color: var(--vino); margin: 0 15px; opacity: 0.5; }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background: var(--main-dark); color: var(--white);
+            padding: 14px 28px; text-decoration: none; font-family: var(--font-sans);
+            font-size: 0.8rem; letter-spacing: 2px; font-weight: 500; text-transform: uppercase;
+            margin-top: 15px; border: 1px solid var(--main-dark); cursor: pointer;
+            transition: all 0.3s ease; border-radius: 2px;
+        }
+        .btn:hover { background: var(--white); color: var(--main-dark); }
+
+        /* ==========================================================================
+           BLOQUES ESPECÍFICOS
+           ========================================================================== */
+        .intro-text { font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; color: var(--main-dark); font-weight: 500; }
+
+        .names-container { display: flex; flex-direction: column; align-items: center; line-height: 1; margin: 5px 0 15px 0; }
+        .names-container span.name { font-family: var(--font-title); font-size: clamp(2.6rem, 9vw, 3.8rem); color: var(--main-dark); letter-spacing: 1px; }
+        .names-container span.ampersand { font-family: var(--font-script); font-size: 3.5rem; margin: -10px 0 -15px 0; color: var(--vino); z-index: 2; }
+
+        .welcome-phrase { font-family: var(--font-body); font-size: 0.95rem; line-height: 1.6; color: var(--text-color); margin: 15px 0 25px 0; font-style: italic; }
+
+        .parents-section { margin: 30px 0; width: 100%; }
+        .parents-group { margin-bottom: 25px; }
+        .parents-group h4 { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 2px; color: var(--vino); margin-bottom: 8px; text-transform: uppercase; font-weight: 600; }
+        .parents-group p { font-family: var(--font-body); font-size: 1rem; line-height: 1.6; color: var(--text-color); font-style: italic; }
+
+        .save-date-title { font-family: var(--font-sans); font-size: 0.85rem; letter-spacing: 3px; margin-top: 30px; margin-bottom: 5px; color: var(--main-dark); }
+        .save-date-date { font-family: var(--font-title); font-size: clamp(2.2rem, 6vw, 3.5rem); color: var(--main-dark); margin-bottom: 5px; white-space: nowrap; }
+
+        .calendar-wrapper { width: 100%; max-width: 320px; margin: 25px auto; font-family: var(--font-sans); font-size: 0.85rem; }
+        .calendar-month { text-transform: uppercase; letter-spacing: 3px; margin-bottom: 15px; font-weight: 500; color: var(--main-dark); }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+        .calendar-header { font-weight: 600; color: var(--vino); margin-bottom: 10px; font-size: 0.75rem; border-bottom: 1px solid rgba(122, 31, 51, 0.3); padding-bottom: 5px; }
+        .calendar-day { padding: 8px 0; }
+        .calendar-day.highlight { background: var(--main-dark); color: var(--white); border-radius: 50%; font-weight: bold; border: 1px solid var(--main-dark); }
+
+
+        .venue-card { width: 100%; margin-bottom: 40px; background: var(--white); padding: 30px 20px; border-radius: 2px; box-shadow: 0 5px 15px rgba(0,0,0,0.03); border: 1px solid rgba(122, 31, 51, 0.15); transition: transform 0.4s; }
+        .venue-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+        .venue-icon { font-size: 2rem; color: var(--vino); margin-bottom: 15px; }
+        .venue-type { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 3px; color: var(--vino); margin-bottom: 5px; font-weight: 600; }
+        .venue-name { font-family: var(--font-title); font-size: 1.8rem; color: var(--main-dark); margin-bottom: 10px; }
+        .venue-time { font-family: var(--font-sans); font-weight: 500; font-size: 1.1rem; color: var(--text-color); margin-bottom: 20px; }
+
+        .venue-img-wrapper { width: 100%; height: 200px; overflow: hidden; margin-bottom: 15px; border-radius: 2px; }
+        .venue-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .venue-card:hover .venue-img { transform: scale(1.05); }
+
+        .map-iframe-container { width: 100%; height: 200px; overflow: hidden; margin-bottom: 20px; border: 1px solid #EAEAEA; background: #EEE; }
+        .map-iframe-container iframe { width: 100%; height: 100%; border: 0; }
+
+        .timeline-section { width: 100%; padding: 10px; position: relative; text-align: left; margin-bottom: 40px; }
+        .timeline-section::before { content: ''; position: absolute; left: 24px; top: 10px; bottom: 10px; width: 1px; background-color: rgba(122, 31, 51, 0.4); z-index: 0; }
+        .timeline-item { display: flex; align-items: flex-start; margin-bottom: 35px; position: relative; z-index: 1; }
+        .timeline-icon {
+            width: 30px; height: 30px; background-color: var(--white); color: var(--vino);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; position: relative; z-index: 2; margin-right: 20px; flex-shrink: 0;
+            box-shadow: 0 0 0 6px var(--col-color); border: 1px solid var(--vino);
+        }
+        .timeline-time { font-family: var(--font-sans); font-weight: 600; font-size: 0.95rem; color: var(--vino); letter-spacing: 1px; }
+        .timeline-event { font-family: var(--font-title); font-size: 1.3rem; color: var(--main-dark); margin-top: 2px; }
+
+        .hotel-card {
+            width: 100%; background: var(--white);
+            border-radius: 2px; overflow: hidden; margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03); border: 1px solid rgba(122, 31, 51, 0.2);
+            transition: transform 0.3s ease;
+        }
+        .hotel-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .hotel-img-wrapper { width: 100%; height: 200px; overflow: hidden; }
+        .hotel-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .hotel-card:hover .hotel-img { transform: scale(1.05); }
+        .hotel-content { padding: 25px; text-align: center; }
+        .hotel-content h4 { font-family: var(--font-title); font-size: 1.4rem; font-weight: 400; color: var(--main-dark); margin-bottom: 10px; }
+        .hotel-content small { display: block; font-family: var(--font-sans); font-size: 0.8rem; color: var(--text-color); }
+        .hotel-btn { width: 100%; padding: 10px; font-size: 0.75rem; background: transparent; color: var(--main-dark); border-color: var(--main-dark); }
+        .hotel-btn:hover { background: var(--main-dark); color: var(--white); }
+
+        .satin-black {
+            background: linear-gradient(135deg, #3A0D18 0%, #6B1A2C 25%, #2A0810 50%, #5A1525 75%, #1E050B 100%);
+            color: var(--white); width: calc(100% + 60px); margin: 0 -30px 40px -30px;
+            padding: 50px 30px; position: relative; overflow: hidden;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.9), 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .dress-code-title { font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 4px; margin-bottom: 15px; color: var(--champagne) !important; font-weight: 500; }
+        .dress-code-main { font-family: var(--font-title); font-size: 2.8rem; margin-bottom: 10px; line-height: 1.1; color: var(--white); }
+
+        .inspo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 30px; }
+        .inspo-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 2px; border: 1px solid rgba(255,255,255,0.2); transition: transform 0.3s; }
+        .inspo-img:hover { transform: scale(1.03); border-color: var(--champagne); }
+
+        .no-kids-block {
+            background: transparent; padding: 25px; width: 100%;
+            border-top: 1px solid rgba(122, 31, 51, 0.4); border-bottom: 1px solid rgba(122, 31, 51, 0.4); margin-bottom: 40px;
+        }
+
+        .qr-code { width: 150px; height: 150px; margin: 25px 0; border: 2px solid var(--vino); padding: 5px; background: #fff; }
+
+        /* ==========================================================================
+           FORMULARIOS EDITORIALES
+           ========================================================================== */
+        .editorial-form-box {
+            width: 100%; background: var(--white); padding: 40px 30px;
+            border-radius: 2px; border: 1px solid rgba(122, 31, 51, 0.3); position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03); margin-top: 20px;
+        }
+
+        .rsvp-header { font-family: var(--font-title); font-size: 2rem; color: var(--main-dark); margin-bottom: 5px; }
+        .rsvp-subtitle { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 3px; color: var(--vino); margin-bottom: 30px; text-transform: uppercase; }
+
+        .form-group-ed { margin-bottom: 25px; text-align: left; }
+        .form-group-ed label { display: block; font-family: var(--font-sans); font-size: 0.75rem; color: var(--main-dark); margin-bottom: 8px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+
+        .form-group-ed input[type="text"], .form-group-ed select, .form-group-ed textarea {
+            width: 100%; padding: 10px 0; background: transparent;
+            border: none; border-bottom: 1px solid #DDDDDD;
+            border-radius: 0; font-family: var(--font-body); font-size: 1rem; color: var(--text-color);
+            outline: none; transition: all 0.3s;
+        }
+        .form-group-ed input:focus, .form-group-ed select:focus, .form-group-ed textarea:focus { border-bottom-color: var(--vino); }
+
+        #paseSection { padding-bottom: 20px; border-bottom: 1px dashed rgba(122, 31, 51, 0.5); margin-bottom: 25px; }
+
+        .btn-whatsapp {
+            width: 100%; background: var(--main-dark); color: var(--white);
+            border: none; font-size: 0.85rem; font-weight: 500; padding: 15px; letter-spacing: 2px;
+            border-radius: 2px; display: flex; justify-content: center; align-items: center; gap: 10px;
+            cursor: pointer; transition: all 0.3s; text-transform: uppercase; font-family: var(--font-sans);
+            text-decoration: none;
+        }
+        .btn-whatsapp:hover { background: var(--vino); }
+
+        .form-msg { font-family: var(--font-sans); font-size: 0.8rem; color: #A33; margin-top: 12px; min-height: 1em; text-align: center; }
+        .form-msg a { color: var(--main-dark); font-weight: 600; }
+
+        .deadline-text { font-family: var(--font-sans); font-size: 0.7rem; color: var(--text-color); text-align: center; margin-top: 25px; letter-spacing: 2px; }
+
+        .guest-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #DDDDDD; }
+        .guest-row .rsvp-name-ext { font-family: var(--font-body); font-size: 1rem; color: var(--text-color); flex: 1; min-width: 120px; }
+        .radio-ed-container { display: flex; gap: 20px; margin-top: 10px; flex-shrink: 0; }
+        .radio-ed-label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.95rem; font-family: var(--font-body); }
+        .radio-ed-label input[type="radio"] { accent-color: var(--vino); width: 18px; height: 18px; }
+
+        /* ==========================================================================
+           GALERÍA Y LIGHTBOX
+           ========================================================================== */
+        .clickable-photo {
+            width: 100%; height: auto; object-fit: cover; border-radius: 2px;
+            cursor: zoom-in; border: 1px solid rgba(122, 31, 51, 0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s;
+        }
+        .clickable-photo:hover { transform: scale(1.02); }
+        .photo-margin { margin: 25px 0; }
+
+        .gallery-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 30px 0; width: 100%; }
+
+        #lightbox {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: rgba(0,0,0,0.95); z-index: 10000;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: opacity 0.3s ease;
+        }
+        #lightbox.active { opacity: 1; visibility: visible; }
+        #lightbox img {
+            max-width: 95%; max-height: 90vh; border-radius: 4px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.5); transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #lightbox.active img { transform: scale(1); }
+        .lightbox-close {
+            position: absolute; top: 25px; right: 25px; color: white; font-size: 2.5rem;
+            cursor: pointer; background: none; border: none; z-index: 10001; transition: color 0.3s;
+        }
+        .lightbox-close:hover { color: var(--vino); }
+
+        .footer-editorial {
+            width: 100%; background: transparent; text-align: center; padding: 40px 20px;
+            border-top: 1px solid rgba(122, 31, 51, 0.3); margin-top: 40px;
+        }
+        .footer-editorial p { font-family: var(--font-sans); font-size: 0.6rem; letter-spacing: 5px; color: var(--main-dark); text-transform: uppercase; margin: 0; font-weight: 500; }
+
+        /* ==========================================================================
+           EFECTO DE BRILLO EN TEXTOS PRINCIPALES
+           ========================================================================== */
+        h2:not(.dress-code-main),
+        .names-container span.name,
+        .save-date-date {
+            background: linear-gradient(110deg, var(--main-dark) 35%, var(--vino) 50%, var(--main-dark) 65%);
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineSweep 5s linear infinite;
+        }
+        .dress-code-main {
+            background: linear-gradient(110deg, var(--white) 35%, var(--champagne) 50%, var(--white) 65%);
+            background-size: 200% auto;
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineSweep 5s linear infinite;
+        }
+        @keyframes shineSweep { 0% { background-position: 200% center; } 100% { background-position: -200% center; } }
+
+        @media (max-width: 992px) {
+            .invitation-container { grid-template-columns: minmax(0, 1fr); }
+            .column:not(:last-child) { border-right: none; border-bottom: 1px solid rgba(122, 31, 51, 0.3); }
+        }
+        @media (max-width: 480px) {
+            .column { padding: 40px 20px; }
+            .satin-black { width: calc(100% + 40px); margin: 0 -20px 40px -20px; padding: 45px 20px; }
+            .editorial-form-box { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO: sube tu canción como assets/song.mp3 -->
+    <audio id="bg-audio" loop preload="none">
+        <source src="assets/song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- LIGHTBOX PARA FOTOS -->
+    <div id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()" aria-label="Cerrar">&times;</button>
+        <img id="lightbox-img" src="" alt="Ampliación" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- PANTALLA DEL SOBRE (sobre de terciopelo y sello de cera) -->
+    <div id="envelope-screen" onclick="openInvitation()" role="button" aria-label="Abrir invitación">
+        <div id="env-backdrop"></div>
+        <div id="env-stage">
+            <div class="env-inside"></div>
+            <div class="flap flap-bottom"></div>
+            <div class="flap flap-left"></div>
+            <div class="flap flap-right"></div>
+            <div class="flap flap-top"></div>
+
+            <div class="sheen"></div>
+            <div class="seal-glow"></div>
+            <div class="light">
+                <svg class="seam-glow"><path data-l="glow"/></svg>
+                <svg class="seam-line"><path data-l="glow"/></svg>
+                <svg class="seam-run"><path pathLength="100" data-l="r1"/><path pathLength="100" data-l="r2"/><path pathLength="100" data-l="r3"/><path pathLength="100" data-l="r4"/></svg>
+            </div>
+
+            <div class="seal">
+                <img src="assets/sello.png" alt="">
+                <span class="mono" data-cfg="iniciales">A&amp;L</span>
+            </div>
+
+            <div class="burst"></div>
+            <div class="envelope-text">Toca el sello para abrir</div>
+        </div>
+    </div>
+
+    <!-- BOTÓN DE MÚSICA -->
+    <button id="audio-btn" onclick="toggleAudio()" aria-label="Música">
+        <i class="fa-solid fa-music" id="audio-icon"></i>
+    </button>
+
+    <!-- PORTADA ANIMADA (aparece al abrir el sobre) -->
+    <section id="hero" aria-label="Portada">
+        <div class="hero-clip"><div class="hero-bg"></div><div class="hero-shade"></div></div>
+
+        <div class="dove" style="--path: pathA; --w: clamp(90px, 26vw, 190px); --d: 8s;  --delay: .9s;"><div class="wrap"><div class="sprite"><img src="assets/paloma-vuelo.webp" alt=""></div></div></div>
+        <div class="dove" style="--path: pathB; --w: clamp(80px, 22vw, 170px); --d: 9s;  --delay: 3.5s; --flip: -1; --f: .5s;"><div class="wrap"><div class="sprite"><img src="assets/paloma-vuelo.webp" alt=""></div></div></div>
+        <div class="dove" style="--path: pathC; --w: clamp(90px, 24vw, 180px); --d: 14s; --delay: 2s; --f: .62s;"><div class="wrap"><div class="sprite"><img src="assets/paloma-vuelo.webp" alt=""></div></div></div>
+
+        <div class="hero-text">
+            <div class="hero-kicker reveal" style="transition-delay: .5s;">Wedding Day</div>
+            <div class="hero-date reveal" id="heroDate" style="transition-delay: .9s;"></div>
+            <div class="hero-names reveal" style="transition-delay: 1.4s;">
+                <span class="n" id="heroNovia"></span>
+                <span class="n amp">&amp;</span>
+                <span class="n" id="heroNovio"></span>
+            </div>
+        </div>
+
+        <div id="petals"></div>
+        <div class="hero-roses"></div>
+        <svg class="roses-shadow" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,24 C140,6 290,8 410,26 C530,44 660,46 790,28 C910,11 1060,8 1200,26 L1200,60 L0,60 Z" fill="rgba(0,0,0,.55)"/></svg>
+        <div class="hero-scroll reveal" style="transition-delay: 2.6s;">DESLIZA<i class="fa-solid fa-chevron-down"></i></div>
+    </section>
+
+    <!-- CARTA A LOS INVITADOS (✏️ edita el texto aquí) -->
+    <section class="carta" id="carta">
+        <svg class="carta-edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,25.5 C140,7.5 290,9.5 410,27.5 C530,45.5 660,47.5 790,29.5 C910,12.5 1060,9.5 1200,27.5"/></svg>
+        <h2 class="anim-el fade-in-up">Queridos familiares y amigos,</h2>
+        <img class="adorno anim-el fade-in-up" src="assets/adorno.webp" alt="">
+        <p class="anim-el fade-in-up" style="transition-delay:.15s;">Mientras nos preparamos para decir «sí, acepto», nos sentimos muy agradecidos por las personas maravillosas que hay en nuestras vidas.</p>
+        <p class="anim-el fade-in-up" style="transition-delay:.3s;">Su cariño significa el mundo para nosotros, y sería un honor tenerlos a nuestro lado mientras comenzamos nuestra vida juntos.</p>
+    </section>
+
+    <!-- CUENTA REGRESIVA -->
+    <section class="cuenta" id="cuenta">
+        <div class="torn-shadow" aria-hidden="true"></div>
+        <div class="torn" aria-hidden="true"></div>
+        <h2 class="anim-el fade-in-up">La celebración comienza en</h2>
+        <img class="adorno anim-el fade-in-up" src="assets/adorno.webp" alt="">
+        <div class="cuenta-marco anim-el fade-in-up" style="transition-delay:.15s;">
+            <div id="countdown-timer">
+                <div class="u"><b id="dias">00</b><small>Días</small></div>
+                <div class="u"><b id="horas">00</b><small>Horas</small></div>
+                <div class="u"><b id="minutos">00</b><small>Min</small></div>
+                <div class="u"><b id="segundos">00</b><small>Seg</small></div>
+            </div>
+            <div class="cuenta-fecha" id="cuentaFecha"></div>
+        </div>
+        <button type="button" onclick="downloadICS()" class="boton btn-cal anim-el fade-in-up" style="border:1px solid #7A1F33;color:#7A1F33;background:transparent;"><i class="fa-regular fa-calendar-plus"></i> Agregar al calendario</button>
+        <div class="torn-bottom" aria-hidden="true"></div>
+    </section>
+
+    <!-- ITINERARIO (✏️ edita horas y eventos aquí; el último lleva class="fin" y termina en el sello) -->
+    <section class="agenda" id="agenda">
+        <h2 class="anim-el fade-in-up">Itinerario</h2>
+        <img class="adorno anim-el fade-in-up" src="assets/adorno.webp" alt="">
+        <ul class="agenda-list anim-el">
+            <li><span class="hora">17:00</span><span class="punto"></span><span class="evento">Ceremonia<br>religiosa</span></li>
+            <li><span class="hora">20:00</span><span class="punto"></span><span class="evento">Recepción<br>y cóctel</span></li>
+            <li><span class="hora">21:00</span><span class="punto"></span><span class="evento">Banquete</span></li>
+            <li class="fin"><span class="hora">22:30</span><span class="punto"></span><span class="evento">¡A bailar!</span></li>
+        </ul>
+        <div class="torn-up" aria-hidden="true"></div>
+    </section>
+
+    <!-- UBICACIÓN (nombres, horas y direcciones salen de CONFIG) -->
+    <section class="lugar" id="lugar">
+        <h2 class="anim-el fade-in-up">Ubicación</h2>
+        <img class="adorno anim-el fade-in-up" src="assets/adorno.webp" alt="">
+        <div class="sitios">
+            <div class="sitio anim-el fade-in-up">
+                <div class="tipo">Ceremonia · <span data-cfg="ceremonia.hora"></span></div>
+                <div class="nombre" data-cfg="ceremonia.nombre"></div>
+                <div class="dir" id="dirCeremonia"></div>
+                <a id="irCeremonia" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot"></i> Cómo llegar</a>
+            </div>
+            <div class="sitio anim-el fade-in-up" style="transition-delay:.15s;">
+                <div class="tipo">Recepción · <span data-cfg="recepcion.hora"></span></div>
+                <div class="nombre" data-cfg="recepcion.nombre"></div>
+                <div class="dir" id="dirRecepcion"></div>
+                <a id="irRecepcion" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot"></i> Cómo llegar</a>
+            </div>
+        </div>
+        <img class="boceto anim-el fade-in-up" src="assets/boceto.jpg" alt="Dibujo del lugar">
+    </section>
+
+    <!-- CÓDIGO DE VESTIMENTA (texto y colores salen de CONFIG.vestimenta) -->
+    <section class="vestimenta" id="vestimenta">
+        <h2 class="anim-el fade-in-up">Código de vestimenta</h2>
+        <img class="adorno anim-el fade-in-up" src="assets/adorno.webp" alt="" style="position:relative;">
+        <div class="tipo-vest anim-el fade-in-up" id="vestTipo"></div>
+        <p class="anim-el fade-in-up" id="vestTexto"></p>
+        <div class="colores anim-el fade-in-up" id="vestColores"></div>
+        <div class="colores-nota anim-el fade-in-up" id="vestNota"></div>
+        <div class="torn-up" aria-hidden="true"></div>
+    </section>
+
+    <div id="invitation-content">
+
+        <!-- PADRES Y PADRINOS (✏️ edita los nombres) -->
+        <section class="sec sec-p">
+            <h2 class="anim-el fade-in-up">Con la bendición de nuestros padres</h2>
+            <img class="adorno anim-el fade-in-up" src="assets/adorno.webp" alt="">
+            <div class="familia">
+                <div class="anim-el fade-in-up"><div class="rol">Padres de la novia</div><div class="nombres">Roberto Gutiérrez<br>Lucía Herrera</div></div>
+                <div class="anim-el fade-in-up" style="transition-delay:.15s;"><div class="rol">Padres del novio</div><div class="nombres">Fernando Ramírez<br>Patricia Morales</div></div>
+                <div class="anim-el fade-in-up" style="transition-delay:.3s;"><div class="rol">Padrinos</div><div class="nombres">Andrés Castillo<br>Mariana Ortega</div></div>
+            </div>
+        </section>
+
+        <!-- NUESTRA HISTORIA: carrusel de fotos (sube tus fotos como assets/1.jpg ... 8.jpg) -->
+        <section class="sec sec-v" id="historia">
+            <h2 class="anim-el fade-in-up">Nuestra historia</h2>
+            <img class="adorno anim-el fade-in-up" src="assets/adorno.webp" alt="">
+            <p class="lead it anim-el fade-in-up">Coleccionando momentos inolvidables…</p>
+            <div class="carrusel" id="carrusel">
+                <figure class="anim-el scale-in"><div class="marco-oro"><img src="assets/1.jpg" onerror="ph(this,'Foto 1')" onclick="openLightbox(this.src)" alt="Foto de los novios"></div></figure>
+                <figure class="anim-el scale-in" style="transition-delay:.1s;"><div class="marco-oro"><img src="assets/2.jpg" onerror="ph(this,'Foto 2')" onclick="openLightbox(this.src)" alt="Foto de los novios"></div></figure>
+                <figure class="anim-el scale-in" style="transition-delay:.2s;"><div class="marco-oro"><img src="assets/3.jpg" onerror="ph(this,'Foto 3')" onclick="openLightbox(this.src)" alt="Foto de los novios"></div></figure>
+                <figure class="anim-el scale-in"><div class="marco-oro"><img src="assets/4.jpg" onerror="ph(this,'Foto 4')" onclick="openLightbox(this.src)" alt="Foto de los novios"></div></figure>
+                <figure class="anim-el scale-in"><div class="marco-oro"><img src="assets/5.jpg" onerror="ph(this,'Foto 5')" onclick="openLightbox(this.src)" alt="Foto de los novios"></div></figure>
+                <figure class="anim-el scale-in"><div class="marco-oro"><img src="assets/6.jpg" onerror="ph(this,'Foto 6')" onclick="openLightbox(this.src)" alt="Foto de los novios"></div></figure>
+                <figure class="anim-el scale-in"><div class="marco-oro"><img src="assets/7.jpg" onerror="ph(this,'Foto 7')" onclick="openLightbox(this.src)" alt="Foto de los novios"></div></figure>
+                <figure class="anim-el scale-in"><div class="marco-oro"><img src="assets/8.jpg" onerror="ph(this,'Foto 8')" onclick="openLightbox(this.src)" alt="Foto de los novios"></div></figure>
+            </div>
+            <div class="carrusel-nav">
+                <button type="button" aria-label="Foto anterior" onclick="moverCarrusel(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" aria-label="Foto siguiente" onclick="moverCarrusel(1)"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="torn-up" aria-hidden="true"></div>
+        </section>
+
+        <!-- HOSPEDAJE (✏️ nombre, zona, foto assets/hotel1.jpg... y link) -->
+        <section class="sec sec-p">
+            <h2 class="anim-el fade-in-up">Hospedaje</h2>
+            <img class="adorno anim-el fade-in-up" src="assets/adorno.webp" alt="">
+            <p class="lead anim-el fade-in-up">Para tu comodidad, te sugerimos estas opciones cerca del evento.</p>
+            <div class="hoteles">
+                <article class="hotel anim-el fade-in-up" style="transition-delay:0.00s;"><img src="assets/hotel1.jpg" onerror="ph(this,'Hotel 1')" alt="Hotel 1"><div><h3>Hotel Casa Alameda</h3><p>Centro</p><a class="boton" href="assets/hotel1.jpg" target="_blank" rel="noopener">Ver hotel</a></div></article>
+                <article class="hotel anim-el fade-in-up" style="transition-delay:0.15s;"><img src="assets/hotel2.jpg" onerror="ph(this,'Hotel 2')" alt="Hotel 2"><div><h3>Hotel Jardín de Luz</h3><p>Col. San Isidro</p><a class="boton" href="assets/hotel2.jpg" target="_blank" rel="noopener">Ver hotel</a></div></article>
+                <article class="hotel anim-el fade-in-up" style="transition-delay:0.30s;"><img src="assets/hotel3.jpg" onerror="ph(this,'Hotel 3')" alt="Hotel 3"><div><h3>Suites del Camino Real</h3><p>A 5 minutos del jardín</p><a class="boton" href="assets/hotel3.jpg" target="_blank" rel="noopener">Ver hotel</a></div></article>
+            </div>
+        </section>
+
+        <!-- MESA DE REGALOS + SOLO ADULTOS (✏️ agrega o quita opciones) -->
+        <section class="sec sec-v">
+            <h2 class="anim-el fade-in-up">Mesa de regalos</h2>
+            <img class="adorno anim-el fade-in-up" src="assets/adorno.webp" alt="">
+            <p class="lead anim-el fade-in-up">El mejor regalo es tu presencia. Si deseas tener un detalle con nosotros, estas son algunas opciones:</p>
+            <div class="regalos anim-el fade-in-up">
+                <div class="sobres"><i class="fa-regular fa-envelope"></i>Lluvia de sobres el día del evento</div>
+                <!-- Ejemplo de mesa de regalos (borra la línea si no aplica):
+                <a class="boton" href="https://mesaderegalos.liverpool.com.mx/" target="_blank" rel="noopener"><i class="fa-solid fa-gift"></i> Liverpool · Evento 00000000</a> -->
+            </div>
+            <div class="aviso anim-el fade-in-up">
+                <i class="fa-solid fa-champagne-glasses"></i>
+                <p>Para que todos podamos disfrutar de una velada inolvidable, nuestra boda será un evento <b>exclusivamente para adultos</b>. Agradecemos tu comprensión.</p>
+            </div>
+            <div class="torn-up" aria-hidden="true"></div>
+        </section>
+
+        <!-- GALERÍA EN VIVO (el QR se genera con CONFIG.galeriaUrl) -->
+        <section class="sec sec-p">
+            <h2 class="anim-el fade-in-up">Comparte tus fotos</h2>
+            <img class="adorno anim-el fade-in-up" src="assets/adorno.webp" alt="">
+            <p class="lead anim-el fade-in-up">¡Queremos ver la boda a través de tus ojos! Escanea el código o toca el botón para subir tus fotos y videos.</p>
+            <div class="qr-marco anim-el scale-in"><img id="qrGaleria" alt="Código QR de la galería" onerror="ph(this,'QR')"></div><br>
+            <a id="linkGaleria" class="boton anim-el fade-in-up" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-google-drive"></i> Subir mis fotos</a>
+        </section>
+
+        <!-- CONFIRMACIÓN DE ASISTENCIA -->
+        <section class="sec sec-v" id="rsvp">
+            <h2 class="anim-el fade-in-up">Confirma tu asistencia</h2>
+            <img class="adorno anim-el fade-in-up" src="assets/adorno.webp" alt="">
+            <div class="tarjeta anim-el">
+                <div class="fecha-limite" id="deadlineText"></div>
+
+                <div id="paseSection" style="display: none; margin-bottom: 22px; padding-bottom: 20px; border-bottom: 1px dashed rgba(122,31,51,.4);">
+                    <div class="rol" style="font-family: var(--font-sans); font-size: .72rem; letter-spacing: 3px; color: #A07A45; text-transform: uppercase;">Pase personal</div>
+                    <div id="guestNameDisplay" style="font-family: var(--font-title); font-size: 1.6rem; margin: 6px 0;">Invitado</div>
+                    <p style="font-family: var(--font-body); font-size: 1.05rem;">Lugares reservados: <b id="guestPassesDisplay" style="color: #7A1F33; font-size: 1.35rem;"></b></p>
+                    <p style="font-family: var(--font-body); font-style: italic; font-size: .85rem; line-height: 1.5; color: #6B5B57; margin-top: 10px;">Los lugares han sido reservados especialmente para ti. Los pases son personales e intransferibles.</p>
+                </div>
+
+                <form id="rsvpForm" onsubmit="event.preventDefault(); sendRSVP();">
+                    <div id="genericRSVPInputs">
+                        <div class="form-group-ed">
+                            <label for="rsvpNombre">Nombre completo</label>
+                            <input type="text" id="rsvpNombre" placeholder="Escribe tu nombre" autocomplete="name">
+                        </div>
+                        <div class="form-group-ed">
+                            <label for="rsvpAsistencia">¿Nos acompañas?</label>
+                            <select id="rsvpAsistencia">
+                                <option value="">Selecciona una opción</option>
+                                <option value="¡Sí, asistiré con gusto!">¡Sí, asistiré con gusto!</option>
+                                <option value="Lamentablemente no podré asistir">Lamento no poder acompañarlos</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="dynamicGuestList" style="width: 100%; text-align: left;"></div>
+                    <button type="submit" class="boton lleno" style="margin-top: 18px;"><i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> Confirmar por WhatsApp</button>
+                    <p class="form-msg" id="rsvpMsg" aria-live="polite"></p>
+                </form>
+            </div>
+            <div class="torn-up" aria-hidden="true"></div>
+        </section>
+
+        <!-- BUENOS DESEOS + CIERRE -->
+        <section class="sec sec-p">
+            <h2 class="anim-el fade-in-up">Buenos deseos</h2>
+            <img class="adorno anim-el fade-in-up" src="assets/adorno.webp" alt="">
+            <p class="lead anim-el fade-in-up">Nos encantaría atesorar tus palabras. Déjanos un mensaje para recordar este día por siempre.</p>
+            <form class="deseos anim-el fade-in-up" id="wishesForm" onsubmit="event.preventDefault(); sendWishes();">
+                <textarea id="wishesText" placeholder="Con cariño para los novios…"></textarea>
+                <button type="submit" class="boton" style="width: 100%;"><i class="fa-solid fa-paper-plane"></i> Enviar mensaje</button>
+                <p class="form-msg" id="wishesMsg" aria-live="polite"></p>
+            </form>
+
+            <div class="cierre">
+                <div class="cierre-petalos" id="cierrePetalos"></div>
+                <div class="sello-final"><img src="assets/sello.png" alt=""><span data-cfg="iniciales">A&amp;L</span></div>
+                <div class="gracias anim-el fade-in-up"><span>¡Te esperamos!</span></div>
+                <div class="firma anim-el fade-in-up" id="firmaFinal"></div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           ✏️ CONFIGURACIÓN — TODO LO QUE CAMBIA DE UNA BODA A OTRA ESTÁ AQUÍ
+           ========================================================================== */
+        const CONFIG = {
+            novia: "ANA",
+            novio: "LUIS",
+            iniciales: "A&L",
+
+            // Fecha y hora de la ceremonia, con la zona horaria (-06:00 = Nuevo León / centro de México)
+            fecha: "2027-10-16T17:00:00-06:00",
+            duracionHoras: 9,                       // para el evento del calendario (5 pm a 2 am)
+
+            ceremonia: {
+                nombre: "Parroquia de Santa María de la Luz",
+                hora: "5:00 P.M.",
+                // Lo que escribirías en Google Maps para encontrar el lugar
+                direccion: "Calle Hidalgo 120, Centro",
+                buscarEnMaps: "Centro Histórico, Ciudad de México",
+                mapa: "assets/mapa-ceremonia.svg",       // solo en el ejemplo: mapa ilustrado
+                linkMaps: "",                        // opcional: link de "Compartir" de Google Maps (maps.app.goo.gl/...)
+                embedMaps: ""                        // opcional: el src="..." de "Insertar un mapa" de Google Maps
+            },
+            recepcion: {
+                nombre: "Jardín Hacienda Los Cipreses",
+                hora: "8:00 P.M.",
+                direccion: "Camino Real 850, Col. San Isidro",
+                buscarEnMaps: "Centro Histórico, Ciudad de México",
+                mapa: "assets/mapa-recepcion.svg",
+                linkMaps: "",
+                embedMaps: ""
+            },
+
+            vestimenta: {
+                tipo: "Formal",
+                texto: "Te invitamos a vestir de manera elegante, acorde al estilo y la esencia de nuestro día especial.",
+                colores: ["#CFC8C2", "#A2416B"],      // colores sugeridos (círculos)
+                nota: "Colores sugeridos"
+            },
+
+            whatsapp: "",  // vacío en el ejemplo: no envía confirmaciones                // 52 + número a 10 dígitos, sin espacios
+            fechaLimiteRSVP: "CONFIRMAR ANTES DEL 30 DE SEPTIEMBRE DE 2027",
+            galeriaUrl: "",  // ⚠️ PENDIENTE: carpeta compartida para subir fotos
+
+            // Pases personalizados: cada invitado recibe su link así →  https://tu-sitio.com/?id=1
+            invitados: {
+                "1": { inv: "Familia Ejemplo",       nombres: ["Juan Ejemplo", "María Ejemplo", "Juan Ejemplo Jr."] },
+                "2": { inv: "Ana Muestra",           nombres: ["Ana Muestra"] },
+                "3": { inv: "Luis Prueba y Acompañante", nombres: ["Luis Prueba", "Acompañante"] }
+                // El número de pases se calcula solo con la cantidad de nombres.
+            }
+        };
+
+        /* ==========================================================================
+           A PARTIR DE AQUÍ NO HACE FALTA EDITAR
+           ========================================================================== */
+        {
+            const MESES = ["ENERO","FEBRERO","MARZO","ABRIL","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"];
+            const DIAS  = ["DOMINGO","LUNES","MARTES","MIÉRCOLES","JUEVES","VIERNES","SÁBADO"];
+            const $ = id => document.getElementById(id);
+
+            // ---------- Textos desde CONFIG ----------
+            const get = path => path.split('.').reduce((o, k) => (o ? o[k] : undefined), CONFIG);
+            document.querySelectorAll('[data-cfg]').forEach(el => {
+                const v = get(el.dataset.cfg);
+                if (v !== undefined) el.textContent = v;
+            });
+            document.title = `Boda de ${cap(CONFIG.novia)} y ${cap(CONFIG.novio)}`;
+            $('deadlineText').textContent = CONFIG.fechaLimiteRSVP;
+
+            // ---------- Portada animada ----------
+            {
+                const [yy, mm, dd] = CONFIG.fecha.slice(0, 10).split('-');
+                $('heroDate').textContent = `${dd}.${mm}.${yy.slice(2)}`;
+                $('heroNovia').textContent = cap(CONFIG.novia);
+                $('heroNovio').textContent = cap(CONFIG.novio);
+                $('cuentaFecha').textContent = `${DIAS[new Date(Date.UTC(+yy, +mm - 1, +dd)).getUTCDay()]} · ${+dd} · ${MESES[+mm - 1]} · ${yy}`;
+                $('firmaFinal').textContent = `${cap(CONFIG.novia)} & ${cap(CONFIG.novio)} · ${+dd}.${+mm}.${yy}`;
+                const colores = [['#E2465C', '#8E0F24'], ['#FFFFFF', '#E9DCCB'], ['#C21F3A', '#6E0A1C'], ['#FFF6F0', '#F1D9D2']];
+                let petalos = '';
+                for (let i = 0; i < 16; i++) {
+                    const [c1, c2] = colores[i % colores.length];
+                    const r = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
+                    petalos += `<span class="petal" style="--x:${r(0, 100)}%; --w:${r(9, 18)}px; --d:${r(9, 16)}s; --delay:${r(0.5, 12)}s; --dx:${r(-25, 25)}vw; --r:${r(240, 720)}deg; --c1:${c1}; --c2:${c2};"></span>`;
+                }
+                $('petals').innerHTML = petalos;
+                $('cierrePetalos').innerHTML = petalos.replace(/--x:([\d.]+)%/g, (m, x) => `--x:${x}%`).slice(0, petalos.length);
+            }
+
+            function cap(s) { return s.charAt(0) + s.slice(1).toLowerCase(); }
+
+            // ---------- Fecha, día y calendario ----------
+            const [y, m, d] = CONFIG.fecha.slice(0, 10).split('-').map(Number);
+            const pad = n => String(n).padStart(2, '0');
+
+
+            // ---------- Mapas ----------
+            // ---------- Ubicación ----------
+            const mapsUrl = l => l.linkMaps || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.buscarEnMaps)}`;
+            $('irCeremonia').href = CONFIG.ceremonia.mapa || mapsUrl(CONFIG.ceremonia);
+            $('irRecepcion').href = CONFIG.recepcion.mapa || mapsUrl(CONFIG.recepcion);
+            $('dirCeremonia').textContent = CONFIG.ceremonia.direccion || CONFIG.ceremonia.buscarEnMaps;
+            $('dirRecepcion').textContent = CONFIG.recepcion.direccion || CONFIG.recepcion.buscarEnMaps;
+
+            // ---------- Código de vestimenta ----------
+            $('vestTipo').textContent = CONFIG.vestimenta.tipo;
+            $('vestTexto').textContent = CONFIG.vestimenta.texto;
+            $('vestNota').textContent = CONFIG.vestimenta.nota || '';
+            CONFIG.vestimenta.colores.forEach(c => { const s = document.createElement('span'); s.style.background = c; $('vestColores').appendChild(s); });
+
+            // ---------- Galería QR ----------
+            if (CONFIG.galeriaUrl) {
+                $('qrGaleria').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(CONFIG.galeriaUrl)}`;
+                $('linkGaleria').href = CONFIG.galeriaUrl;
+            } else {
+                // Ejemplo: QR local y botón que solo explica
+                $('qrGaleria').src = 'assets/qr.png';
+                $('linkGaleria').removeAttribute('target');
+                $('linkGaleria').addEventListener('click', e => { e.preventDefault(); $('linkGaleria').textContent = 'Ejemplo: aquí tus invitados suben sus fotos'; });
+            }
+
+            // ---------- Animaciones al hacer scroll ----------
+            const animObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        animObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.anim-el').forEach(el => animObserver.observe(el));
+
+            // ---------- Pase personalizado (?id=) ----------
+            const params = new URLSearchParams(window.location.search);
+            const guest = CONFIG.invitados[params.get('id')];
+            let invitado = params.get('invitado');
+            let pases = params.get('pases') || params.get('p');
+            let nombres = [];
+
+            if (guest) {
+                invitado = guest.inv;
+                nombres = guest.nombres;
+                pases = guest.pases || nombres.length;
+            } else if (params.get('nombres')) {
+                nombres = params.get('nombres').split(',').map(s => s.trim()).filter(Boolean);
+            }
+
+            if (pases) {
+                $('paseSection').style.display = 'block';
+                $('guestNameDisplay').textContent = invitado || 'Pase Especial';
+                $('guestPassesDisplay').textContent = pases;
+            }
+
+            if (nombres.length > 0) {
+                const list = $('dynamicGuestList');
+                const titulo = document.createElement('label');
+                titulo.textContent = 'SELECCIONA QUIÉNES ASISTEN:';
+                titulo.style.cssText = 'font-family: var(--font-sans); font-size: 0.75rem; color: var(--main-dark); margin-bottom: 15px; display: block; letter-spacing: 2px; font-weight: 500;';
+                list.appendChild(titulo);
+
+                nombres.forEach((nombre, i) => {
+                    const row = document.createElement('div');
+                    row.className = 'guest-row';
+                    const span = document.createElement('span');
+                    span.className = 'rsvp-name-ext';
+                    span.textContent = nombre;   // textContent: nada del link se interpreta como HTML
+                    const radios = document.createElement('div');
+                    radios.className = 'radio-ed-container';
+                    radios.innerHTML = `
+                        <label class="radio-ed-label"><input type="radio" name="asistencia_${i}" value="Sí"> Sí</label>
+                        <label class="radio-ed-label"><input type="radio" name="asistencia_${i}" value="No"> No</label>`;
+                    row.append(span, radios);
+                    list.appendChild(row);
+                });
+                $('genericRSVPInputs').style.display = 'none';
+            }
+
+            // ---------- Cuenta regresiva ----------
+            const inicio = new Date(CONFIG.fecha).getTime();
+            const fin = inicio + CONFIG.duracionHoras * 3600 * 1000;
+            function tick() {
+                const now = Date.now();
+                const dist = inicio - now;
+                if (dist <= 0) {
+                    clearInterval(timer);
+                    const msg = now < fin + 24 * 3600 * 1000 ? '¡HOY ES EL GRAN DÍA!' : '¡Gracias por acompañarnos!';
+                    $('countdown-timer').innerHTML = `<span class="cuenta-final">${msg}</span>`;
+                    return;
+                }
+                $('dias').textContent = pad(Math.floor(dist / 86400000));
+                $('horas').textContent = pad(Math.floor((dist % 86400000) / 3600000));
+                $('minutos').textContent = pad(Math.floor((dist % 3600000) / 60000));
+                $('segundos').textContent = pad(Math.floor((dist % 60000) / 1000));
+            }
+            const timer = setInterval(tick, 1000);
+            tick();
+
+            // ---------- Abrir WhatsApp ----------
+            function abrirWhatsApp(mensaje, msgId) {
+                if (!CONFIG.whatsapp) { const p = $(msgId); if (p) p.textContent = "Esto es un ejemplo. En tu invitación, este botón manda la respuesta a tu WhatsApp."; return; }
+                const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+                const w = window.open(url, '_blank');
+                if (!w) {
+                    // Si el navegador bloquea la ventana, dejamos un enlace para tocarlo
+                    const p = $(msgId);
+                    p.textContent = '';
+                    const a = document.createElement('a');
+                    a.href = url; a.target = '_blank'; a.rel = 'noopener';
+                    a.textContent = 'Toca aquí para abrir WhatsApp';
+                    p.appendChild(a);
+                }
+            }
+
+            // ---------- RSVP ----------
+            window.sendRSVP = function () {
+                const msg = $('rsvpMsg');
+                msg.textContent = '';
+                const filas = $('dynamicGuestList').querySelectorAll('.rsvp-name-ext');
+                let mensaje = '';
+
+                if (filas.length > 0) {
+                    const si = [], no = [];
+                    let completos = true;
+                    filas.forEach((el, i) => {
+                        const opc = document.querySelector(`input[name="asistencia_${i}"]:checked`);
+                        if (!opc) completos = false;
+                        else (opc.value === 'Sí' ? si : no).push(el.textContent);
+                    });
+                    if (!completos) { msg.textContent = 'Por favor, indica si asiste o no cada persona de la lista.'; return; }
+
+                    const titular = $('guestNameDisplay').textContent;
+                    mensaje = `¡Hola! Somos *${titular}* y esta es nuestra confirmación para la boda de ${cap(CONFIG.novia)} y ${cap(CONFIG.novio)}:\n\n`;
+                    if (si.length) mensaje += `✅ *Asistirán con gusto:*\n- ${si.join('\n- ')}\n\n`;
+                    if (no.length) mensaje += `❌ *Lamentablemente no podrán asistir:*\n- ${no.join('\n- ')}\n\n`;
+                } else {
+                    const nombre = $('rsvpNombre').value.trim();
+                    const asistencia = $('rsvpAsistencia').value;
+                    if (!nombre || !asistencia) { msg.textContent = 'Por favor, completa tu nombre y tu respuesta.'; return; }
+                    mensaje = `Hola, soy *${nombre}*.\n\nQuiero confirmar mi respuesta a la boda de ${cap(CONFIG.novia)} y ${cap(CONFIG.novio)}: *${asistencia}*\n\n`;
+                }
+                abrirWhatsApp(mensaje, 'rsvpMsg');
+            };
+
+            // ---------- Buenos deseos ----------
+            window.sendWishes = function () {
+                const msg = $('wishesMsg');
+                msg.textContent = '';
+                const texto = $('wishesText').value.trim();
+                if (!texto) { msg.textContent = 'Por favor, escribe un mensaje primero.'; return; }
+                abrirWhatsApp(`¡Hola ${cap(CONFIG.novia)} y ${cap(CONFIG.novio)}! Les dejo este mensaje para su libro de firmas:\n\n"${texto}"`, 'wishesMsg');
+            };
+
+            // ---------- Archivo de calendario (.ics) ----------
+            window.downloadICS = function () {
+                const fmt = t => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+                const esc = s => String(s).replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n');
+                const novios = `${cap(CONFIG.novia)} y ${cap(CONFIG.novio)}`;
+                const lineas = [
+                    'BEGIN:VCALENDAR',
+                    'VERSION:2.0',
+                    `PRODID:-//Boda ${esc(novios)}//ES`,
+                    'CALSCALE:GREGORIAN',
+                    'METHOD:PUBLISH',
+                    'BEGIN:VEVENT',
+                    `UID:boda-${inicio}@invitacion`,
+                    `DTSTAMP:${fmt(Date.now())}`,
+                    `DTSTART:${fmt(inicio)}`,
+                    `DTEND:${fmt(fin)}`,
+                    `SUMMARY:${esc('Boda de ' + novios)}`,
+                    `LOCATION:${esc(CONFIG.ceremonia.nombre)}`,
+                    `DESCRIPTION:${esc(`Ceremonia: ${CONFIG.ceremonia.nombre} (${CONFIG.ceremonia.hora}).\nRecepción: ${CONFIG.recepcion.nombre} (${CONFIG.recepcion.hora}).`)}`,
+                    'END:VEVENT',
+                    'END:VCALENDAR'
+                ];
+                const blob = new Blob([lineas.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Boda_${cap(CONFIG.novia)}_y_${cap(CONFIG.novio)}.ics`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            };
+        }
+
+        /* ---------- Sobre, música y lightbox ---------- */
+        const audio = document.getElementById('bg-audio');
+        const audioIcon = document.getElementById('audio-icon');
+        const audioBtn = document.getElementById('audio-btn');
+        let envelopeOpened = false;
+
+        function setAudioIcon(playing) {
+            audioIcon.classList.toggle('fa-pause', playing);
+            audioIcon.classList.toggle('fa-music', !playing);
+        }
+
+        /* ---------- Sobre: corta las solapas justo en las líneas doradas de assets/sobre.jpg ----------
+           Si cambias la imagen del sobre, actualiza estas medidas (en pixeles de la imagen). */
+        const SOBRE = {
+            w: 941, h: 1672,
+            izqArriba: [0, 259],  derArriba: [941, 279],   // donde las líneas de arriba tocan las orillas
+            centroArriba: [471, 806], centroAbajo: [471, 818], // donde se cruzan
+            izqAbajo: [0, 1359],  derAbajo: [941, 1362]    // donde las líneas de abajo tocan las orillas
+        };
+
+        function layoutEnvelope() {
+            const W = window.innerWidth, H = window.innerHeight, ar = SOBRE.w / SOBRE.h;
+            const stage = document.getElementById('env-stage');
+            if (!stage) return;
+            // Celular (pantalla vertical): ocupa toda la pantalla, recortando un poco las orillas.
+            // Computadora o tablet horizontal: el sobre completo al centro con terciopelo difuminado alrededor.
+            const esCelular = W / H < 0.75;
+            let sw, sh, s;
+            if (esCelular) {
+                sw = W; sh = H; s = Math.max(W / SOBRE.w, H / SOBRE.h);
+            } else {
+                s = Math.min(W / SOBRE.w, H / SOBRE.h);
+                sw = Math.round(SOBRE.w * s); sh = Math.round(SOBRE.h * s);
+            }
+            stage.style.width = sw + 'px';
+            stage.style.height = sh + 'px';
+            stage.querySelectorAll('.flap').forEach(f => f.style.backgroundSize = esCelular ? 'cover' : '100% 100%');
+            stage.classList.toggle('fx', !esCelular && sw < W - 4);
+            stage.classList.toggle('fy', !esCelular && sh < H - 4);
+            const ox = (sw - SOBRE.w * s) / 2, oy = (sh - SOBRE.h * s) / 2;
+            const P = ([x, y]) => [x * s + ox, y * s + oy];
+            const tl = P(SOBRE.izqArriba), tr = P(SOBRE.derArriba), c1 = P(SOBRE.centroArriba), c2 = P(SOBRE.centroAbajo);
+            const bl = P(SOBRE.izqAbajo), br = P(SOBRE.derAbajo);
+            const k0 = P([0, 0]), k1 = P([SOBRE.w, 0]), k2 = P([SOBRE.w, SOBRE.h]), k3 = P([0, SOBRE.h]);
+            const poly = pts => 'polygon(' + pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(', ') + ')';
+            const set = (sel, pts) => { const el = stage.querySelector(sel); el.style.clipPath = el.style.webkitClipPath = poly(pts); };
+            set('.flap-top', [k0, k1, tr, c1, tl]);
+            set('.flap-left', [tl, c1, c2, bl]);
+            set('.flap-right', [tr, c1, c2, br]);
+            set('.flap-bottom', [bl, c2, br, k2, k3]);
+
+            const cx = (c1[0] + c2[0]) / 2, cy = (c1[1] + c2[1]) / 2;
+            stage.style.setProperty('--sw', sw + 'px');
+            stage.style.setProperty('--cx', cx + 'px');
+            stage.style.setProperty('--cy', cy + 'px');
+
+            const L = (a, b) => `M${a[0].toFixed(1)},${a[1].toFixed(1)} L${b[0].toFixed(1)},${b[1].toFixed(1)}`;
+            const paths = {
+                glow: `${L(tl, c1)} L${tr[0].toFixed(1)},${tr[1].toFixed(1)} ${L(bl, c2)} L${br[0].toFixed(1)},${br[1].toFixed(1)}`,
+                r1: L(c1, tl), r2: L(c1, tr), r3: L(c2, bl), r4: L(c2, br)
+            };
+            stage.querySelectorAll('.light svg').forEach(svg => svg.setAttribute('viewBox', `0 0 ${sw} ${sh}`));
+            stage.querySelectorAll('.light path[data-l]').forEach(p => p.setAttribute('d', paths[p.dataset.l]));
+        }
+        layoutEnvelope();
+        window.addEventListener('resize', layoutEnvelope);
+
+        function openInvitation() {
+            if (envelopeOpened) return;
+            envelopeOpened = true;
+
+            const envelopeScreen = document.getElementById('envelope-screen');
+            const content = document.getElementById('invitation-content');
+            envelopeScreen.classList.add('opening');
+
+            audio.play().then(() => setAudioIcon(true)).catch(() => setAudioIcon(false));
+
+            window.scrollTo(0, 0);
+            setTimeout(() => {
+                document.getElementById('hero').classList.add('play');
+                document.getElementById('carta').style.visibility = 'visible';
+                document.getElementById('cuenta').style.visibility = 'visible';
+                document.getElementById('agenda').style.visibility = 'visible';
+                document.getElementById('lugar').style.visibility = 'visible';
+                document.getElementById('vestimenta').style.visibility = 'visible';
+                content.style.visibility = 'visible';
+                content.style.opacity = '1';
+            }, 500);
+            setTimeout(() => {
+                audioBtn.style.display = 'flex';
+                envelopeScreen.remove();   // se quita por completo para que nada se quede trabado
+            }, 2300);
+        }
+
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play().then(() => setAudioIcon(true)).catch(() => setAudioIcon(false));
+            } else {
+                audio.pause();
+                setAudioIcon(false);
+            }
+        }
+
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('active');
+        }
+        function moverCarrusel(dir) {
+            const c = document.getElementById('carrusel');
+            const paso = c.querySelector('figure').getBoundingClientRect().width + 18;
+            c.scrollBy({ left: dir * paso, behavior: 'smooth' });
+        }
+        document.addEventListener('keydown', e => {
+            const c = document.getElementById('carrusel'); if (!c) return;
+            const r = c.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return;
+            if (e.key === 'ArrowLeft') moverCarrusel(-1); if (e.key === 'ArrowRight') moverCarrusel(1);
+        });
+        // El carrusel avanza solo cada 4 s hasta que la persona lo toque
+        (function () {
+            const c = document.getElementById('carrusel'); if (!c) return;
+            let parado = false;
+            ['pointerdown', 'touchstart', 'wheel'].forEach(ev => c.addEventListener(ev, () => parado = true, { passive: true }));
+            setInterval(() => {
+                if (parado || document.hidden) return;
+                const r = c.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return;
+                if (c.scrollLeft + c.clientWidth >= c.scrollWidth - 10) c.scrollTo({ left: 0, behavior: 'smooth' });
+                else moverCarrusel(1);
+            }, 4000);
+        })();
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+    </script>
+</body>
+</html>
