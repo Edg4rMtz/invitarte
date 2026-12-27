@@ -162,6 +162,7 @@
   footer a{text-underline-offset:6px;padding:8px 0}
   .flotante{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:var(--negro);border:2px solid #fff;display:grid;place-items:center;z-index:20}
   .flotante svg{width:28px;fill:#fff}
+  .flotante[hidden],.wa[hidden]{display:none}
   @media(max-width:900px){
     nav{grid-template-columns:auto 1fr}nav ul{display:none}
     .pasos{grid-template-columns:repeat(2,1fr)}.pasos{gap:44px 24px}
@@ -509,17 +510,29 @@
 <script>
   /* ===================== CONFIG =====================
      Cambia estos datos y listo. Si uno queda vacío (""), su enlace se oculta.
-     WhatsApp: solo números, con 52 al inicio. Ej: "5215512345678"  */
-  const WHATSAPP  = "520000000000";
+     WhatsApp: solo números, con 52 al inicio. Ej: "5215512345678"
+     Mientras WHATSAPP esté vacío, los botones de pedir abren el mensaje directo de Instagram. */
+  const WHATSAPP  = "";
   const INSTAGRAM = "https://www.instagram.com/its.invitarte/";
   const CORREO    = "its.invitarte.mx@gmail.com";
   const FACEBOOK  = "https://www.facebook.com/its.invitarte";
   const TIKTOK    = "";
   /* ================================================== */
 
+  const igUser = (INSTAGRAM.match(/instagram\.com\/([^/?#]+)/) || [])[1];
   document.querySelectorAll('.wa').forEach(a => {
     const msg = encodeURIComponent(a.dataset.msg || 'Hola');
-    a.href = `https://wa.me/${WHATSAPP}?text=${msg}`;
+    if (WHATSAPP) {
+      a.href = `https://wa.me/${WHATSAPP}?text=${msg}`;
+    } else if (igUser) {
+      // Sin WhatsApp: el botón abre el mensaje directo de Instagram
+      a.href = `https://ig.me/m/${igUser}`;
+      if (a.classList.contains('flotante') || a.closest('footer')) { a.hidden = true; return; }
+      a.setAttribute('aria-label', 'Escribir por Instagram');
+      a.querySelector('svg')?.remove();
+      const t = [...a.childNodes].filter(n => n.nodeType === 3 && /WhatsApp/.test(n.textContent));
+      t.forEach(n => n.textContent = n.textContent.replace('WhatsApp', 'Instagram'));
+    } else { a.hidden = true; return; }
     a.target = '_blank'; a.rel = 'noopener';
   });
   // Filas de diseños: flechas, contador y teclado
